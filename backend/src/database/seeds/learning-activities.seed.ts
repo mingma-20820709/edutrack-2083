@@ -3635,16 +3635,15 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 1, pdfPage: 68, printedPage: 61, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    day: 1, pdfPage: 54, printedPage: 52, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
     outcomes: [
       { skillArea: 'speaking', indicator: 'Observe the pre-reading visuals and discuss them.' },
       { skillArea: 'reading', indicator: 'Read the textbook letter aloud.' },
-      { skillArea: 'reading', indicator: 'Read the specified text aloud within the allotted time.' },
       { skillArea: 'vocabulary', indicator: 'Pronounce lesson words, explain their meanings and use them in sentences.' },
     ],
   },
   {
-    day: 2, pdfPage: 70, printedPage: 63, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    day: 2, pdfPage: 56, printedPage: 54, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
     outcomes: [
       { skillArea: 'reading', indicator: 'Read the specified letter silently.' },
       { skillArea: 'reading', indicator: 'Answer oral and written comprehension questions based on the letter.' },
@@ -3652,41 +3651,41 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
     ],
   },
   {
-    day: 3, pdfPage: 72, printedPage: 65, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    day: 3, pdfPage: 57, printedPage: 55, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
     outcomes: [
       { skillArea: 'writing', indicator: 'Transcribe the specified paragraphs of the textbook letter accurately and legibly.' },
       { skillArea: 'writing', indicator: 'Write a reply to the letter in the textbook, following the letter structure.' },
     ],
   },
   {
-    day: 4, pdfPage: 73, printedPage: 66, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    day: 4, pdfPage: 58, printedPage: 56, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
     outcomes: [
       { skillArea: 'vocabulary', indicator: 'Identify and use words of courtesy and forms of address appropriately in letters.' },
       { skillArea: 'writing', indicator: 'Write concise answers to the specified comprehension questions.' },
     ],
   },
   {
-    day: 5, pdfPage: 76, printedPage: 69, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    day: 5, pdfPage: 59, printedPage: 57, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
     outcomes: [
       { skillArea: 'writing', indicator: 'Construct questions based on the specified letter and its content.' },
       { skillArea: 'writing', indicator: 'Write a letter on a specified topic using an appropriate structure and style.' },
     ],
   },
   {
-    day: 6, pdfPage: 77, printedPage: 70, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    day: 6, pdfPage: 61, printedPage: 59, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
     outcomes: [
       { skillArea: 'writing', indicator: 'Compose and present a congratulatory or good-wishes message on a specified topic.' },
       { skillArea: 'language_structure', indicator: 'Identify and use words containing the short-u vowel sign.' },
     ],
   },
   {
-    day: 7, pdfPage: 78, printedPage: 71, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    day: 7, pdfPage: 63, printedPage: 61, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
     outcomes: [
       { skillArea: 'language_structure', indicator: 'Identify and use postpositions, conjunctions and particles in context.' },
     ],
   },
   {
-    day: 8, pdfPage: 79, printedPage: 72, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
+    day: 8, pdfPage: 64, printedPage: 62, unitCode: 'LETTER', themeTitle: 'साथीलाई चिठी',
     outcomes: [
       { skillArea: 'listening', indicator: 'Listen to the specified passage, answer oral questions and give a response.' },
       { skillArea: 'listening', indicator: 'Listen to a news item from an electronic source and present its key information.' },
