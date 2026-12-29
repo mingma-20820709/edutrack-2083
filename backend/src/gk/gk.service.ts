@@ -78,8 +78,8 @@ export class GkService {
     const attributeLabel = this.knowledgeAttributeLabel(attribute.key);
     const questionText = `What is the ${attributeLabel} of ${source.title}?`;
     const options = [
-      { text: correctAnswer, isCorrect: true },
-      ...distractors.map(({ text }) => ({ text, isCorrect: false })),
+      { text: correctAnswer, knowledgeRecordId: source._id, isCorrect: true },
+      ...distractors.map(({ text, recordId }) => ({ text, knowledgeRecordId: recordId, isCorrect: false })),
     ];
     for (let index = options.length - 1; index > 0; index -= 1) {
       const swap = Math.floor(Math.random() * (index + 1));
@@ -154,7 +154,10 @@ export class GkService {
 
   async create(dto: CreateGkQuestionDto, userId: string) {
     await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.subtopicId);
-    await this.assertApprovedKnowledgeRecords(dto.knowledgeRecordIds ?? []);
+    await this.assertApprovedKnowledgeRecords([
+      ...(dto.knowledgeRecordIds ?? []),
+      ...(dto.options ?? []).flatMap((option) => option.knowledgeRecordId ? [option.knowledgeRecordId] : []),
+    ]);
     this.assertValidityWindow(dto.validFrom, dto.validUntil);
     this.assertVerificationSource(dto.verificationStatus, dto.sourceName, dto.sourceUrl);
     if (dto.status === 'approved' && dto.verificationStatus !== 'verified') {
@@ -231,6 +234,7 @@ export class GkService {
         .populate('subcategoryId', 'name nameNepali slug parentId')
         .populate('subtopicId', 'name nameNepali slug parentId')
         .populate('knowledgeRecordIds', 'title titleNepali recordType knowledgeScope sources')
+        .populate('options.knowledgeRecordId', 'title titleNepali recordType knowledgeScope sources')
         .populate('createdBy', 'displayName username').lean(),
       this.questionModel.countDocuments(filter),
     ]);
@@ -247,7 +251,10 @@ export class GkService {
       ? dto.subtopicId
       : (question.subtopicId ? String(question.subtopicId) : undefined);
     await this.assertCategory(categoryId, subcategoryId, subtopicId);
-    await this.assertApprovedKnowledgeRecords(dto.knowledgeRecordIds ?? question.knowledgeRecordIds?.map((id) => String(id)) ?? []);
+    await this.assertApprovedKnowledgeRecords([
+      ...(dto.knowledgeRecordIds ?? question.knowledgeRecordIds?.map((id) => String(id)) ?? []),
+      ...((dto.options ?? question.options ?? []).flatMap((option: any) => option.knowledgeRecordId ? [String(option.knowledgeRecordId)] : [])),
+    ]);
     this.assertValidityWindow(dto.validFrom ?? question.validFrom, dto.validUntil ?? question.validUntil);
     const nextVerificationStatus = dto.verificationStatus ?? question.verificationStatus;
     this.assertVerificationSource(
