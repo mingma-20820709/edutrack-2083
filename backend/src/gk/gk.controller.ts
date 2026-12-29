@@ -5,7 +5,7 @@ import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { UserRole } from '../users/schemas/user.schema.js';
-import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
+import { CreateGkQuestionDto, ImportGkQuestionsDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 import { GkService } from './gk.service.js';
 import { CreateGkKnowledgeRecordDto, GenerateGkQuestionFromKnowledgeDto, ImportGkKnowledgeRecordsDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
 import { CreateGkQuestionReportDto, QueryGkQuestionReportsDto, ReviewGkQuestionReportDto } from './dto/gk-question-report.dto.js';
@@ -105,6 +105,12 @@ export class GkController {
     @CurrentUser('userId') userId: string,
   ) {
     return this.gk.generateQuestionFromKnowledge(dto, userId);
+  }
+
+  @Post('questions/import')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  importQuestions(@Body() dto: ImportGkQuestionsDto, @CurrentUser('userId') userId: string) {
+    return this.gk.importQuestions(dto.items, dto.mode, userId);
   }
 
   @Post('questions')
