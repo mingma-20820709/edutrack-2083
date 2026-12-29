@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import { PartialType } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsDate, IsEnum, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsBoolean, IsDate, IsEnum, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { GK_ATTRIBUTE_SEMANTIC_TYPES, GK_ATTRIBUTE_TYPES, GK_KNOWLEDGE_SCOPES, GK_KNOWLEDGE_STATUSES, GK_VERIFICATION_STATES } from '../schemas/gk-knowledge-record.schema.js';
 
 export class GkKnowledgeAttributeDto {
@@ -56,6 +56,13 @@ export class CreateGkKnowledgeRecordDto {
   @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
 }
 export class UpdateGkKnowledgeRecordDto extends PartialType(CreateGkKnowledgeRecordDto) {}
+
+export class ImportGkKnowledgeRecordsDto {
+  @IsEnum(['preview', 'apply']) mode: 'preview' | 'apply';
+  @IsArray() @ValidateNested({ each: true }) @Type(() => CreateGkKnowledgeRecordDto)
+  @ArrayMaxSize(100)
+  items: CreateGkKnowledgeRecordDto[];
+}
 export class QueryGkKnowledgeRecordsDto {
   @IsOptional() @IsEnum(GK_KNOWLEDGE_SCOPES) knowledgeScope?: typeof GK_KNOWLEDGE_SCOPES[number];
   @IsOptional() @IsString() recordType?: string;
