@@ -1177,3 +1177,27 @@ The current source-seed composition is **2,337 learning-outcome records** across
 - **426** from the separate CDC Nepali Teacher Guide, Grade 4, 2080 (15 units / 159 daily lesson records).
 
 These are records assembled by the seed code. They do not establish how many documents or records currently exist in MongoDB, because no database import was performed in this audit. The 426 Grade 4 Nepali English renderings remain normalized semantic translations, not certified verbatim English.
+
+
+## Grade 10 normalized curriculum hierarchy
+
+The Grade 10 reference outline is now written to the normalized national CDC collections as well as the older curriculum_* collections used by the legacy Curriculum Library page. The normalized records use the same provenance fields and hierarchy contract as other grades:
+
+- cdc_curriculum_sources: eight subject-specific official CDC listing/reference records.
+- cdc_curriculum_subjects: 8 Grade 10 secondary subject identities.
+- cdc_curriculum_units: 101 units.
+- cdc_curriculum_lessons: 165 lesson groupings.
+- cdc_curriculum_topics: 537 curated learning/question-bank mapping topics.
+
+Run the database-free validator from backend/:
+
+    npm run validate:grade10-curriculum
+
+Then preview against the configured database and, after reviewing the counts, apply:
+
+    npm run seed:grade10-curriculum -- --dry-run
+    npm run seed:grade10-curriculum -- --apply
+
+The validator checks the expected inventory, unique natural codes, and every lesson-to-unit and topic-to-lesson/unit reference without opening MongoDB. The seed writes the normalized collections idempotently and retains the legacy collections for compatibility; it does not delete unrelated records.
+
+**Verification limitation:** the registered links point to official CDC listings or source references, but the present unit/lesson/topic arrays remain curated mappings. Their verificationStatus is retained on each hierarchy record, and the source registry uses the conservative official_listing_only status. This import must not be represented as a complete verbatim extraction of every Grade 10 textbook.
