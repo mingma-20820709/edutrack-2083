@@ -625,3 +625,14 @@ The final Grade 4 Nepali guide unit, **साथी**, is now being extracted. F
 The Grade 4 Nepali seed now contains **418 normalized outcomes across 153 lesson-day records**. Unit 15 currently has Days 1-5 represented; its remaining daily tables must be extracted before this final unit can be marked complete. These are source-backed seed records only; no database import has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 15, printed pages 250-256, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 15 continuation — Days 6-9
+
+Four more lesson-day records have been added from the Unit 15 learning-outcome column:
+- Day 6 — printed page 258 / physical PDF page 259: accurate dictation; identify and record key points; write a summary; write a message conveying the story's central message.
+- Day 7 — printed page 260 / physical PDF page 262: identify story structure; answer story-based questions orally and in concise writing; formulate questions from the story.
+- Day 8 — printed page 261 / physical PDF page 263: interpret a picture and compose a context-based story; describe a personal experience appropriately.
+- Day 9 — printed page 263 / physical PDF page 264: identify and use honorific forms and appropriate levels of honorific expression.
+
+Unit 15 now has Days 1-9 represented. Overall Grade 4 Nepali seed totals are **430 normalized outcomes across 157 lesson-day records**. Day 10 onward remains to be extracted before Unit 15 can be marked complete. No database import has been performed.
