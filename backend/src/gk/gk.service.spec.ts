@@ -5,10 +5,12 @@ import { UserRole } from '../users/schemas/user.schema.js';
 import { GkService } from './gk.service.js';
 import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
+import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
 
 describe('GkService', () => {
   const categoryModel = { findOne: vi.fn(), find: vi.fn() };
   const questionModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn() };
+  const knowledgeModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), exists: vi.fn() };
   let service: GkService;
 
   beforeEach(() => {
@@ -16,6 +18,7 @@ describe('GkService', () => {
     service = new GkService(
       categoryModel as unknown as Model<GkCategory>,
       questionModel as unknown as Model<GkQuestion>,
+      knowledgeModel as unknown as Model<GkKnowledgeRecord>,
     );
   });
 
