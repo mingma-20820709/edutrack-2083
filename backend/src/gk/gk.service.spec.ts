@@ -13,7 +13,7 @@ describe('GkService', () => {
   const questionModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn() };
   const knowledgeModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), exists: vi.fn(), insertMany: vi.fn() };
   const questionReportModel: any = Object.assign(
-    vi.fn().mockImplementation((data) => ({ ...data, save: vi.fn().mockResolvedValue(data) })),
+    vi.fn().mockImplementation(function (this: Record<string, any>, data: Record<string, any>) { Object.assign(this, data); this.save = vi.fn().mockResolvedValue(this); }),
     { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), findById: vi.fn() },
   );
   let service: GkService;
