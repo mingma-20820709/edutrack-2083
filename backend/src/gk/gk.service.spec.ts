@@ -22,6 +22,13 @@ describe('GkService', () => {
     );
   });
 
+  it('does not allow a newly submitted knowledge record to self-certify as verified', async () => {
+    await expect(service.createKnowledgeRecord({
+      verificationStatus: 'verified',
+    } as any, String(new Types.ObjectId()))).rejects.toThrow(/separate verification step/);
+    expect(categoryModel.findOne).not.toHaveBeenCalled();
+  });
+
   it('rejects a knowledge record whose scope conflicts with its root category', async () => {
     const categoryId = new Types.ObjectId();
     categoryModel.findOne.mockReturnValue({
