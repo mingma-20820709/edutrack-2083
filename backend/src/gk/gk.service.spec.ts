@@ -344,7 +344,7 @@ describe('GkService', () => {
       select: vi.fn().mockResolvedValue({ _id: categoryId, knowledgeScope: 'NEPAL' }),
     });
     const validate = (service as unknown as {
-      assertKnowledgeCategoryScope: (categoryId: string, scope: 'NEPAL' | 'WORLD' | 'IQ' | 'IQ') => Promise<void>;
+      assertKnowledgeCategoryScope: (categoryId: string, scope: 'NEPAL' | 'WORLD' | 'IQ') => Promise<void>;
     }).assertKnowledgeCategoryScope.bind(service);
 
     await expect(validate(String(categoryId), 'WORLD')).rejects.toBeInstanceOf(BadRequestException);
