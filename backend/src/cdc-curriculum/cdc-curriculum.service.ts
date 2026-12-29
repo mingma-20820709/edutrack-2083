@@ -189,6 +189,9 @@ export class CdcCurriculumService {
       'sourceCodes','sourcePage','sourceSection','languageCode','learningOutcomeType','verificationNotes',
     ]);
     const clean = Object.fromEntries(Object.entries(payload).filter(([key]) => allowed.has(key)));
+    if (Object.keys(clean).length === 0) {
+      throw new BadRequestException('Provide at least one editable curriculum field.');
+    }
     const candidate = { ...existing, ...clean };
     await this.validateDraftReferences(collection, candidate, objectId);
     const result = await db.collection(collection).findOneAndUpdate(
@@ -196,6 +199,9 @@ export class CdcCurriculumService {
       { $set: { ...clean, updatedAt: new Date() } },
       { returnDocument: 'after' },
     );
+    if (!result) {
+      throw new BadRequestException('Curriculum record changed during the update; reload it and try again.');
+    }
     return result;
   }
 
