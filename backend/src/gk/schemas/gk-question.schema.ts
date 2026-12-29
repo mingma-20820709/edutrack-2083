@@ -47,6 +47,10 @@ export class GkQuestion {
   @Prop({ type: [Object], default: [] })
   options: GkQuestionOption[];
 
+  // Canonical fact records used to author this question; retained for audit and provenance.
+  @Prop({ type: [{ type: Types.ObjectId, ref: 'GkKnowledgeRecord' }], default: [] })
+  knowledgeRecordIds: Types.ObjectId[];
+
   @Prop({ required: true, trim: true, maxlength: 1000 })
   correctAnswer: string;
 
