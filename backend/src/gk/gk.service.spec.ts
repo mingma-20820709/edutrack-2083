@@ -88,6 +88,27 @@ describe('GkService', () => {
     expect(question.text).toBe('Original question');
   });
 
+  it('uses an explicit as-of date for historical knowledge retrieval', async () => {
+    const queryChain: any = {
+      sort: vi.fn().mockReturnThis(),
+      skip: vi.fn().mockReturnThis(),
+      limit: vi.fn().mockReturnThis(),
+      populate: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue([]),
+    };
+    knowledgeModel.find.mockReturnValue(queryChain);
+    knowledgeModel.countDocuments.mockResolvedValue(0);
+    const historicalDate = new Date('1990-01-01T00:00:00.000Z');
+
+    await service.knowledgeRecords({ asOf: historicalDate } as any, UserRole.TEACHER);
+
+    const filter = knowledgeModel.find.mock.calls[0][0];
+    expect(filter.status).toBe('approved');
+    expect(filter.verificationStatus).toBe('verified');
+    expect(filter.$and[0].$or[2].validFrom.$lte).toEqual(historicalDate);
+    expect(filter.$and[1].$or[2].validUntil.$gte).toEqual(historicalDate);
+  });
+
   it('hides not-yet-valid and expired knowledge records from school users while retaining admin archive access', async () => {
     const queryChain: any = {
       sort: vi.fn().mockReturnThis(),
