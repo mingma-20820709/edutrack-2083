@@ -1,7 +1,7 @@
 import { AppShell, Avatar, Badge, Breadcrumbs, Anchor, Divider, Group, NavLink, Stack, Text } from '@mantine/core';
 import {
   IconActivity, IconBell, IconBuilding, IconChartBar, IconCreditCard,
-  IconLayoutDashboard, IconLock, IconSchool, IconShield, IconUsers, IconBook,
+  IconLayoutDashboard, IconLock, IconSchool, IconShield, IconUsers, IconBook, IconFlag,
 } from '@tabler/icons-react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
@@ -27,6 +27,7 @@ const sections = [
     items: [
       { label: 'GK Question Bank', path: '/platform/gk-bank', icon: IconBook },
       { label: 'Knowledge Records', path: '/platform/gk-knowledge', icon: IconBook },
+      { label: 'Correction Reports', path: '/platform/gk-reports', icon: IconFlag },
     ],
   },
   {
@@ -120,7 +121,8 @@ export function PlatformLayout() {
               {location.pathname.startsWith('/platform/shared-academic-review') ? 'Shared Question Review'
                 : location.pathname.startsWith('/platform/credential-requests') ? 'Credential Requests'
                   : location.pathname.startsWith('/platform/gk-bank') ? 'Independent GK Question Bank'
-                    : location.pathname.startsWith('/platform/gk-knowledge') ? 'GK Knowledge Records'
+                     : location.pathname.startsWith('/platform/gk-knowledge') ? 'GK Knowledge Records'
+                      : location.pathname.startsWith('/platform/gk-reports') ? 'GK Correction Reports'
                       : location.pathname.startsWith('/platform/schools/') ? 'School Details' : 'Dashboard'}
             </Text>
           </Breadcrumbs>
