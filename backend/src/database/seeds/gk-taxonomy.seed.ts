@@ -372,6 +372,21 @@ async function main() {
     category.slug,
     ...category.subcategories.flatMap((item) => [item.slug, ...(topicsBySubcategory[item.slug] ?? []).map((topic) => topic.slug)]),
   ]);
+  const taxonomyCoverage = Object.fromEntries((['NEPAL', 'WORLD', 'IQ'] as const).map((scope) => {
+    const scopedCategories = taxonomy.filter((category) => category.scope === scope);
+    const scopedSubcategories = scopedCategories.flatMap((category) => category.subcategories);
+    const missingTopicGroups = scopedSubcategories.filter((subcategory) => !(topicsBySubcategory[subcategory.slug]?.length));
+    return [scope, {
+      categories: scopedCategories.length,
+      subcategories: scopedSubcategories.length,
+      subcategoriesWithTopics: scopedSubcategories.length - missingTopicGroups.length,
+      subcategoriesWithoutTopics: missingTopicGroups.length,
+      topics: scopedSubcategories.reduce((count, subcategory) => count + (topicsBySubcategory[subcategory.slug]?.length ?? 0), 0),
+      missingTopicSubcategories: missingTopicGroups.map((subcategory) => ({ slug: subcategory.slug, name: subcategory.name })),
+    }];
+  }));
+  const knownSubcategorySlugs = new Set(taxonomy.flatMap((category) => category.subcategories.map((item) => item.slug)));
+  const orphanTopicGroups = Object.keys(topicsBySubcategory).filter((slug) => !knownSubcategorySlugs.has(slug));
   const existingSeeded = await collection.countDocuments({ scope: 'global', slug: { $in: slugs } });
   console.log(JSON.stringify({
     mode: mode === '--apply' ? 'apply' : 'dry-run',
@@ -379,6 +394,8 @@ async function main() {
     categories: taxonomy.length,
     subcategories: subcategoryCount,
     topics: topicCount,
+    taxonomyCoverage,
+    orphanTopicGroups,
     totalNodes: taxonomy.length + subcategoryCount + topicCount,
     alreadyPresent: existingSeeded,
     estimatedCreates: Math.max(taxonomy.length + subcategoryCount + topicCount - existingSeeded, 0),
