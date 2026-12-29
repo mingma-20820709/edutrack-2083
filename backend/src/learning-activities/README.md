@@ -593,8 +593,21 @@ The seed now adds the first eight lesson-day records for **Unit 14, जुनत
 - Day 7 — printed page 244 / physical PDF page 246: identify and use grammatical gender agreement.
 - Day 8 — printed page 245 / physical PDF page 247: participate in discussion and interaction; identify and use the different forms of र in context.
 
-These are normalized English renderings of the guide's **learning-outcome column**. Facilitation instructions and assessment prompts are not promoted into outcome records. Unit 14 has 11 work-hours, so Days 9-11 still require extraction. Unit 15 and the detailed row-by-row audit of Units 1-2 also remain outstanding.
+These are normalized English renderings of the guide's **learning-outcome column**. Facilitation instructions and assessment prompts are not promoted into outcome records. Unit 14 has 11 work-hours arranged across ten daily lesson tables; the source proceeds to Unit 15 immediately after Day 10. Unit 15 and the detailed row-by-row audit of Units 1-2 also remain outstanding.
 
-The Grade 4 Nepali seed now contains **396 normalized outcomes across 146 lesson-day records**: Unit 13 is complete (34 outcomes / 10 days), and Unit 14 has 20 outcomes / 8 days. Counts refer to source-backed seed records only; no database import has been performed.
+The Grade 4 Nepali seed now contains **396 normalized outcomes across 146 lesson-day records**: Unit 13 is complete (34 outcomes / 10 days), and Unit 14 has 25 outcomes / 10 days. Counts refer to source-backed seed records only; no database import has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 14, printed pages 235-245, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 14 completion — Days 9-10
+
+The guide's Unit 14, **जुनतारा छुन**, has ten daily lesson tables, although its unit header lists 11 work-hours. The tenth-day table is followed by the introduction to Unit 15, so the unit sequence is complete at Day 10; the work-hour count must not be mistaken for an eleven-day sequence.
+
+Two final lesson-day records have been added:
+- Day 9 — printed page 246 / physical PDF page 248: respond orally and discuss the listening text; write dictated text; compose a poem through a creative-writing task.
+- Day 10 — printed page 247 / physical PDF page 250: present a creative work; compose and present an original poem.
+
+Unit 14 is now complete with **25 normalized outcomes across Days 1-10**. The overall Grade 4 Nepali seed now contains **401 outcomes across 148 lesson-day records**. Unit 15 remains to be extracted, and the detailed row-by-row audits of Units 1-2 remain outstanding. These are source-backed seed counts only; no database import has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 14, printed pages 235-247, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
