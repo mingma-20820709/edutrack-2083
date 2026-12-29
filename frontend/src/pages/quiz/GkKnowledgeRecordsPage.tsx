@@ -1,0 +1,243 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Badge, Button, Card, Group, Modal, Pagination, Select, SimpleGrid,
+  Stack, Table, Text, TextInput, Textarea, Title,
+} from '@mantine/core';
+import { IconBook2, IconPlus, IconSearch } from '@tabler/icons-react';
+import { notifications } from '@mantine/notifications';
+import api from '../../lib/api';
+import { useAuth } from '../../lib/useAuth';
+
+type GkCategory = {
+  _id: string;
+  name: string;
+  nameNepali?: string;
+  slug: string;
+  parentId?: string | null;
+  knowledgeScope?: 'NEPAL' | 'WORLD';
+};
+type GkKnowledgeRecord = {
+  _id: string;
+  knowledgeScope: 'NEPAL' | 'WORLD';
+  categoryId: GkCategory | string;
+  subcategoryId?: GkCategory | string;
+  topicId?: GkCategory | string;
+  recordType: string;
+  title: string;
+  titleNepali?: string;
+  description?: string;
+  descriptionNepali?: string;
+  attributes?: Array<{ key: string; valueType: string; textValue?: string; numberValue?: number }>;
+  sources?: Array<{ name: string; url?: string }>;
+  verificationStatus: 'unverified' | 'verified' | 'needs_review';
+  status: 'draft' | 'pending' | 'approved' | 'rejected';
+};
+type PageResponse<T> = { data: T[]; pagination: { total: number; page: number; limit: number; totalPages: number } };
+
+const emptyForm = {
+  knowledgeScope: 'NEPAL' as 'NEPAL' | 'WORLD',
+  categoryId: '',
+  subcategoryId: '',
+  topicId: '',
+  recordType: 'GENERAL_FACT',
+  title: '',
+  titleNepali: '',
+  description: '',
+  descriptionNepali: '',
+  attributeKey: '',
+  attributeValue: '',
+  sourceName: '',
+  sourceUrl: '',
+};
+
+export function GkKnowledgeRecordsPage() {
+  const { user } = useAuth();
+  const canManage = user?.role === 'platform_admin';
+  const [categories, setCategories] = useState<GkCategory[]>([]);
+  const [records, setRecords] = useState<GkKnowledgeRecord[]>([]);
+  const [scopeFilter, setScopeFilter] = useState<'NEPAL' | 'WORLD' | null>(null);
+  const [statusFilter, setStatusFilter] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ ...emptyForm });
+
+  const roots = useMemo(() => categories.filter((item) => !item.parentId && item.knowledgeScope === form.knowledgeScope), [categories, form.knowledgeScope]);
+  const subcategories = useMemo(() => categories.filter((item) => item.parentId === form.categoryId), [categories, form.categoryId]);
+  const topics = useMemo(() => categories.filter((item) => item.parentId === form.subcategoryId), [categories, form.subcategoryId]);
+
+  const loadCategories = useCallback(async () => {
+    try {
+      const { data } = await api.get<GkCategory[]>('/gk/categories');
+      setCategories(data);
+    } catch {
+      notifications.show({ title: 'Could not load GK taxonomy', message: 'Refresh and try again.', color: 'red' });
+    }
+  }, []);
+
+  const loadRecords = useCallback(async (nextPage = 1) => {
+    setLoading(true);
+    try {
+      const { data } = await api.get<PageResponse<GkKnowledgeRecord>>('/gk/knowledge-records', {
+        params: {
+          page: nextPage,
+          limit: 20,
+          knowledgeScope: scopeFilter || undefined,
+          status: statusFilter || undefined,
+          search: search.trim() || undefined,
+        },
+      });
+      setRecords(data.data);
+      setPage(data.pagination.page);
+      setTotalPages(Math.max(data.pagination.totalPages, 1));
+      setTotal(data.pagination.total);
+    } catch {
+      notifications.show({ title: 'Could not load knowledge records', message: 'Refresh and try again.', color: 'red' });
+    } finally {
+      setLoading(false);
+    }
+  }, [scopeFilter, statusFilter, search]);
+
+  useEffect(() => { void loadCategories(); }, [loadCategories]);
+  useEffect(() => { void loadRecords(1); }, [loadRecords]);
+
+  const categoryName = (value?: GkCategory | string) => {
+    if (!value) return '—';
+    if (typeof value !== 'string') return value.name;
+    return categories.find((item) => item._id === value)?.name || '—';
+  };
+
+  const createRecord = async () => {
+    if (!form.categoryId || !form.title.trim() || !form.recordType.trim() || !form.sourceName.trim()) {
+      notifications.show({ title: 'Required information missing', message: 'Choose a category and enter a title, record type and source.', color: 'yellow' });
+      return;
+    }
+    setSaving(true);
+    const attributes = form.attributeKey.trim() && form.attributeValue.trim()
+      ? [{ key: form.attributeKey.trim(), valueType: 'TEXT', textValue: form.attributeValue.trim() }]
+      : [];
+    try {
+      await api.post('/gk/knowledge-records', {
+        knowledgeScope: form.knowledgeScope,
+        categoryId: form.categoryId,
+        subcategoryId: form.subcategoryId || undefined,
+        topicId: form.topicId || undefined,
+        recordType: form.recordType.trim().toUpperCase(),
+        title: form.title.trim(),
+        titleNepali: form.titleNepali.trim() || undefined,
+        description: form.description.trim() || undefined,
+        descriptionNepali: form.descriptionNepali.trim() || undefined,
+        attributes,
+        sources: [{ name: form.sourceName.trim(), url: form.sourceUrl.trim() || undefined }],
+        verificationStatus: 'verified',
+        status: 'pending',
+      });
+      notifications.show({ title: 'Knowledge record submitted', message: 'It is pending publication review.', color: 'green' });
+      setOpened(false);
+      setForm({ ...emptyForm });
+      await loadRecords(1);
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      notifications.show({ title: 'Could not save record', message: Array.isArray(message) ? message.join(', ') : message || 'Check the selected taxonomy and source.', color: 'red' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const reviewRecord = async (record: GkKnowledgeRecord, status: 'approved' | 'rejected') => {
+    try {
+      await api.patch(`/gk/knowledge-records/${record._id}/review`, { status });
+      notifications.show({ title: status === 'approved' ? 'Knowledge record published' : 'Knowledge record rejected', message: 'Review status updated.', color: status === 'approved' ? 'green' : 'orange' });
+      await loadRecords(page);
+    } catch {
+      notifications.show({ title: 'Review failed', message: 'Could not update this knowledge record.', color: 'red' });
+    }
+  };
+
+  return (
+    <div className="page quiz-page">
+      <div className="page-heading">
+        <div>
+          <Text c="dimmed" size="sm">EduTrack Platform · Independent Public GK</Text>
+          <Title order={2}>GK Knowledge Records</Title>
+          <Text c="dimmed" mt={6}>Manage verified facts as reusable knowledge. Questions can later be built from these records.</Text>
+        </div>
+        {canManage && <Button leftSection={<IconPlus size={18} />} onClick={() => setOpened(true)}>Add knowledge record</Button>}
+      </div>
+
+      <SimpleGrid cols={{ base: 1, sm: 3 }} mb="lg">
+        <Card withBorder radius="lg"><Text size="xs" c="dimmed">Knowledge records</Text><Title order={2}>{total}</Title></Card>
+        <Card withBorder radius="lg"><Text size="xs" c="dimmed">Taxonomy nodes</Text><Title order={2}>{categories.length}</Title></Card>
+        <Card withBorder radius="lg"><Text size="xs" c="dimmed">Knowledge scopes</Text><Title order={2}>Nepal · World</Title></Card>
+      </SimpleGrid>
+
+      <Card withBorder radius="lg" p="lg">
+        <Group justify="space-between" mb="md">
+          <Group><IconBook2 size={20} /><Text fw={700}>Knowledge library</Text></Group>
+          <Text size="sm" c="dimmed">{total} records</Text>
+        </Group>
+        <Group align="end" mb="md" grow>
+          <TextInput label="Search" placeholder="Search English or Nepali records" leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadRecords(1); }} />
+          <Select label="Scope" clearable value={scopeFilter} onChange={(value) => setScopeFilter((value as 'NEPAL' | 'WORLD' | null) || null)} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }]} />
+          {canManage && <Select label="Status" clearable value={statusFilter} onChange={setStatusFilter} data={['draft', 'pending', 'approved', 'rejected'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />}
+          <Button variant="light" onClick={() => void loadRecords(1)}>Apply</Button>
+        </Group>
+        <Table.ScrollContainer minWidth={850}>
+          <Table striped highlightOnHover>
+            <Table.Thead><Table.Tr><Table.Th>Knowledge record</Table.Th><Table.Th>Scope</Table.Th><Table.Th>Taxonomy</Table.Th><Table.Th>Type</Table.Th><Table.Th>Verification</Table.Th><Table.Th>Status</Table.Th><Table.Th>Review</Table.Th></Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {records.map((record) => (
+                <Table.Tr key={record._id}>
+                  <Table.Td><Text fw={600}>{record.title}</Text>{record.titleNepali && <Text size="xs" c="dimmed">{record.titleNepali}</Text>}</Table.Td>
+                  <Table.Td><Badge variant="light" color={record.knowledgeScope === 'NEPAL' ? 'teal' : 'blue'}>{record.knowledgeScope}</Badge></Table.Td>
+                  <Table.Td><Text size="sm">{categoryName(record.categoryId)} / {categoryName(record.subcategoryId)} / {categoryName(record.topicId)}</Text></Table.Td>
+                  <Table.Td><Text size="xs">{record.recordType}</Text></Table.Td>
+                  <Table.Td><Badge color={record.verificationStatus === 'verified' ? 'teal' : 'gray'}>{record.verificationStatus}</Badge></Table.Td>
+                  <Table.Td><Badge color={record.status === 'approved' ? 'green' : record.status === 'rejected' ? 'red' : 'yellow'}>{record.status}</Badge></Table.Td>
+                  <Table.Td>
+                    {canManage && record.status === 'pending' && record.verificationStatus === 'verified'
+                      ? <Group gap={4} wrap="nowrap"><Button size="xs" color="green" onClick={() => void reviewRecord(record, 'approved')}>Approve</Button><Button size="xs" color="red" variant="subtle" onClick={() => void reviewRecord(record, 'rejected')}>Reject</Button></Group>
+                      : <Text size="xs" c="dimmed">—</Text>}
+                  </Table.Td>
+                </Table.Tr>
+              ))}
+              {!records.length && <Table.Tr><Table.Td colSpan={7}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading records…' : 'No knowledge records found.'}</Text></Table.Td></Table.Tr>}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+        {totalPages > 1 && <Group justify="center" mt="md"><Pagination value={page} onChange={(value) => void loadRecords(value)} total={totalPages} /></Group>}
+      </Card>
+
+      <Modal opened={opened} onClose={() => setOpened(false)} title="Add verified GK knowledge record" size="lg">
+        <Stack>
+          <Text size="sm" c="dimmed">Add one fact or entity record. Attach a reliable source. Publication still requires platform review.</Text>
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <Select label="Knowledge scope" value={form.knowledgeScope} onChange={(value) => setForm((old) => ({ ...old, knowledgeScope: (value || 'NEPAL') as 'NEPAL' | 'WORLD', categoryId: '', subcategoryId: '', topicId: '' }))} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }]} />
+            <TextInput label="Record type" required value={form.recordType} onChange={(event) => setForm((old) => ({ ...old, recordType: event.currentTarget.value }))} placeholder="PERSON, EVENT, PLACE, RIVER…" />
+            <Select label="Category" required value={form.categoryId || null} onChange={(value) => setForm((old) => ({ ...old, categoryId: value || '', subcategoryId: '', topicId: '' }))} data={roots.map((item) => ({ value: item._id, label: item.name }))} />
+            <Select label="Subcategory" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '', topicId: '' }))} data={subcategories.map((item) => ({ value: item._id, label: item.name }))} />
+            <Select label="Topic" clearable value={form.topicId || null} onChange={(value) => setForm((old) => ({ ...old, topicId: value || '' }))} data={topics.map((item) => ({ value: item._id, label: item.name }))} />
+            <TextInput label="Title (English)" required value={form.title} onChange={(event) => setForm((old) => ({ ...old, title: event.currentTarget.value }))} />
+            <TextInput label="Title (Nepali)" value={form.titleNepali} onChange={(event) => setForm((old) => ({ ...old, titleNepali: event.currentTarget.value }))} />
+          </SimpleGrid>
+          <Textarea label="Description (English)" value={form.description} onChange={(event) => setForm((old) => ({ ...old, description: event.currentTarget.value }))} />
+          <Textarea label="Description (Nepali)" value={form.descriptionNepali} onChange={(event) => setForm((old) => ({ ...old, descriptionNepali: event.currentTarget.value }))} />
+          <Text fw={600} size="sm">Optional typed fact</Text>
+          <SimpleGrid cols={2}>
+            <TextInput label="Attribute key" placeholder="e.g. CAPITAL_OF" value={form.attributeKey} onChange={(event) => setForm((old) => ({ ...old, attributeKey: event.currentTarget.value }))} />
+            <TextInput label="Text value" value={form.attributeValue} onChange={(event) => setForm((old) => ({ ...old, attributeValue: event.currentTarget.value }))} />
+          </SimpleGrid>
+          <Text fw={600} size="sm">Source and verification</Text>
+          <TextInput label="Source name" required value={form.sourceName} onChange={(event) => setForm((old) => ({ ...old, sourceName: event.currentTarget.value }))} placeholder="Official source, book, institution…" />
+          <TextInput label="Source URL" value={form.sourceUrl} onChange={(event) => setForm((old) => ({ ...old, sourceUrl: event.currentTarget.value }))} placeholder="https://…" />
+          <Group justify="flex-end"><Button variant="default" onClick={() => setOpened(false)}>Cancel</Button><Button loading={saving} onClick={() => void createRecord()}>Submit for review</Button></Group>
+        </Stack>
+      </Modal>
+    </div>
+  );
+}
