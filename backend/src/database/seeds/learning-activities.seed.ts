@@ -4524,6 +4524,22 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'language_structure', indicator: 'Identify and use the different forms of the Nepali letter र in context.' },
     ],
   },
+
+  {
+    day: 9, pdfPage: 248, printedPage: 246, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'listening', indicator: 'Answer oral questions and participate in discussion based on the listening text.' },
+      { skillArea: 'writing', indicator: 'Write dictated text accurately.' },
+      { skillArea: 'creative_expression', indicator: 'Compose a poem based on a creative writing task.' },
+    ],
+  },
+  {
+    day: 10, pdfPage: 250, printedPage: 247, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Present a creative work to the class.' },
+      { skillArea: 'creative_expression', indicator: 'Compose and present an original poem.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
