@@ -40,7 +40,12 @@ export class LearningActivitiesController {
     });
   }
 
-  @Get('learning-indicators')\n  learningIndicators(@Query('outcomeId') outcomeId?: string, @Query('grade') grade?: string, @Query('sourceCode') sourceCode?: string) {\n    return this.service.listLearningIndicators({ outcomeId, grade: grade !== undefined ? Number(grade) : undefined, sourceCode });\n  }\n\n  @Get('assessment-schemes')
+  @Get('learning-indicators')
+  learningIndicators(@Query('outcomeId') outcomeId?: string, @Query('grade') grade?: string, @Query('sourceCode') sourceCode?: string) {
+    return this.service.listLearningIndicators({ outcomeId, grade: grade !== undefined ? Number(grade) : undefined, sourceCode });
+  }
+
+  @Get('assessment-schemes')
   assessmentSchemes(@Query('grade') grade?: string, @Query('subjectCode') subjectCode?: string) {
     return this.service.listAssessmentSchemes(grade ? Number(grade) : undefined, subjectCode);
   }
