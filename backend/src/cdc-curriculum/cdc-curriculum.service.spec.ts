@@ -10,7 +10,7 @@ describe('CdcCurriculumService draft management', () => {
     insertOne: vi.fn(),
     findOneAndUpdate: vi.fn(),
   };
-  const db = { collection: jest.fn(() => collection) };
+  const db = { collection: vi.fn(() => collection) };
   let service: CdcCurriculumService;
 
   beforeEach(() => {
