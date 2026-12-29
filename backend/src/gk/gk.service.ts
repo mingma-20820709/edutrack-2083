@@ -330,8 +330,29 @@ export class GkService {
     if (dto.status === 'approved' && nextVerificationStatus !== 'verified') {
       throw new BadRequestException('A GK question must be source-verified before it can be published');
     }
+    const reviewSensitiveFields = [
+      'text', 'textNepali', 'type', 'options', 'knowledgeRecordIds',
+      'correctAnswer', 'correctAnswerNepali', 'explanation', 'explanationNepali',
+      'categoryId', 'subcategoryId', 'subtopicId', 'difficulty', 'language',
+      'presentationType', 'mediaUrl', 'mediaType', 'sourceName', 'sourceUrl',
+      'sourcePublishedAt', 'validFrom', 'validUntil', 'compatibleRoundFormats',
+    ] as const;
+    const questionContentChanged = reviewSensitiveFields.some((field) =>
+      Object.prototype.hasOwnProperty.call(dto, field),
+    );
+    if (questionContentChanged && dto.verificationStatus === 'verified') {
+      throw new BadRequestException('Save question content or source changes first, then verify the question in a separate action');
+    }
     Object.assign(question, dto);
-    if (dto.verificationStatus === 'verified' && !question.verifiedAt) question.verifiedAt = new Date();
+    if (questionContentChanged) {
+      question.verificationStatus = 'needs_review';
+      question.verifiedAt = undefined;
+      question.reviewedBy = undefined;
+      question.reviewedAt = undefined;
+      if (question.status === 'approved') question.status = 'pending';
+    } else if (dto.verificationStatus === 'verified') {
+      question.verifiedAt = new Date();
+    }
     question.categoryId = new Types.ObjectId(categoryId);
     question.subcategoryId = subcategoryId ? new Types.ObjectId(subcategoryId) : undefined;
     question.subtopicId = subtopicId ? new Types.ObjectId(subtopicId) : undefined;
