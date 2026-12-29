@@ -45,6 +45,7 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm install --package-lock=true --legacy-peer-deps --no-audit --no-fund
       - run: npm run build
+      - run: npm run validate:learning-activities
       - run: npm test
       - run: npm run test:e2e
 
