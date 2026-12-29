@@ -61,7 +61,12 @@
       "pagination": "200 pages",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "Official CDC Library catalogue record identifies English Grade - 5, publisher year 2023, edition statement 1, and 200 pages. Curriculum alignment to the 2078 compulsory-subject edition is not inferred from catalogue metadata alone."
+      "notes": "Official CDC Library catalogue record identifies English Grade - 5, publisher year 2023, edition statement 1, and 200 pages. Curriculum alignment to the 2078 compulsory-subject edition is not inferred from catalogue metadata alone.",
+      "coverage": [
+        "Grade 5 English textbook",
+        "Official CDC Library catalogue",
+        "Bibliographic metadata"
+      ]
     },
     {
       "code": "CDC-CATALOG-G5-SCIENCE-HPCA-2025",
@@ -72,7 +77,12 @@
       "publicationYear": "2025",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "The CDC Library author listing shows Science and Technology Grade 5 and Health, Physical and Creative Arts Grade 5 with publisher year 2025. Individual item edition statements, page counts, source files and mapping to the 2078 curriculum remain to be inspected."
+      "notes": "The CDC Library author listing shows Science and Technology Grade 5 and Health, Physical and Creative Arts Grade 5 with publisher year 2025. Individual item edition statements, page counts, source files and mapping to the 2078 curriculum remain to be inspected.",
+      "coverage": [
+        "Grade 5 Science and Technology textbook",
+        "Grade 5 Health, Physical and Creative Arts textbook",
+        "Official CDC Library author catalogue"
+      ]
     },
     {
       "code": "CDC-PUBLICATION-G5-NEPALI-2080",
@@ -83,7 +93,11 @@
       "publicationYear": "2080 BS",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "Official CDC publication page title identifies the Grade 5 Nepali textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected."
+      "notes": "Official CDC publication page title identifies the Grade 5 Nepali textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected.",
+      "coverage": [
+        "Grade 5 Nepali textbook",
+        "Official CDC publication page"
+      ]
     },
     {
       "code": "CDC-PUBLICATION-G5-MATHEMATICS-2080",
@@ -94,7 +108,11 @@
       "publicationYear": "2080 BS",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "Official CDC publication page title identifies the Grade 5 Mathematics textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected."
+      "notes": "Official CDC publication page title identifies the Grade 5 Mathematics textbook for 2080 BS. The linked book file and its relationship to the 2078 Grade 4–5 curriculum have not yet been inspected.",
+      "coverage": [
+        "Grade 5 Mathematics textbook",
+        "Official CDC publication page"
+      ]
     },
     {
       "code": "CDC-PUBLICATION-G5-SCIENCE-TRANSLATION-2023",
@@ -105,7 +123,11 @@
       "publicationYear": "2023",
       "verificationStatus": "catalog_verified",
       "retrievedAt": "2026-12-29",
-      "notes": "Official CDC publication page identifies a translated Grade 5 Science and Technology edition dated 2023. It is retained separately from the catalogue's 2025 Science and Technology Grade 5 listing until their relation is checked."
+      "notes": "Official CDC publication page identifies a translated Grade 5 Science and Technology edition dated 2023. It is retained separately from the catalogue's 2025 Science and Technology Grade 5 listing until their relation is checked.",
+      "coverage": [
+        "Grade 5 Science and Technology translated textbook",
+        "Official CDC publication page"
+      ]
     }
   ],
   "collections": {
@@ -935,6 +957,84 @@
         "sourceCodes": [
           "CDC-PUBLICATION-G5-MATHEMATICS-2080"
         ]
+      },
+      {
+        "code": "CDC-BAS2078-G4-ENGLISH-TEXTBOOK-2079-CATALOGUE-2079",
+        "title": "English grade 4, 2079 — CDC catalogue publication year 2079 BS",
+        "parentCode": "CDC-BAS2078-G4-ENGLISH-TEXTBOOK-2079",
+        "textbookCode": "CDC-BAS2078-G4-ENGLISH-TEXTBOOK-2079",
+        "edition": "Edition statement not supplied in catalogue record",
+        "publicationYear": "2079 BS",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ],
+        "description": "The official CDC Grade Four shelf identifies this title and publication year (2079 BS), but does not provide a numbered edition statement or page count on the shelf. This edition row captures only that bibliographic year; exact edition and pagination remain unverified."
+      },
+      {
+        "code": "CDC-BAS2078-G4-MATHEMATICS-TEXTBOOK-2079-CATALOGUE-2079",
+        "title": "गणित कक्षा ४, २०७९ — CDC catalogue publication year 2079 BS",
+        "parentCode": "CDC-BAS2078-G4-MATHEMATICS-TEXTBOOK-2079",
+        "textbookCode": "CDC-BAS2078-G4-MATHEMATICS-TEXTBOOK-2079",
+        "edition": "Edition statement not supplied in catalogue record",
+        "publicationYear": "2079 BS",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ],
+        "description": "The official CDC Grade Four shelf identifies this title and publication year (2079 BS), but does not provide a numbered edition statement or page count on the shelf. This edition row captures only that bibliographic year; exact edition and pagination remain unverified."
+      },
+      {
+        "code": "CDC-BAS2078-G4-NEPALI-TEXTBOOK-2079-CATALOGUE-2079",
+        "title": "नेपाली कक्षा ४, २०७९ — CDC catalogue publication year 2079 BS",
+        "parentCode": "CDC-BAS2078-G4-NEPALI-TEXTBOOK-2079",
+        "textbookCode": "CDC-BAS2078-G4-NEPALI-TEXTBOOK-2079",
+        "edition": "Edition statement not supplied in catalogue record",
+        "publicationYear": "2079 BS",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ],
+        "description": "The official CDC Grade Four shelf identifies this title and publication year (2079 BS), but does not provide a numbered edition statement or page count on the shelf. This edition row captures only that bibliographic year; exact edition and pagination remain unverified."
+      },
+      {
+        "code": "CDC-BAS2078-G4-SCIENCE-TECHNOLOGY-TEXTBOOK-2079-CATALOGUE-2079",
+        "title": "विज्ञान तथा प्रविधि कक्षा ४, २०७९ — CDC catalogue publication year 2079 BS",
+        "parentCode": "CDC-BAS2078-G4-SCIENCE-TECHNOLOGY-TEXTBOOK-2079",
+        "textbookCode": "CDC-BAS2078-G4-SCIENCE-TECHNOLOGY-TEXTBOOK-2079",
+        "edition": "Edition statement not supplied in catalogue record",
+        "publicationYear": "2079 BS",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ],
+        "description": "The official CDC Grade Four shelf identifies this title and publication year (2079 BS), but does not provide a numbered edition statement or page count on the shelf. This edition row captures only that bibliographic year; exact edition and pagination remain unverified."
+      },
+      {
+        "code": "CDC-BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES-TEXTBOOK-2079-CATALOGUE-2079",
+        "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा कक्षा ४, २०७९ — CDC catalogue publication year 2079 BS",
+        "parentCode": "CDC-BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES-TEXTBOOK-2079",
+        "textbookCode": "CDC-BAS2078-G4-SOCIAL-STUDIES-HUMAN-VALUES-TEXTBOOK-2079",
+        "edition": "Edition statement not supplied in catalogue record",
+        "publicationYear": "2079 BS",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ],
+        "description": "The official CDC Grade Four shelf identifies this title and publication year (2079 BS), but does not provide a numbered edition statement or page count on the shelf. This edition row captures only that bibliographic year; exact edition and pagination remain unverified."
+      },
+      {
+        "code": "CDC-BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS-TEXTBOOK-2079-CATALOGUE-2079",
+        "title": "स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला, कक्षा ४, २०७९ — CDC catalogue publication year 2079 BS",
+        "parentCode": "CDC-BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS-TEXTBOOK-2079",
+        "textbookCode": "CDC-BAS2078-G4-HEALTH-PHYSICAL-CREATIVE-ARTS-TEXTBOOK-2079",
+        "edition": "Edition statement not supplied in catalogue record",
+        "publicationYear": "2079 BS",
+        "verificationStatus": "needs_review",
+        "sourceCodes": [
+          "CDC-CATALOG-G4-TEXTBOOKS"
+        ],
+        "description": "The official CDC Grade Four shelf identifies this title and publication year (2079 BS), but does not provide a numbered edition statement or page count on the shelf. This edition row captures only that bibliographic year; exact edition and pagination remain unverified."
       }
     ],
     "cdc_content_nodes": [
