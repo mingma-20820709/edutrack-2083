@@ -408,6 +408,71 @@ export class GkService {
     }).save();
   }
 
+  async importKnowledgeRecords(items: CreateGkKnowledgeRecordDto[], mode: 'preview' | 'apply', userId: string) {
+    if (!items.length) throw new BadRequestException('Provide at least one knowledge record to import');
+    if (items.length > 100) throw new BadRequestException('Import batches are limited to 100 records');
+
+    const seen = new Set<string>();
+    const normalizedItems = items.map((item, index) => {
+      if (item.verificationStatus === 'verified' || item.status === 'approved') {
+        throw new BadRequestException(`Import row ${index + 1} cannot be pre-verified or pre-approved`);
+      }
+      if (!item.sources?.length) {
+        throw new BadRequestException(`Import row ${index + 1} needs at least one source reference`);
+      }
+      const identity = [item.knowledgeScope, item.categoryId, item.recordType.trim().toUpperCase(), this.normalizeKnowledgeAnswer(item.title)].join('|');
+      if (seen.has(identity)) throw new BadRequestException(`Import contains duplicate title/type/scope at row ${index + 1}`);
+      seen.add(identity);
+      return { ...item, recordType: item.recordType.trim().toUpperCase(), title: item.title.trim() };
+    });
+
+    const categoryIds = [...new Set(normalizedItems.map((item) => item.categoryId))].map((id) => new Types.ObjectId(id));
+    const existing = await this.knowledgeModel.find({
+      scope: 'global',
+      categoryId: { $in: categoryIds },
+      knowledgeScope: { $in: [...new Set(normalizedItems.map((item) => item.knowledgeScope))] },
+    }).select('_id categoryId knowledgeScope recordType title').lean();
+    const existingKeys = new Set(existing.map((record: any) =>
+      [record.knowledgeScope, String(record.categoryId), String(record.recordType).toUpperCase(), this.normalizeKnowledgeAnswer(record.title)].join('|')));
+
+    const rows: Array<{ index: number; title: string; outcome: 'ready' | 'duplicate'; reason?: string }> = [];
+    for (let index = 0; index < normalizedItems.length; index += 1) {
+      const item = normalizedItems[index];
+      const identity = [item.knowledgeScope, item.categoryId, item.recordType, this.normalizeKnowledgeAnswer(item.title)].join('|');
+      if (existingKeys.has(identity)) {
+        rows.push({ index: index + 1, title: item.title, outcome: 'duplicate', reason: 'Matching knowledge record already exists' });
+        continue;
+      }
+      await this.assertCategory(item.categoryId, item.subcategoryId, item.topicId);
+      await this.assertKnowledgeCategoryScope(item.categoryId, item.knowledgeScope);
+      this.assertKnowledgeValidity(item.validFrom, item.validUntil);
+      this.assertKnowledgeAttributes(item.attributes ?? []);
+      await this.assertKnowledgeRelationships(item.relationships ?? []);
+      rows.push({ index: index + 1, title: item.title, outcome: 'ready' });
+    }
+
+    const readyItems = normalizedItems.filter((item) => !existingKeys.has(
+      [item.knowledgeScope, item.categoryId, item.recordType, this.normalizeKnowledgeAnswer(item.title)].join('|')));
+    if (mode === 'preview') {
+      return { mode, total: items.length, ready: readyItems.length, duplicates: items.length - readyItems.length, inserted: 0, rows };
+    }
+
+    const documents = readyItems.map((dto) => ({
+      ...dto,
+      scope: 'global',
+      categoryId: new Types.ObjectId(dto.categoryId),
+      subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
+      topicId: dto.topicId ? new Types.ObjectId(dto.topicId) : undefined,
+      relationships: (dto.relationships ?? []).map((item) => ({ ...item, targetRecordId: new Types.ObjectId(item.targetRecordId) })),
+      attributes: (dto.attributes ?? []).map((item) => ({ ...item, recordValue: item.recordValue ? new Types.ObjectId(item.recordValue) : undefined })),
+      createdBy: new Types.ObjectId(userId),
+      verificationStatus: 'needs_review',
+      status: 'pending',
+    }));
+    const inserted = documents.length ? await this.knowledgeModel.insertMany(documents, { ordered: true }) : [];
+    return { mode, total: items.length, ready: readyItems.length, duplicates: items.length - readyItems.length, inserted: inserted.length, rows };
+  }
+
   async updateKnowledgeRecord(id: string, dto: UpdateGkKnowledgeRecordDto) {
     const record = await this.getKnowledgeRecord(id);
     if (dto.status !== undefined && dto.status !== record.status) {
