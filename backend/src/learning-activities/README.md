@@ -1097,3 +1097,36 @@ The other seeded outcomes for Days 1-2, 4-6 and 8-9 were compared with the sourc
 **Unit 14 status:** 10/10 daily tables checked; 10/10 page references verified/corrected; all seeded outcomes compared with the learning-outcome column; Day 3, Day 7 and Day 10 corrected.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 14, printed pages 234-247, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 15 — साथी: final source-page and outcome-column audit
+
+The eleven daily learning-outcome records for Unit 15 were checked against the rendered first-edition 2080 guide. The table-start PDF page indexes (zero-based physical PDF pages) and printed footer pages are:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 251 | 249 |
+| 2 | 253 | 251 |
+| 3 | 255 | 253 |
+| 4 | 257 | 255 |
+| 5 | 258 | 256 |
+| 6 | 260 | 258 |
+| 7 | 262 | 260 |
+| 8 | 263 | 261 |
+| 9 | 265 | 263 |
+| 10 | 268 | 266 |
+| 11 | 269 | 267 |
+
+The review found several extraction and allocation issues:
+- **Day 1:** the source table continues across two physical pages. The expressive-reading outcome already includes pace/rhythm and attention to punctuation; punctuation recognition is not a separate fourth outcome. The seed now has three source-aligned outcomes: story-context discussion, expressive reading, and lesson vocabulary.
+- **Day 2:** the source table has four outcomes: oral reading of paragraphs 11-23; pronunciation/meaning/sentence use of lesson words; listening-based comprehension questions; and event description. The prior seed had separate vocabulary sub-rows and a silent-reading/comprehension item not listed as an independent outcome in this day's column.
+- **Days 3-8:** the outcome sets were checked against the source columns and retained. Day 4 covers story structure, events and character profiles; Day 5 covers inclusive/exclusive, kinship and ornament vocabulary; Day 6 covers dictation, point notes, summary and message writing; Day 7 covers story structure, oral/written comprehension and question formation; Day 8 covers picture-based story writing and contextual experience description.
+- **Day 9:** the guide has two consecutive learning-outcome tables under this day's sequence. The first is honorific agreement. The next covers transcription, joined words (पदयोग) and separated words (पदवियोग). These three outcomes were moved out of the old Day 10 seed record and combined with the Day 9 agreement outcome.
+- **Day 10:** the actual source table covers listening-text comprehension and directed-story writing. The former Day 10 seed rows about transcription and word joining/separation were misassigned and have been replaced.
+- **Day 11:** the source calls for creative story writing and rewriting with changed characters. Oral presentation was part of the facilitation sequence, not a separate learning outcome, and has been removed.
+
+**Unit 15 status:** 11/11 day records checked; 11/11 page references corrected/verified; all existing rows compared with the source outcome columns; duplicate or activity-only rows removed and the Day 9/10 assignment corrected. Unit 15 now contributes **36 normalized outcomes across 11 days**.
+
+**First-pass source audit complete:** all **15/15 units (100%)** have a first-pass outcome-column and source-page audit. The full seed contains **426 normalized English outcomes across 159 daily records**. This completion measure means every current seeded daily table has been checked once against the guide; it is not a claim of certified literal translation or exhaustive source extraction. A second cross-unit quality pass, local build/tests and CI verification remain separate checks. No database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 15, printed pages 249-267, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
