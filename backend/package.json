@@ -29,6 +29,7 @@
     "seed:subject-questions": "node --env-file=.env --import tsx src/database/seeds/subject-questions.seed.ts",
     "seed:quiz-round-library": "node --env-file=.env --import tsx src/database/seeds/quiz-round-library.seed.ts",
     "seed:gk-taxonomy": "node --env-file=.env --import tsx src/database/seeds/gk-taxonomy.seed.ts",
+    "migrate:gk-question-topic": "node --env-file=.env --import tsx src/database/seeds/gk-question-topic-migration.ts",
     "cleanup:question-bank": "node --env-file=.env --import tsx src/database/seeds/question-bank-cleanup.seed.ts",
     "seed:platform-admin": "npm run build && node --env-file=.env dist/database/seeds/platform-admin.seed.js",
     "audit:school-integration": "node --env-file=.env.school-test --import tsx src/database/seeds/school-integration-audit.ts",
