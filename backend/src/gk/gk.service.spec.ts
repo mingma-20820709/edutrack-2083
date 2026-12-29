@@ -6,11 +6,16 @@ import { GkService } from './gk.service.js';
 import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
+import { GkQuestionReport } from './schemas/gk-question-report.schema.js';
 
 describe('GkService', () => {
   const categoryModel = { findOne: vi.fn(), find: vi.fn() };
   const questionModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn() };
   const knowledgeModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), exists: vi.fn(), insertMany: vi.fn() };
+  const questionReportModel: any = Object.assign(
+    vi.fn().mockImplementation((data) => ({ ...data, save: vi.fn().mockResolvedValue(data) })),
+    { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), findById: vi.fn() },
+  );
   let service: GkService;
 
   beforeEach(() => {
@@ -19,7 +24,42 @@ describe('GkService', () => {
       categoryModel as unknown as Model<GkCategory>,
       questionModel as unknown as Model<GkQuestion>,
       knowledgeModel as unknown as Model<GkKnowledgeRecord>,
+      questionReportModel as unknown as Model<GkQuestionReport>,
     );
+  });
+
+  it('accepts a correction report only for a currently published global question', async () => {
+    const questionId = new Types.ObjectId();
+    const reporterId = new Types.ObjectId();
+    const schoolId = new Types.ObjectId();
+    questionModel.findOne.mockReturnValue({ select: vi.fn().mockResolvedValue({ _id: questionId }) });
+    questionReportModel.findOne.mockResolvedValue(null);
+
+    const result = await service.createQuestionReport({
+      questionId: String(questionId), reason: 'incorrect_fact', details: 'The stated year appears incorrect.',
+    }, String(reporterId), String(schoolId), UserRole.TEACHER);
+
+    expect(questionModel.findOne).toHaveBeenCalledWith(expect.objectContaining({
+      _id: questionId, scope: 'global', status: 'approved', verificationStatus: 'verified',
+    }));
+    expect(questionReportModel).toHaveBeenCalledWith(expect.objectContaining({
+      questionId, schoolId, reporterId, reporterRole: UserRole.TEACHER,
+      reason: 'incorrect_fact', status: 'open',
+    }));
+    expect(result.details).toBe('The stated year appears incorrect.');
+  });
+
+  it('prevents the same reporter from opening a second active report for one question', async () => {
+    const questionId = new Types.ObjectId();
+    const reporterId = new Types.ObjectId();
+    const schoolId = new Types.ObjectId();
+    questionModel.findOne.mockReturnValue({ select: vi.fn().mockResolvedValue({ _id: questionId }) });
+    questionReportModel.findOne.mockResolvedValue({ _id: new Types.ObjectId(), status: 'open' });
+
+    await expect(service.createQuestionReport({
+      questionId: String(questionId), reason: 'incorrect_fact', details: 'Another report.',
+    }, String(reporterId), String(schoolId), UserRole.TEACHER)).rejects.toThrow(/already have an open report/);
+    expect(questionReportModel).not.toHaveBeenCalled();
   });
 
   it('does not allow a new GK question to self-certify as verified', async () => {
