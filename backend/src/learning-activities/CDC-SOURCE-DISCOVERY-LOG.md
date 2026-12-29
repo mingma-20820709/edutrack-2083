@@ -72,3 +72,12 @@ The CDC general curriculum listing also shows new/revised publications, includin
 ## Current verified extraction boundary
 
 No new curriculum hierarchy rows have been added by this source-discovery pass. This log records newly confirmed source locations and extraction priorities only. Do not count these publications as extracted or seed-ready until their actual files and relevant pages have been inspected.
+
+
+## Latest access and edition check (29 December 2026)
+
+- The CDC general syllabus page links to the official Grades 1-3 curriculum page, dated 21 Sawan 2082: https://www.moecdc.gov.np/content/7/basic-level--class-15--course-of/.
+- The CDC curriculum category listing identifies the Grades 1-3 Basic Level Curriculum 2076 as revised 2082 and shows a listing date of 8 Sawan 2083. The same listing identifies the revised ECED 2077 curriculum (2082 revision).
+- The current CDC syllabus page displays an official notice stating that download and upload operations are blocked. This is consistent with the failed attachment retrieval attempts in this pass. It is an access blocker, not evidence that the documents do not exist.
+- Accordingly, ECED revised 2082 and Grades 1-3 revised 2082 remain `official_listing_only`. Do not create outcome rows from the listing title or from search snippets. Resume full-document extraction when the CDC download service is restored or an authenticated/official mirror is available.
+- The older Grade 1-3 Student Assessment Guide 2076 outcomes remain versioned as 2076-derived records. They must not be silently relabelled as revised-2082 outcomes.
