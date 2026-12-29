@@ -671,3 +671,10 @@ A row-by-row check of the daily lesson headings and page labels in the first-edi
 These replace the previous incorrect page references in the seed. Together with the earlier corrections for Days 1-6, all 11 Unit 1 daily records now point to the guide pages containing their daily tables. This is a source-location audit; it does not by itself certify that every normalized outcome has been independently checked against every source-column row. Unit 2 still requires its detailed audit. Current seed totals remain **440 normalized outcomes across 159 lesson-day records**; no database import has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 1, printed pages 4-19, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 2 source-page audit — Day 1
+
+The Unit 2, **सुनको मूर्ति**, first daily learning-outcome table begins at PDF page index 23 and corresponds to printed page 22. The seed's former reference (PDF page 31 / printed page 23) was incorrect and has been corrected. The table's learning-outcome column includes context identification and discussion, timed expressive reading of paragraphs 1-5, and vocabulary pronunciation, meaning and sentence use. Unit 2 Days 2-11 remain under source-page verification; no broad page-offset assumption has been applied.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 2 Day 1, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
