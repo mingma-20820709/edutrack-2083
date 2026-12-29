@@ -290,7 +290,9 @@ export class GkService {
       filter.categoryId = new Types.ObjectId(query.categoryId);
     }
     if (query.subcategoryId) filter.subcategoryId = new Types.ObjectId(query.subcategoryId);
-    if (query.subtopicId) filter.subtopicId = new Types.ObjectId(query.subtopicId);
+    const topicFilterId = query.topicId ?? query.subtopicId;
+    if (query.topicId && query.subtopicId && query.topicId !== query.subtopicId) throw new BadRequestException('Use one topic filter; topicId and legacy subtopicId cannot differ');
+    if (topicFilterId) { const topicObjectId = new Types.ObjectId(topicFilterId); filter.$and = [...(Array.isArray(filter.$and) ? filter.$and : []), { $or: [{ topicId: topicObjectId }, { topicId: { $exists: false }, subtopicId: topicObjectId }] }]; }
     if (role === UserRole.PLATFORM_ADMIN && query.verificationStatus) filter.verificationStatus = query.verificationStatus;
     if (role !== UserRole.PLATFORM_ADMIN) {
       const now = new Date();
@@ -314,6 +316,7 @@ export class GkService {
       this.questionModel.find(filter).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit)
         .populate('categoryId', 'name nameNepali slug')
         .populate('subcategoryId', 'name nameNepali slug parentId')
+        .populate('topicId', 'name nameNepali slug parentId')
         .populate('subtopicId', 'name nameNepali slug parentId')
         .populate('knowledgeRecordIds', 'title titleNepali recordType knowledgeScope sources')
         .populate('options.knowledgeRecordId', 'title titleNepali recordType knowledgeScope sources')
@@ -332,10 +335,10 @@ export class GkService {
     const subcategoryId = dto.subcategoryId !== undefined
       ? dto.subcategoryId
       : (question.subcategoryId ? String(question.subcategoryId) : undefined);
-    const subtopicId = dto.subtopicId !== undefined
-      ? dto.subtopicId
-      : (question.subtopicId ? String(question.subtopicId) : undefined);
-    await this.assertCategory(categoryId, subcategoryId, subtopicId);
+    const legacyTopicId = question.topicId ? String(question.topicId) : (question.subtopicId ? String(question.subtopicId) : undefined);
+    const topicId = dto.topicId !== undefined ? dto.topicId : dto.subtopicId !== undefined ? dto.subtopicId : legacyTopicId;
+    if (dto.topicId && dto.subtopicId && dto.topicId !== dto.subtopicId) throw new BadRequestException('Use one topic reference; topicId and legacy subtopicId cannot differ');
+    await this.assertCategory(categoryId, subcategoryId, topicId);
     const optionKnowledgeIds = (dto.options ?? question.options ?? []).flatMap((option: any) => option.knowledgeRecordId ? [String(option.knowledgeRecordId)] : []);
     const questionKnowledgeIds = dto.knowledgeRecordIds ?? question.knowledgeRecordIds?.map((id) => String(id)) ?? [];
     this.assertUniqueKnowledgeRecordIds(questionKnowledgeIds);
@@ -351,7 +354,7 @@ export class GkService {
     const reviewSensitiveFields = [
       'text', 'textNepali', 'type', 'options', 'knowledgeRecordIds',
       'correctAnswer', 'correctAnswerNepali', 'explanation', 'explanationNepali',
-      'categoryId', 'subcategoryId', 'subtopicId', 'difficulty', 'language',
+      'categoryId', 'subcategoryId', 'topicId', 'subtopicId', 'difficulty', 'language',
       'questionFormat', 'presentationType', 'mediaUrl', 'mediaType', 'sourceName', 'sourceUrl',
       'sourcePublishedAt', 'validFrom', 'validUntil', 'compatibleRoundFormats',
     ] as const;
@@ -373,7 +376,8 @@ export class GkService {
     }
     question.categoryId = new Types.ObjectId(categoryId);
     question.subcategoryId = subcategoryId ? new Types.ObjectId(subcategoryId) : undefined;
-    question.subtopicId = subtopicId ? new Types.ObjectId(subtopicId) : undefined;
+    question.topicId = topicId ? new Types.ObjectId(topicId) : undefined;
+    question.subtopicId = topicId ? new Types.ObjectId(topicId) : undefined;
     if (dto.knowledgeRecordIds) question.knowledgeRecordIds = dto.knowledgeRecordIds.map((id) => new Types.ObjectId(id));
     this.assertQuestionAnswerConfiguration(question.type, question.options ?? []);
     this.assertMediaConfiguration(question.questionFormat, question.presentationType, question.mediaUrl, question.mediaType);
