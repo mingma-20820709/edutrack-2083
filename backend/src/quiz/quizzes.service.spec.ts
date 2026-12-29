@@ -117,6 +117,30 @@ describe('QuizService & QuizzesService', () => {
     expect(questions).toHaveLength(1);
   });
 
+  it('rejects manually selected Independent GK questions incompatible with the round format', async () => {
+    const questionId = new Types.ObjectId();
+    gkQuestionModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([{
+        _id: questionId,
+        scope: 'global',
+        status: 'approved',
+        verificationStatus: 'verified',
+        validFrom: undefined,
+        validUntil: undefined,
+        compatibleRoundFormats: ['rapid_fire'],
+        type: 'mcq',
+        text: 'Question?',
+        correctAnswer: 'Answer',
+      }]),
+    });
+    const build = (quizzesService as unknown as {
+      buildIndependentGkQuizQuestions: (...args: unknown[]) => Promise<unknown[]>;
+    }).buildIndependentGkQuizQuestions.bind(quizzesService);
+
+    await expect(build([{ questionId: questionId.toString() }], undefined, 10, [], 'standard_qa'))
+      .rejects.toBeInstanceOf(BadRequestException);
+  });
+
   it('rejects duplicate Independent GK question IDs in manual round selection', async () => {
     const questionId = new Types.ObjectId().toString();
     const build = (quizzesService as unknown as {
