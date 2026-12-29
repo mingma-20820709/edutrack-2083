@@ -22,6 +22,27 @@ describe('GkService', () => {
     );
   });
 
+  it('does not allow a new GK question to self-certify as verified', async () => {
+    await expect(service.create({
+      verificationStatus: 'verified',
+    } as any, String(new Types.ObjectId()))).rejects.toThrow(/separate verification step/);
+    expect(categoryModel.findOne).not.toHaveBeenCalled();
+  });
+
+  it('does not allow a new GK question to bypass publication review', async () => {
+    await expect(service.create({
+      status: 'approved',
+    } as any, String(new Types.ObjectId()))).rejects.toThrow(/separate review workflow/);
+    expect(categoryModel.findOne).not.toHaveBeenCalled();
+  });
+
+  it('does not allow question edits to bypass the dedicated publication review action', async () => {
+    await expect(service.update(String(new Types.ObjectId()), {
+      status: 'approved',
+    } as any)).rejects.toThrow(/dedicated review action/);
+    expect(questionModel.findOne).not.toHaveBeenCalled();
+  });
+
   it('rejects empty bulk knowledge imports before querying the database', async () => {
     await expect(service.importKnowledgeRecords([], 'preview', String(new Types.ObjectId())))
       .rejects.toThrow(/at least one knowledge record/);
