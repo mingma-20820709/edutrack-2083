@@ -11,8 +11,8 @@ export class GkCategory {
   @Prop({ type: String, enum: ['global'], default: 'global', required: true })
   scope: 'global';
 
-  @Prop({ type: String, enum: ['NEPAL', 'WORLD'], required: false, index: true })
-  knowledgeScope?: 'NEPAL' | 'WORLD';
+  @Prop({ type: String, enum: ['NEPAL', 'WORLD', 'IQ'], required: false, index: true })
+  knowledgeScope?: 'NEPAL' | 'WORLD' | 'IQ';
 
   @Prop({ required: true, trim: true, maxlength: 100 })
   name: string;
