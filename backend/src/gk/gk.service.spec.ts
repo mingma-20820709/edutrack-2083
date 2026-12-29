@@ -22,6 +22,30 @@ describe('GkService', () => {
     );
   });
 
+  it('rejects a knowledge record whose scope conflicts with its root category', async () => {
+    const categoryId = new Types.ObjectId();
+    categoryModel.findOne.mockReturnValue({
+      select: vi.fn().mockResolvedValue({ _id: categoryId, knowledgeScope: 'NEPAL' }),
+    });
+    const validate = (service as unknown as {
+      assertKnowledgeCategoryScope: (categoryId: string, scope: 'NEPAL' | 'WORLD') => Promise<void>;
+    }).assertKnowledgeCategoryScope.bind(service);
+
+    await expect(validate(String(categoryId), 'WORLD')).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('accepts a knowledge record scope that matches its root category', async () => {
+    const categoryId = new Types.ObjectId();
+    categoryModel.findOne.mockReturnValue({
+      select: vi.fn().mockResolvedValue({ _id: categoryId, knowledgeScope: 'WORLD' }),
+    });
+    const validate = (service as unknown as {
+      assertKnowledgeCategoryScope: (categoryId: string, scope: 'NEPAL' | 'WORLD') => Promise<void>;
+    }).assertKnowledgeCategoryScope.bind(service);
+
+    await expect(validate(String(categoryId), 'WORLD')).resolves.toBeUndefined();
+  });
+
   it('requires exactly one correct option for single-answer MCQ', () => {
     const validate = (service as unknown as { assertQuestionAnswerConfiguration: (type: string, options: Array<{ text: string; isCorrect: boolean }>) => void }).assertQuestionAnswerConfiguration.bind(service);
     expect(() => validate('mcq', [
