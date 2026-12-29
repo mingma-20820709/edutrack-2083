@@ -13,6 +13,10 @@ export class SharedQuestionOption {
   @Prop({ trim: true, maxlength: 500 })
   textNepali?: string;
 
+  // Present when a shared option is sourced from an approved public GK fact.
+  @Prop({ type: Types.ObjectId, ref: 'GkKnowledgeRecord' })
+  knowledgeRecordId?: Types.ObjectId;
+
   @Prop({ default: false })
   isCorrect: boolean;
 }
@@ -104,8 +108,12 @@ export class SharedAcademicQuestion {
   @Prop({ trim: true, maxlength: 500 })
   mediaUrl?: string;
 
-  @Prop({ type: String, enum: ['image', 'audio', 'video'] })
-  mediaType?: 'image' | 'audio' | 'video';
+  @Prop({ type: String, enum: ['image', 'audio', 'video', 'document', 'animation'] })
+  mediaType?: 'image' | 'audio' | 'video' | 'document' | 'animation';
+
+  // Describes the prompt's presentation independently from its answer format.
+  @Prop({ type: String, enum: ['text', 'image', 'audio', 'video', 'symbol', 'diagram', 'map', 'document', 'animation', 'equation'], default: 'text' })
+  presentationType?: string;
 
   @Prop({ type: String, enum: SHARED_QUESTION_STATUSES, default: 'pending' })
   status: SharedQuestionStatus;
