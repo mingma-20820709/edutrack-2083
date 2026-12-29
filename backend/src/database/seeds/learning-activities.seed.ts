@@ -4619,6 +4619,24 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'language_structure', indicator: 'Choose appropriate levels of honorific expression in sentences.' },
     ],
   },
+
+  {
+    day: 10, pdfPage: 267, printedPage: 265, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Transcribe the specified story paragraph accurately.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use पदयोग (joined word forms) appropriately.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use पदवियोग (separated word forms) appropriately.' },
+      { skillArea: 'writing', indicator: 'Edit and rewrite a paragraph accurately, applying correct word joining and separation.' },
+    ],
+  },
+  {
+    day: 11, pdfPage: 268, printedPage: 266, unitCode: 'SATHI', themeTitle: 'साथी',
+    outcomes: [
+      { skillArea: 'creative_expression', indicator: 'Rewrite a guided story by changing its characters while retaining a coherent narrative.' },
+      { skillArea: 'writing', indicator: 'Write a guided story with an appropriate title, relevant context and a meaningful conclusion.' },
+      { skillArea: 'speaking', indicator: 'Present a rewritten story orally to the class.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
