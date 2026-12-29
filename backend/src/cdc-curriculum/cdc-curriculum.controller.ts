@@ -1,6 +1,14 @@
-import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+import { ACADEMIC_STAFF_ROLES, UserRole } from '../users/schemas/user.schema.js';
+import { CreateCdcStructureDto, UpdateCdcStructureDto } from './dto/cdc-structure.dto.js';
 import { CdcCurriculumService } from './cdc-curriculum.service.js';
 
+@ApiTags('CDC curriculum')
+@ApiBearerAuth()
 @Controller('cdc-curriculum')
 export class CdcCurriculumController {
   constructor(private readonly service: CdcCurriculumService) {}
@@ -73,6 +81,69 @@ export class CdcCurriculumController {
   @Get('themes')
   themes(@Query() query: Record<string, string | undefined>) {
     return this.service.listThemes(this.filters(query));
+  }
+
+  @Post('domains')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+  createDomain(@Body() dto: CreateCdcStructureDto) {
+    return this.service.createStructure('domain', dto);
+  }
+
+  @Patch('domains/:id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+  updateDomain(@Param('id') id: string, @Body() dto: UpdateCdcStructureDto) {
+    return this.service.updateStructure('domain', id, dto as unknown as Record<string, unknown>);
+  }
+
+  @Delete('domains/:id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+  archiveDomain(@Param('id') id: string) {
+    return this.service.archiveStructure('domain', id);
+  }
+
+  @Post('competencies')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+  createCompetency(@Body() dto: CreateCdcStructureDto) {
+    return this.service.createStructure('competency', dto);
+  }
+
+  @Patch('competencies/:id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+  updateCompetency(@Param('id') id: string, @Body() dto: UpdateCdcStructureDto) {
+    return this.service.updateStructure('competency', id, dto as unknown as Record<string, unknown>);
+  }
+
+  @Delete('competencies/:id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+  archiveCompetency(@Param('id') id: string) {
+    return this.service.archiveStructure('competency', id);
+  }
+
+  @Post('themes')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+  createTheme(@Body() dto: CreateCdcStructureDto) {
+    return this.service.createStructure('theme', dto);
+  }
+
+  @Patch('themes/:id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+  updateTheme(@Param('id') id: string, @Body() dto: UpdateCdcStructureDto) {
+    return this.service.updateStructure('theme', id, dto as unknown as Record<string, unknown>);
+  }
+
+  @Delete('themes/:id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(...ACADEMIC_STAFF_ROLES, UserRole.PLATFORM_ADMIN)
+  archiveTheme(@Param('id') id: string) {
+    return this.service.archiveStructure('theme', id);
   }
 
   @Get('topics')
