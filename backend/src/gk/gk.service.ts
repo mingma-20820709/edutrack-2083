@@ -269,14 +269,49 @@ export class GkService {
 
   private assertKnowledgeAttributes(attributes: any[]) {
     for (const item of attributes) {
-      const supplied = [item.textValue !== undefined, item.numberValue !== undefined, item.dateValue !== undefined, item.booleanValue !== undefined, item.recordValue !== undefined].filter(Boolean).length;
-      if (supplied !== 1) throw new BadRequestException(`Attribute ${item.key} must contain exactly one typed value`);
-      const expected: Record<string, string> = { TEXT: 'textValue', NUMBER: 'numberValue', DATE: 'dateValue', YEAR: 'numberValue', BOOLEAN: 'booleanValue', RECORD_REF: 'recordValue', LOCATION: 'textValue', DATE_RANGE: 'textValue' };
-      if (expected[item.valueType] && item[expected[item.valueType]] === undefined) {
-        throw new BadRequestException(`Attribute ${item.key} has a value that does not match ${item.valueType}`);
+      const key = String(item.key || 'Unknown');
+      const scalarFields = ['textValue', 'numberValue', 'dateValue', 'booleanValue', 'recordValue'];
+      const hasScalar = scalarFields.some((field) => item[field] !== undefined && item[field] !== null);
+      const hasDateRange = item.dateRangeStart !== undefined || item.dateRangeEnd !== undefined;
+      const hasLocation = [item.locationName, item.locationAddress, item.locationCountry, item.latitude, item.longitude]
+        .some((value) => value !== undefined && value !== null && value !== '');
+      const groups = [hasScalar, hasDateRange, hasLocation].filter(Boolean).length;
+      if (groups !== 1) {
+        throw new BadRequestException(`Attribute ${key} must contain exactly one value matching its declared type`);
+      }
+
+      const expected: Record<string, string> = {
+        TEXT: 'textValue', NUMBER: 'numberValue', DATE: 'dateValue',
+        YEAR: 'numberValue', BOOLEAN: 'booleanValue', RECORD_REF: 'recordValue',
+      };
+      if (expected[item.valueType] && (item[expected[item.valueType]] === undefined || hasDateRange || hasLocation)) {
+        throw new BadRequestException(`Attribute ${key} has a value that does not match ${item.valueType}`);
+      }
+      if (item.valueType === 'DATE_RANGE') {
+        if (!item.dateRangeStart || !item.dateRangeEnd || hasScalar || hasLocation) {
+          throw new BadRequestException(`Attribute ${key} needs both start and end dates`);
+        }
+        if (new Date(item.dateRangeEnd).getTime() < new Date(item.dateRangeStart).getTime()) {
+          throw new BadRequestException(`Attribute ${key} end date must not precede its start date`);
+        }
+      } else if (item.valueType === 'LOCATION') {
+        if (!item.locationName?.trim() || hasScalar || hasDateRange) {
+          throw new BadRequestException(`Attribute ${key} needs a location name`);
+        }
+        if ((item.latitude === undefined) !== (item.longitude === undefined)) {
+          throw new BadRequestException(`Attribute ${key} must provide both latitude and longitude`);
+        }
+        if (item.latitude !== undefined && (item.latitude < -90 || item.latitude > 90)) {
+          throw new BadRequestException(`Attribute ${key} latitude must be between -90 and 90`);
+        }
+        if (item.longitude !== undefined && (item.longitude < -180 || item.longitude > 180)) {
+          throw new BadRequestException(`Attribute ${key} longitude must be between -180 and 180`);
+        }
+      } else if (hasDateRange || hasLocation) {
+        throw new BadRequestException(`Attribute ${key} has structured fields that do not match ${item.valueType}`);
       }
       if (item.valueType === 'YEAR' && (!Number.isInteger(item.numberValue) || item.numberValue < -5000 || item.numberValue > 5000)) {
-        throw new BadRequestException(`Attribute ${item.key} must contain a valid year`);
+        throw new BadRequestException(`Attribute ${key} must contain a valid year`);
       }
     }
   }
