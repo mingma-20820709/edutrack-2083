@@ -208,6 +208,12 @@ export class GkService {
   }
 
   async create(dto: CreateGkQuestionDto, userId: string) {
+    if (dto.verificationStatus === 'verified' || dto.verifiedAt) {
+      throw new BadRequestException('New GK questions must pass a separate verification step before they can be marked verified');
+    }
+    if (dto.status === 'approved') {
+      throw new BadRequestException('New GK questions must be created as draft or pending and published through the separate review workflow');
+    }
     await this.assertCategory(dto.categoryId, dto.subcategoryId, dto.subtopicId);
     const optionKnowledgeIds = (dto.options ?? []).flatMap((option) => option.knowledgeRecordId ? [option.knowledgeRecordId] : []);
     this.assertUniqueKnowledgeRecordIds(dto.knowledgeRecordIds ?? []);
@@ -297,6 +303,9 @@ export class GkService {
   }
 
   async update(id: string, dto: UpdateGkQuestionDto) {
+    if (dto.status === 'approved') {
+      throw new BadRequestException('GK questions must be published through the dedicated review action');
+    }
     const question = await this.getQuestion(id);
     const categoryId = dto.categoryId ?? String(question.categoryId);
     const subcategoryId = dto.subcategoryId !== undefined
