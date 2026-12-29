@@ -75,6 +75,11 @@ export class GkQuestion {
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' })
   subcategoryId?: Types.ObjectId;
 
+  // Canonical leaf reference matching knowledge records' topicId.
+  @Prop({ type: Types.ObjectId, ref: 'GkCategory' })
+  topicId?: Types.ObjectId;
+
+  // Legacy alias retained for existing clients and records during migration.
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' })
   subtopicId?: Types.ObjectId;
 
@@ -142,6 +147,6 @@ export class GkQuestion {
 
 export const GkQuestionSchema = SchemaFactory.createForClass(GkQuestion);
 skipSchoolTenant(GkQuestionSchema);
-GkQuestionSchema.index({ scope: 1, categoryId: 1, subcategoryId: 1, subtopicId: 1, difficulty: 1, status: 1 });
+GkQuestionSchema.index({ scope: 1, categoryId: 1, subcategoryId: 1, topicId: 1, difficulty: 1, status: 1 });
 GkQuestionSchema.index({ scope: 1, status: 1, createdAt: -1 });
 GkQuestionSchema.index({ scope: 1, text: 'text', textNepali: 'text' });
