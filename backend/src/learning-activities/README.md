@@ -577,3 +577,24 @@ Day 10 of **घले गाउँ** has been added from the explicit learning-o
 Unit 13 now has Days 1-10 recorded, with **34 normalized outcomes** across ten lesson-day records. The full Grade 4 Nepali seed now contains **376 outcomes across 138 lesson-day records**. Unit 13's remaining lesson-day sequence, Units 14-15, and the detailed row-by-row audit of Units 1-2 are still outstanding. These are seed-only counts; no database import has occurred.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 13 Day 10, printed page 233, readable copy https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 13 completion and Unit 14 — Days 1-8
+
+A source-sequence check confirms that **Unit 13, घले गाउँ, is a 10-work-hour unit**: its Day 10 table on printed page 233 is followed directly by Unit 14 on printed page 234. Therefore Unit 13 is complete at Days 1-10 (34 normalized outcomes); the earlier note that more Unit 13 days remained is superseded.
+
+The seed now adds the first eight lesson-day records for **Unit 14, जुनतारा छुन**:
+- Day 1 — printed page 235 / physical PDF page 237: describe pre-reading visuals; recite the poem with rhythm; identify poem structure; pronounce new vocabulary.
+- Day 2 — printed page 237 / physical PDF page 239: understand and use poem vocabulary; demonstrate contextual comprehension; convert selected rhythmic lines into prose.
+- Day 3 — printed page 239 / physical PDF page 241: explain the poem's meaning and central message; answer poem-based questions; write the overall meaning in the learner's own words.
+- Day 4 — printed page 240 / physical PDF page 242: identify same-sound/similarly structured words and identify letters occurring in the poem's stanzas.
+- Day 5 — printed page 241 / physical PDF page 243: transcribe the specified stanza; describe the poem's meaning; express an independent opinion.
+- Day 6 — printed page 242 / physical PDF page 244: note the poem's content and present a self-introduction.
+- Day 7 — printed page 244 / physical PDF page 246: identify and use grammatical gender agreement.
+- Day 8 — printed page 245 / physical PDF page 247: participate in discussion and interaction; identify and use the different forms of र in context.
+
+These are normalized English renderings of the guide's **learning-outcome column**. Facilitation instructions and assessment prompts are not promoted into outcome records. Unit 14 has 11 work-hours, so Days 9-11 still require extraction. Unit 15 and the detailed row-by-row audit of Units 1-2 also remain outstanding.
+
+The Grade 4 Nepali seed now contains **396 normalized outcomes across 146 lesson-day records**: Unit 13 is complete (34 outcomes / 10 days), and Unit 14 has 20 outcomes / 8 days. Counts refer to source-backed seed records only; no database import has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 14, printed pages 235-245, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
