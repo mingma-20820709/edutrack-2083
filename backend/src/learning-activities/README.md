@@ -772,3 +772,28 @@ The visual page check establishes the daily-table page locations. The English re
 **Unit 3 status:** 12/12 daily tables reviewed; 12/12 page references corrected; 21/21 existing normalized outcome entries reviewed. Overall Grade 4 Nepali seed totals remain **440 outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 3, printed pages 35-50, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+
+### Unit 4 — साथीलाई चिठी: source audit and provenance correction
+
+The eight daily learning-outcome tables for Unit 4 were checked against the first-edition 2080 PDF. The prior seed page references were offset; all eight have been corrected to the physical PDF page index and the printed page shown in the guide:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 54 | 52 |
+| 2 | 56 | 54 |
+| 3 | 57 | 55 |
+| 4 | 58 | 56 |
+| 5 | 59 | 57 |
+| 6 | 61 | 59 |
+| 7 | 63 | 61 |
+| 8 | 64 | 62 |
+
+The source-column comparison covered all **17 retained normalized outcome entries**. One unsupported entry was removed from Day 1: “Read the specified text aloud within the allotted time.” The phrase describes the lesson content/reading task in the left-hand column, not a separate learning outcome in the middle column. The actual outcomes retained for that day are visual comprehension/discussion, expressive reading of the textbook letter, and pronunciation/meaning/use of lesson vocabulary.
+
+Days 2-8 were checked against their outcome columns for silent reading and comprehension, letter-format imitation and writing, transcription/reply writing, courtesy/address vocabulary, question construction and letter composition, good-wishes writing and short-u vowel-sign words, postpositions/conjunctions/particles, and listening/news comprehension. No other outcome wording change was justified in this pass.
+
+**Unit 4 status:** 8/8 daily tables checked; 8/8 page references corrected; 17/17 retained outcome entries reviewed; one unsupported row removed. The seed now contains **440 normalized Grade 4 Nepali outcomes across 159 lesson-day records** after the correction. These remain seed-file records only; no database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 4, printed pages 52-62, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
