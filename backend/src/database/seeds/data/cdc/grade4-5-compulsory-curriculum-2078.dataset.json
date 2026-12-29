@@ -8012,6 +8012,801 @@
         "sourceCodes": [
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-023",
+        "title": "पानीका गुणहरू पहिचान गर्न।",
+        "skillArea": "MATTER",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-024",
+        "title": "पानीका तीन अवस्था चिनेर पानीको अवस्था परिवर्तन प्रक्रियामा तापको भूमिका उल्लेख गर्न।",
+        "skillArea": "MATTER",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-025",
+        "title": "वाष्पीकरण, द्रवीकरण, जम्ने र पग्लने प्रक्रियाको अवलोकन गरी वर्णन गर्न।",
+        "skillArea": "MATTER",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-026",
+        "title": "जलचक्र प्रक्रियाको नमुना तयार गरी प्रदर्शन गर्न।",
+        "skillArea": "MATTER",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-027",
+        "title": "पानीको भौतिक गुणमा हुने अनिच्छित परिवर्तनलाई पानी प्रदूषणका रूपमा व्याख्या गर्न।",
+        "skillArea": "MATTER",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-028",
+        "title": "आफ्नो क्षेत्र वरपर रहेका पानीका स्रोत प्रदूषित हुनुका कारण र प्रदूषण कम गर्न अपनाइएका वा अपनाउन सकिने उपायहरू खोजी गर्न।",
+        "skillArea": "MATTER",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-029",
+        "title": "पानी घट्ट र जलविद्युत् जस्ता प्रविधिमा पानीको प्रयोग बताउन।",
+        "skillArea": "MATTER",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-030",
+        "title": "पानीका स्रोतको संरक्षण गर्ने उपाय बताउन।",
+        "skillArea": "MATTER",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-031",
+        "title": "हावालाई विभिन्न ग्यास, पानीको वाष्प तथा धुलोका कणसहितको मिश्रणका रूपमा परिभाषित गर्न।",
+        "skillArea": "MATTER",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-032",
+        "title": "हावाका भौतिक गुण पहिचान गरी हावाको उपयोगिता उदाहरणसहित व्याख्या गर्न।",
+        "skillArea": "MATTER",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-033",
+        "title": "वरपरको हावाको गुणमा हुने अनिच्छित परिवर्तनलाई वायु प्रदूषणका रूपमा परिभाषित गर्न।",
+        "skillArea": "MATTER",
+        "order": 33,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-034",
+        "title": "स्थानीय स्तरमा वायु प्रदूषणका कारण, असर र न्यूनीकरणका उपाय प्रस्तुत गर्न।",
+        "skillArea": "MATTER",
+        "order": 34,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-035",
+        "title": "चट्टान पहिचान गरी कडा र नरम चट्टानमा वर्गीकरण गर्न।",
+        "skillArea": "MATTER",
+        "order": 35,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-036",
+        "title": "चट्टानका भौतिक गुण र साधारण उपयोग बताउन।",
+        "skillArea": "MATTER",
+        "order": 36,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-037",
+        "title": "शक्तिलाई काम गर्न सक्ने क्षमताका रूपमा उदाहरणसहित परिभाषित गर्न।",
+        "skillArea": "ENERGY",
+        "order": 37,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-038",
+        "title": "मानिस, जनावर तथा इन्जिनलाई आवश्यक पर्ने शक्तिका स्रोत पहिचान गर्न।",
+        "skillArea": "ENERGY",
+        "order": 38,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-039",
+        "title": "दैनिक जीवनमा विद्युत्को प्रयोगका उदाहरण दिन।",
+        "skillArea": "ENERGY",
+        "order": 39,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-040",
+        "title": "विद्युत्का स्रोत पहिचान गरी बताउन।",
+        "skillArea": "ENERGY",
+        "order": 40,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-041",
+        "title": "चालक र अचालक वस्तु छुट्याउन।",
+        "skillArea": "ENERGY",
+        "order": 41,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-042",
+        "title": "चुम्बकको सहायताले चुम्बकीय र अचुम्बकीय वस्तु छुट्याउन।",
+        "skillArea": "ENERGY",
+        "order": 42,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-043",
+        "title": "चुम्बकका गुण प्रदर्शन गरी विभिन्न चुम्बकको चुम्बकीय क्षमता तुलना गर्न।",
+        "skillArea": "ENERGY",
+        "order": 43,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-044",
+        "title": "दैनिक जीवनमा चुम्बकको प्रयोग बताउन।",
+        "skillArea": "ENERGY",
+        "order": 44,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-045",
+        "title": "पृथ्वीको स्वरूप र आकारको वर्णन गर्न।",
+        "skillArea": "EARTH_SPACE",
+        "order": 45,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-046",
+        "title": "स्थलमण्डल, जलमण्डल र वायुमण्डलको परिचय दिन।",
+        "skillArea": "EARTH_SPACE",
+        "order": 46,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-047",
+        "title": "विभिन्न प्रकारका मौसमको परिचय दिन तथा उक्त मौसममा मानिसका गतिविधि वर्णन गर्न।",
+        "skillArea": "EARTH_SPACE",
+        "order": 47,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-048",
+        "title": "मौसमको पूर्वानुमान गर्न।",
+        "skillArea": "EARTH_SPACE",
+        "order": 48,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G4-SCI-LO-049",
+        "title": "प्राकृतिक विपत्तिको परिचय र असर बताउन तथा तिनीहरूबाट बच्ने उपाय अवलम्बन गर्न.",
+        "skillArea": "EARTH_SPACE",
+        "order": 49,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G4",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G4-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-023",
+        "title": "पिण्ड हुने र ठाउँ ओगट्ने वस्तुलाई पदार्थका रूपमा परिभाषित गर्न।",
+        "skillArea": "MATTER",
+        "order": 23,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-024",
+        "title": "पदार्थका भौतिक गुणहरूको परीक्षण गर्न।",
+        "skillArea": "MATTER",
+        "order": 24,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-025",
+        "title": "भौतिक गुणका आधारमा पदार्थलाई ठोस, तरल र ग्यासमा वर्गीकरण गर्न।",
+        "skillArea": "MATTER",
+        "order": 25,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-026",
+        "title": "ठोस, तरल र ग्यासका भौतिक गुणहरूको तुलनात्मक अध्ययन गर्न।",
+        "skillArea": "MATTER",
+        "order": 26,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-027",
+        "title": "तापले पदार्थमा पार्ने असरहरूको व्याख्या गर्न।",
+        "skillArea": "MATTER",
+        "order": 27,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-028",
+        "title": "दैनिक जीवनमा तापका असरका फाइदा र बेफाइदा खोजी गर्न।",
+        "skillArea": "MATTER",
+        "order": 28,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-029",
+        "title": "विभिन्न पदार्थ मिसाई मिश्रण बनाउन र मिश्रणको परिचय दिन।",
+        "skillArea": "MATTER",
+        "order": 29,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-030",
+        "title": "विभिन्न स्वरूपका मिश्रण (ठोस र ठोस, ठोस र तरल, तरल र तरल, तरल र ग्यास, ग्यास र ग्यास) का उदाहरण दिन।",
+        "skillArea": "MATTER",
+        "order": 30,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-031",
+        "title": "समान र असमान मिश्रण छुट्याई तिनीहरूबीच भिन्नता पहिचान गर्न।",
+        "skillArea": "MATTER",
+        "order": 31,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-032",
+        "title": "मिश्रण छुट्याउने सामान्य विधि (हातले टिप्ने, थिग्याउने र निथार्ने, निफन्ने, चाल्ने, छान्ने) प्रयोग गरी मिश्रण छुट्याउन र व्याख्या गर्न।",
+        "skillArea": "MATTER",
+        "order": 32,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-033",
+        "title": "प्रकाशका विभिन्न स्रोत पहिचान गर्न।",
+        "skillArea": "ENERGY",
+        "order": 33,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-034",
+        "title": "पारदर्शी, अर्धपारदर्शी र अपारदर्शी वस्तु पहिचान गरी तिनको उपयोगिता बताउन।",
+        "skillArea": "ENERGY",
+        "order": 34,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-035",
+        "title": "प्रकाशमा सात रङ हुन्छन् भन्ने तथ्य प्रदर्शन गर्न।",
+        "skillArea": "ENERGY",
+        "order": 35,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-036",
+        "title": "ध्वनिलाई वस्तुको कम्पनबाट उत्पन्न हुने शक्तिका रूपमा उदाहरणसहित परिभाषित गर्न।",
+        "skillArea": "ENERGY",
+        "order": 36,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-037",
+        "title": "ध्वनिका विभिन्न स्रोत पहिचान गर्न।",
+        "skillArea": "ENERGY",
+        "order": 37,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-038",
+        "title": "ध्वनिलाई ठूलो र सानो तथा धोत्रो र तीक्ष्ण ध्वनिका रूपमा वर्गीकरण गर्न।",
+        "skillArea": "ENERGY",
+        "order": 38,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-039",
+        "title": "प्रयोगद्वारा धोत्रो र तीक्ष्ण ध्वनि तथा ती ध्वनि उत्पन्न हुने अवस्था पहिचान गर्न।",
+        "skillArea": "ENERGY",
+        "order": 39,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-040",
+        "title": "चर्को आवाजका नकारात्मक असर बताउन।",
+        "skillArea": "ENERGY",
+        "order": 40,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-041",
+        "title": "ध्वनि प्रयोगसम्बन्धी असल आचरण अवलम्बन गर्न।",
+        "skillArea": "ENERGY",
+        "order": 41,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-042",
+        "title": "ड्राई सेल, स्विच, सुचालक तार र टर्चको चित्र वा LED प्रयोग गरी बत्ती बाल्न र यसका आधारमा बन्द र खुला परिपथ वर्णन गर्न।",
+        "skillArea": "ENERGY",
+        "order": 42,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-043",
+        "title": "परिपथमा तार, सेल, चिम र स्विचको कार्य बताउन।",
+        "skillArea": "ENERGY",
+        "order": 43,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-044",
+        "title": "विद्युत्को प्रयोग गर्दा अपनाउनुपर्ने सुरक्षाका उपाय अवलम्बन गर्न।",
+        "skillArea": "ENERGY",
+        "order": 44,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-045",
+        "title": "आकाशमा सूर्य, पृथ्वी, चन्द्रमा र अन्य आकाशीय पिण्ड रहेको तथ्य बताउन।",
+        "skillArea": "EARTH_SPACE",
+        "order": 45,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-046",
+        "title": "पृथ्वी आफ्नो अक्षमा निरन्तर घुमिरहने प्रक्रिया प्रदर्शन गरी दिन र रात हुने कारण व्याख्या गर्न।",
+        "skillArea": "EARTH_SPACE",
+        "order": 46,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-047",
+        "title": "पृथ्वीले सूर्यको वरिपरि र चन्द्रमाले पृथ्वीको वरिपरि परिक्रमा गर्ने प्रक्रिया उपयुक्त मोडेलद्वारा प्रदर्शन गर्न।",
+        "skillArea": "EARTH_SPACE",
+        "order": 47,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
+      },
+      {
+        "code": "BAS2078-G5-SCI-LO-048",
+        "title": "चन्द्रमाको आकारमा आउने परिवर्तन अवलोकन गरी चन्द्रमाका कला सचित्र वर्णन गर्न।",
+        "skillArea": "EARTH_SPACE",
+        "order": 48,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "gradeCode": "G5",
+        "subjectCode": "SCIENCE-TECHNOLOGY",
+        "curriculumSubjectCode": "BAS2078-G5-SCIENCE-TECHNOLOGY",
+        "sourcePage": "80-81",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ]
       }
     ]
   }
