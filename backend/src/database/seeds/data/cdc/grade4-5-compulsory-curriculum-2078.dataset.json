@@ -163,6 +163,23 @@
       ],
       "retrievedAt": "2026-12-29",
       "notes": "Official ERO 117-page Grade 5 NASA framework. Used only as supplementary assessment framework; it is not a CDC curriculum or textbook. The PDF text was inspected. Relevant subject framework sections: Nepali printed p.9 onward, English p.28, Mathematics p.46, Science and Technology p.76. Image screenshot requests were unavailable from the PDF host in this session, so extracted criteria rows remain needs_review pending visual page proofing."
+    },
+    {
+      "code": "CDC-G4-5-NEPALI-SPECIFICATION-GRID-2078",
+      "title": "Basic Level (Grade 4-5) Nepali Specification Grid 2078",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/content/306/basic-level--grade-4-5--nepali-specification-grid/",
+      "sourceType": "official_assessment_specification_grid_page",
+      "publicationDate": "2083-01-08 BS",
+      "verificationStatus": "catalog_verified",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Nepali",
+        "Grade 5 Nepali",
+        "Curriculum 2078 assessment specification grid",
+        "Nepali assessment blueprint and sample questions"
+      ],
+      "notes": "Official CDC publication page identifies the Basic Level (Grade 4-5) Nepali Specification Grid 2078, published 8 Baisakh 2083. This is a high-priority source for reconciling the 67 Grade 4-5 Nepali reading, writing, vocabulary, language-structure and creative-writing outcomes currently held as needs_review. The linked PDF or CDC E-Library item (resource 11152) has not yet been retrieved and inspected; this page alone is catalogue evidence, not permission to verify or rewrite curriculum outcomes."
     }
   ],
   "collections": {
