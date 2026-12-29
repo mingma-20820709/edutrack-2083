@@ -927,3 +927,29 @@ The current seeded outcomes are semantically aligned with the relevant learning-
 **Unit 8 status:** 11/11 daily tables checked; 11/11 page references corrected; 35/35 seeded outcomes reviewed. The total Grade 4 Nepali teacher-guide array remains **437 normalized outcomes across 159 daily records**. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 8, printed pages 118-134, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 9 — घमण्डको फल: source-page and outcome-column audit
+
+The ten daily learning-outcome tables for Unit 9 were checked against rendered pages of the first-edition 2080 guide. The prior seed locations were displaced into the following printed-page sequence. All ten references are now corrected to the physical PDF index and printed page shown in the source:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 138 | 136 |
+| 2 | 140 | 138 |
+| 3 | 142 | 140 |
+| 4 | 143 | 141 |
+| 5 | 146 | 144 |
+| 6 | 147 | 145 |
+| 7 | 149 | 147 |
+| 8 | 151 | 149 |
+| 9 | 152 | 150 |
+| 10 | 154 | 152 |
+
+The outcome-column review found a substantive over-extraction on Day 1. The source table lists only two outcomes: compose a story from the provided pictures and grasp its message; read the specified story paragraphs aloud with appropriate pace, rhythm and expression. The prior seed contained five entries, including pronunciation and vocabulary-use entries that are actually represented in the following day's table, and a comprehension statement not listed as a separate Day 1 outcome. These three unsupported/duplicated Day 1 rows have been removed, and the two retained outcomes have been brought closer to the source wording.
+
+Days 2-10 were compared with the learning-outcome column and retained. This includes Day 6 story sequence, question construction, character comparison and response writing; Day 7 paragraph composition, fact/reason identification, picture description and inference; Day 8 future-tense verb forms; Day 9 chandrabindu/shirbindu, listening comprehension, oral presentation and project work; and Day 10 guided story composition.
+
+**Unit 9 status:** 10/10 daily tables checked; 10/10 page references corrected; 34 original outcome entries reviewed; three Day 1 rows removed, leaving 31 Unit 9 outcomes. Overall seed totals are now **434 normalized outcomes across 159 lesson-day records**. No database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 9, printed pages 136-152, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
