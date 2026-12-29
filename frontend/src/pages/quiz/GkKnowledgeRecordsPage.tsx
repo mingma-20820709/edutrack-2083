@@ -31,6 +31,8 @@ type GkKnowledgeRecord = {
   sources?: Array<{ name: string; url?: string }>;
   verificationStatus: 'unverified' | 'verified' | 'needs_review';
   status: 'draft' | 'pending' | 'approved' | 'rejected';
+  validFrom?: string;
+  validUntil?: string;
 };
 type PageResponse<T> = { data: T[]; pagination: { total: number; page: number; limit: number; totalPages: number } };
 
@@ -65,6 +67,7 @@ export function GkKnowledgeRecordsPage() {
   const [scopeFilter, setScopeFilter] = useState<'NEPAL' | 'WORLD' | null>(null);
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const [asOfDate, setAsOfDate] = useState('');
   const [generationLanguage, setGenerationLanguage] = useState<'english' | 'nepali' | 'bilingual'>('english');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -101,6 +104,7 @@ export function GkKnowledgeRecordsPage() {
           knowledgeScope: scopeFilter || undefined,
           status: statusFilter || undefined,
           search: search.trim() || undefined,
+          asOf: asOfDate || undefined,
         },
       });
       setRecords(data.data);
@@ -112,7 +116,7 @@ export function GkKnowledgeRecordsPage() {
     } finally {
       setLoading(false);
     }
-  }, [scopeFilter, statusFilter, search]);
+  }, [scopeFilter, statusFilter, search, asOfDate]);
 
   useEffect(() => { void loadCategories(); }, [loadCategories]);
   useEffect(() => { void loadRecords(1); }, [loadRecords]);
@@ -336,6 +340,7 @@ export function GkKnowledgeRecordsPage() {
         </Group>
         <Group align="end" mb="md" grow>
           <TextInput label="Search" placeholder="Search English or Nepali records" leftSection={<IconSearch size={16} />} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadRecords(1); }} />
+          <TextInput label="Knowledge valid on" type="date" value={asOfDate} onChange={(event) => setAsOfDate(event.currentTarget.value)} description="Leave blank for facts valid today" />
           <Select label="Question language" value={generationLanguage} onChange={(value) => setGenerationLanguage((value || 'english') as typeof generationLanguage)} data={[{ value: 'english', label: 'English' }, { value: 'nepali', label: 'Nepali' }, { value: 'bilingual', label: 'Bilingual' }]} />
           <Select label="Scope" clearable value={scopeFilter} onChange={(value) => setScopeFilter((value as 'NEPAL' | 'WORLD' | null) || null)} data={[{ value: 'NEPAL', label: 'Nepal GK' }, { value: 'WORLD', label: 'World GK' }]} />
           {canManage && <Select label="Status" clearable value={statusFilter} onChange={setStatusFilter} data={['draft', 'pending', 'approved', 'rejected'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />}
