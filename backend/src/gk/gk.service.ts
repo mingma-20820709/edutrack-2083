@@ -139,9 +139,9 @@ export class GkService {
     if (attribute.semanticType) return attribute.semanticType;
     const key = String(attribute.key || '').toUpperCase();
     const keyTypes: Record<string, string> = {
-      CAPITAL: 'CITY', CAPITAL_CITY: 'CITY', CITY: 'CITY', DISTRICT: 'DISTRICT',
+      CAPITAL: 'CITY', CAPITAL_CITY: 'CITY', CITY: 'CITY', DISTRICT: 'DISTRICT', CONTINENT: 'CONTINENT', OCEAN: 'OCEAN', SEA: 'SEA', DESERT: 'DESERT', ISLAND: 'ISLAND', PENINSULA: 'PENINSULA',
       PROVINCE: 'PROVINCE', COUNTRY: 'COUNTRY', NATION: 'COUNTRY',
-      RIVER: 'RIVER', LAKE: 'LAKE', MOUNTAIN: 'MOUNTAIN', PEAK: 'MOUNTAIN',
+      RIVER: 'RIVER', LAKE: 'LAKE', MOUNTAIN: 'MOUNTAIN', PEAK: 'MOUNTAIN', NATIONAL_PARK: 'NATIONAL_PARK', SPECIES: 'SPECIES',
       LOCATION: 'PLACE', PLACE: 'PLACE', HEADQUARTERS: 'PLACE',
       RULER: 'PERSON', KING: 'PERSON', QUEEN: 'PERSON', PRIME_MINISTER: 'PERSON',
       PRESIDENT: 'PERSON', MAYOR: 'PERSON', FOUNDER: 'PERSON', AUTHOR: 'PERSON',
@@ -151,7 +151,7 @@ export class GkService {
       HEIGHT: 'NUMBER', LENGTH: 'NUMBER', AREA: 'NUMBER', POPULATION: 'NUMBER',
       NUMBER: 'NUMBER', DURATION: 'DURATION', CURRENCY: 'CURRENCY',
       LANGUAGE: 'LANGUAGE', BOOK: 'BOOK', ORGANISATION: 'ORGANISATION',
-      EVENT: 'EVENT', IS_CAPITAL: 'BOOLEAN',
+      EVENT: 'EVENT', TREATY: 'TREATY', AWARD: 'AWARD', INVENTION: 'INVENTION', DISCOVERY: 'DISCOVERY', SPORT: 'SPORT', TOURNAMENT: 'TOURNAMENT', INSTITUTION: 'INSTITUTION', IS_CAPITAL: 'BOOLEAN',
     };
     return keyTypes[key];
   }
@@ -506,7 +506,7 @@ export class GkService {
     for (const item of attributes) {
       const key = String(item.key || 'Unknown');
       if (item.semanticType) {
-        const entityTypes = ['PERSON', 'COUNTRY', 'PROVINCE', 'DISTRICT', 'CITY', 'PLACE', 'RIVER', 'LAKE', 'MOUNTAIN', 'ORGANISATION', 'EVENT', 'BOOK', 'LANGUAGE', 'TEXT'];
+        const entityTypes = ['PERSON', 'COUNTRY', 'PROVINCE', 'DISTRICT', 'CITY', 'PLACE', 'CONTINENT', 'OCEAN', 'SEA', 'RIVER', 'LAKE', 'MOUNTAIN', 'DESERT', 'ISLAND', 'PENINSULA', 'NATIONAL_PARK', 'SPECIES', 'ORGANISATION', 'INSTITUTION', 'EVENT', 'TREATY', 'AWARD', 'BOOK', 'LANGUAGE', 'INVENTION', 'DISCOVERY', 'SPORT', 'TOURNAMENT', 'TEXT'];
         const compatible = item.semanticType === 'DATE' ? item.valueType === 'DATE'
           : item.semanticType === 'YEAR' ? item.valueType === 'YEAR'
             : item.semanticType === 'BOOLEAN' ? item.valueType === 'BOOLEAN'
