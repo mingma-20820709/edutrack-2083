@@ -27,7 +27,7 @@ type GkKnowledgeRecord = {
   titleNepali?: string;
   description?: string;
   descriptionNepali?: string;
-  attributes?: Array<{ key: string; valueType: string; textValue?: string; numberValue?: number }>;
+  attributes?: Array<{ key: string; valueType: string; textValue?: string; numberValue?: number; dateValue?: string; dateRangeStart?: string; dateRangeEnd?: string; booleanValue?: boolean; locationName?: string; locationCountry?: string; latitude?: number; longitude?: number }>;
   sources?: Array<{ name: string; url?: string }>;
   verificationStatus: 'unverified' | 'verified' | 'needs_review';
   status: 'draft' | 'pending' | 'approved' | 'rejected';
@@ -248,7 +248,24 @@ export function GkKnowledgeRecordsPage() {
             <Table.Tbody>
               {records.map((record) => (
                 <Table.Tr key={record._id}>
-                  <Table.Td><Text fw={600}>{record.title}</Text>{record.titleNepali && <Text size="xs" c="dimmed">{record.titleNepali}</Text>}</Table.Td>
+                  <Table.Td>
+                    <Text fw={600}>{record.title}</Text>
+                    {record.titleNepali && <Text size="xs" c="dimmed">{record.titleNepali}</Text>}
+                    {(record.attributes ?? []).map((attribute, index) => {
+                      const value = attribute.valueType === 'DATE_RANGE'
+                        ? `${attribute.dateRangeStart ? new Date(attribute.dateRangeStart).toLocaleDateString() : '—'} – ${attribute.dateRangeEnd ? new Date(attribute.dateRangeEnd).toLocaleDateString() : '—'}`
+                        : attribute.valueType === 'DATE'
+                          ? (attribute.dateValue ? new Date(attribute.dateValue).toLocaleDateString() : '—')
+                          : attribute.valueType === 'LOCATION'
+                            ? [attribute.locationName, attribute.locationCountry].filter(Boolean).join(', ')
+                            : attribute.valueType === 'BOOLEAN'
+                              ? (attribute.booleanValue ? 'Yes' : 'No')
+                              : attribute.valueType === 'YEAR' || attribute.valueType === 'NUMBER'
+                                ? String(attribute.numberValue ?? '—')
+                                : attribute.textValue ?? '—';
+                      return <Text key={`${attribute.key}-${index}`} size="xs" c="dimmed">{attribute.key}: {value}</Text>;
+                    })}
+                  </Table.Td>
                   <Table.Td><Badge variant="light" color={record.knowledgeScope === 'NEPAL' ? 'teal' : 'blue'}>{record.knowledgeScope}</Badge></Table.Td>
                   <Table.Td><Text size="sm">{categoryName(record.categoryId)} / {categoryName(record.subcategoryId)} / {categoryName(record.topicId)}</Text></Table.Td>
                   <Table.Td><Text size="xs">{record.recordType}</Text></Table.Td>
