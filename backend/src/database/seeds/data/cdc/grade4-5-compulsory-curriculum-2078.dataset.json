@@ -12,8 +12,8 @@
     ],
     "subject": "All compulsory curriculum subjects",
     "curriculumEdition": "2078 BS; First Edition 2079",
-    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.",
-    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content."
+    "completeness": "Grade 4–5 curriculum metadata, workloads, competencies and most subject learning outcomes are structured; Nepali Grade 4–5 reading/writing elaborations have been transcribed into a review tranche because some source-page footers identify older editions; Grade 5 textbook catalogue leads have been added without asserting curriculum-version alignment; detailed content, activities and assessment remain in progress.; Mathematics now has a grade-specific five-area/seventeen-unit hierarchy (44 content nodes across Grades 4 and 5), held at needs_review pending image-based page cross-check.; English now has explicit grade-wise Listening, Speaking, Reading and Writing skill-area parent nodes and 33 official grade-specific language-function child nodes, all source-verified from the clearly headed 2078 page 47; the 78 existing grade-wise English learning outcomes are now linked to their exact skill-area parent.; Science and Technology now has eight grade-specific learning-area parents for Grades 4 and 5; all 98 grade-wise outcomes are linked to the matching area and have normalized area keys, held at needs_review pending page/footer cross-check.; Grade 5 Mathematics Measurement sequence corrected to five units (Time, Distance, Capacity, Weight, Perimeter/Area/Volume); the separate Currency unit remains Grade 4 only.; CDC English assessment model now includes shared Grade 4–5 internal/external framework, prescribed component marks and task specifications for reading, writing, listening and speaking.",
+    "notes": "The complete 273-page First Edition 2079 compulsory-subject curriculum has now been inspected as a PDF copy whose cover and approval details match the official CDC catalogue record. The copy is hosted by a school website; the CDC catalogue record remains the official bibliographic source. The document contents identify six CDC-authored subject sections (Nepali, English, Mathematics, Science and Technology, Social Studies and Human Value Education, and Health/Physical/Creative Arts); the mother-tongue/local subject curriculum is developed by the local level. Table 4 prescribes 32 credit hours / 1,024 annual working hours across the grade band: Nepali 5/160, English 5/160, Mathematics 5/160, Science and Technology 5/160, Social Studies and Human Value Education 5/160, Health/Physical/Creative Arts 3/96, and Mother Tongue or Local Subject 4/128. These are credit-hour and annual-working-hour values; the source does not label the first column as weekly periods. The subject-level outcomes, detailed content sequence, activities, assessment and grade-specific differences are not yet fully transcribed. Keep dataset draft and do not apply. Subject-level competencies have now been transcribed from the Nepali (printed pp. 14–15), English (p. 45), Mathematics (p. 61), and Science and Technology (p. 22) sections: 9 Nepali, 9 English, 7 Mathematics and 7 Science and Technology statements. They are stage-level Grade 4–5 competencies, shared across both grade links, not duplicated as grade-specific outcomes. The remaining Social Studies/Human Value Education and Health/Physical/Creative Arts competency sections, all grade-wise learning outcomes, detailed content sequences, learning activities and assessment tables remain to be extracted. Additional extraction, 2026-12-29: 67 Nepali reading and writing elaborations have been transcribed from the Grade 4–5 table pages 15–20. The accessible PDF has conflicting 2075/2076 footer labels on these pages even though the surrounding volume is the 2078 compulsory curriculum; these 67 rows are all marked needs_review and must not be counted as verified until edition/page alignment is confirmed. Grade 5 bibliographic leads now include five subject-level textbook records and six edition records. The Grade 5 English catalogue entry (2023, edition 1, 200 pages), 2080 Nepali and Mathematics publication pages, the translated 2023 Science edition, and 2025 Science/Health-Physical-Creative-Arts catalogue listings are kept separate; none are linked to the 2078 curriculumVersion or curriculumSubject until exact edition compatibility is verified. The catalogue's only Grade 5 Social Studies category entry found is a 2075 title and is intentionally not added as a 2078 textbook. Additional curriculum-tree extraction (2026-12-29): the Mathematics Grade 4–5 content-area table on printed pages 62–65 yields five areas—Geometry, Arithmetic, Measurement, Statistics and Algebra—and 17 units (2, 5, 6, 2 and 2 respectively). These are now stored as separate Grade 4 and Grade 5 `CONTENT_AREA` and `UNIT` parent/child nodes (44 records). Their grade-specific outcomes remain in the learning-outcome collection. All 44 tree nodes are marked `needs_review` pending final page-image cross-check; no textbook chapter titles are inferred. English hierarchy tranche (2026-12-29): Grade 4 and Grade 5 each have four explicit skill-area nodes (Listening, Speaking, Reading and Writing), with all 78 existing English learning outcomes linked to the matching grade/skill parent. The separate language-function tables on printed page 47 provide 16 functions for Grade 4 and 17 for Grade 5; these are represented as two `CONTENT_AREA` roots and 33 `LANGUAGE_FUNCTION` child nodes. All 43 new nodes are `verified` from the CDC-hosted 2078 Grade 4–5 compulsory-curriculum PDF; the Grade 5 list intentionally differs from Grade 4 (for example, congratulating and thanking, apologising, and instructions). Science hierarchy tranche (2026-12-29): the Science and Technology chapter introduction explicitly names eight learning areas—Scientific Learning, Information and Communication Technology, Living and Environment, Classification of Living Beings, Life Process, Matter, Energy in Daily Life, and Earth and Space. Eight grade-specific parent nodes per the curriculum's Grade 4/5 outcome table have been added (16 total). All 98 existing Science outcomes now point to the corresponding parent; the previously blank area labels on 44 outcomes have been populated, and the prior `ENERGY` label is normalized to the curriculum's actual area title `DAILY_LIFE_ENERGY`. Because the accessible scan mixes inconsistent footer/page numbering, the 16 area nodes and the new parent-link metadata remain `needs_review` pending final page-image comparison; this does not change the pre-existing outcome verification state. English language-function elaboration tranche (2026-12-29): all 16 Grade 4 and 17 Grade 5 function nodes now carry grade-specific grammar topics, reading-task suggestions, writing-task suggestions and suggested working hours from the companion English elaboration matrix. Each grade's function-linked workload reconciles to 160 hours. Because the matrix pages carry inconsistent older footer labels in the accessible scan, only the function names from the clearly headed 2078 language-function table remain `verified`; matrix-derived metadata is explicitly marked `elaborationVerificationStatus: needs_review` and is not promoted to verified curriculum content. Mathematics grade-differentiated outcome tranche (2026-12-29): all 34 grade-specific unit nodes now carry the exact Grade 4 or Grade 5 expectation set from the curriculum's content-area/unit matrix on printed pages 62–65. This preserves where the grade-level progression differs (e.g., 7-digit vs 9-digit numbers, fraction identification vs conversion/operations, and bar-chart reading vs data-table/bar-chart construction). Empty cells are kept empty rather than filled by inference. Expectation metadata is `needs_review` pending independent page-image and catalogue-copy reconciliation. Grade-specific Mathematics tree correction (2026-12-29): the Grade 4 measurement sequence has six units (Time, Currency, Distance, Capacity, Weight, Perimeter/Area/Volume), while the Grade 5 sequence has five (Time, Distance, Capacity, Weight, Perimeter/Area/Volume). The Grade 5 tree no longer inherits Grade 4's separate Currency unit; Distance is 3.2, Capacity 3.3, Weight 3.4, and Perimeter/Area/Volume 3.5. Grade 5's four remaining unit codes/orders were realigned accordingly. The earlier duplicated sixth Grade 5 unit node was removed before dataset import; no already-imported database records are affected because this draft dataset has not been applied. Mathematics learning-facilitation and assessment tranche (2026-12-29): all 33 grade-specific unit nodes (17 Grade 4 and 16 Grade 5) now include concise activity suggestions and evidence/assessment ideas, paraphrased from the curriculum's detailed subject-matter sequence tables. This covers manipulatives, place-value work, fraction/decimal models, real-life measurement, bills/budgets, bar charts, algebra cards and balance models. Detailed page/footer labels in this portion of the PDF are inconsistent, so these activity and assessment fields are all marked needs_review; they are not asserted as verified official textbook chapter content. English assessment structure tranche (2026-12-29): the clear 2078-labelled English assessment section on printed pages 59–60 is now structured as 35 content nodes: one shared Grade 4–5 framework; internal/external assessment roots (50 marks each); six internal components (participation 4, reading 8, writing 8, listening 10, speaking 10, terminal tests 10); two external components (reading 25, writing 25); and explicit task-format children (including comprehension formats, story retell, mechanics, paragraph, description, letter/message/email, listen-and-act/draw/answer/follow, dictation, question-answer, picture description, read-aloud, self-description and interview). Internal components sum to 50; external components sum to 50; total assessment weight is 100. The framework links to both Grade 4 and Grade 5 English curriculum-subject records. All framework, component and task rows are verified against the 2078-labelled assessment pages; the task nodes represent suggested assessment formats, not extra assessment weight."
   },
   "sources": [
     {
@@ -4657,6 +4657,684 @@
           "CDC-BASIC-G4-5-COMPULSORY-2078"
         ],
         "description": "Official Science and Technology learning area in the Grade 4–5 compulsory curriculum. Node and outcome links are retained for page-image/edition-footer reconciliation."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT",
+        "title": "English assessment framework — Grades 4–5",
+        "nodeType": "ASSESSMENT_FRAMEWORK",
+        "order": 1,
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "sourceSection": "English > Student Assessment > Internal Assessment and External Assessment",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "totalMarks": 100,
+        "internalMarks": 50,
+        "externalMarks": 50,
+        "description": "Shared Grade 4–5 assessment model. Internal assessment contributes 50 marks and external written assessment contributes 50 marks. Both grade-specific subject links are retained."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL",
+        "title": "Internal assessment (50 marks)",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 50,
+        "overallWeightPercent": 50,
+        "description": "Portfolio-based internal assessment with participation, reading, writing, listening, speaking and terminal-test components."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-EXTERNAL",
+        "title": "External written assessment (50 marks)",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 50,
+        "overallWeightPercent": 50,
+        "description": "Final written assessment focused on reading and writing; grammar is integrated into the writing section."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-PARTICIPATION",
+        "title": "Participation and attendance",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 4,
+        "overallWeightPercent": 4,
+        "internalWeightPercent": 8,
+        "description": "CDC-prescribed internal assessment component; 4 of 50 internal marks."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-PARTICIPATION-TASK-ATTENDANCE_RECORD",
+        "title": "Attendance record",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-PARTICIPATION",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "PARTICIPATION",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-PARTICIPATION-TASK-LEARNING_PARTICIPATION",
+        "title": "Performance in teaching-learning activities",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 2,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-PARTICIPATION",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "PARTICIPATION",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-READING",
+        "title": "Reading",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 8,
+        "overallWeightPercent": 8,
+        "internalWeightPercent": 16,
+        "description": "CDC-prescribed internal assessment component; 8 of 50 internal marks."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-READING-TASK-READING_COMPREHENSION",
+        "title": "Reading text with comprehension items (true/false, gap fill, multiple choice, matching, ordering and short answer)",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "READING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-READING-TASK-STORY_RETELL",
+        "title": "Read a short English story and retell it to the class",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 2,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-READING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "READING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING",
+        "title": "Writing",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 3,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 8,
+        "overallWeightPercent": 8,
+        "internalWeightPercent": 16,
+        "description": "CDC-prescribed internal assessment component; 8 of 50 internal marks."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING-TASK-WRITING_MECHANICS",
+        "title": "Punctuation, spelling and capitalisation task",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "WRITING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING-TASK-PARAGRAPH",
+        "title": "Short paragraph",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 2,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "WRITING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING-TASK-DESCRIPTION",
+        "title": "Description of a person, place or thing",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 3,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "WRITING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING-TASK-PERSONAL_LETTER",
+        "title": "Personal letter",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 4,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "WRITING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING-TASK-MESSAGE_EMAIL",
+        "title": "Message or email",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 5,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "WRITING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING-TASK-COPYING",
+        "title": "Copy a short English story",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 6,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-WRITING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "WRITING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING",
+        "title": "Listening",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 4,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 10,
+        "overallWeightPercent": 10,
+        "internalWeightPercent": 20,
+        "description": "CDC-prescribed internal assessment component; 10 of 50 internal marks."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING-TASK-LISTEN_ACT",
+        "title": "Listen and act",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "LISTENING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING-TASK-LISTEN_DRAW",
+        "title": "Listen and draw",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 2,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "LISTENING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING-TASK-LISTEN_ANSWER",
+        "title": "Listen and answer",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 3,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "LISTENING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING-TASK-LISTEN_FOLLOW",
+        "title": "Listen and follow instructions",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 4,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "LISTENING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING-TASK-DICTATION",
+        "title": "Dictation",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 5,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-LISTENING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "LISTENING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING",
+        "title": "Speaking",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 5,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 10,
+        "overallWeightPercent": 10,
+        "internalWeightPercent": 20,
+        "description": "CDC-prescribed internal assessment component; 10 of 50 internal marks."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING-TASK-QUESTION_ANSWER",
+        "title": "Question and answer",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "SPEAKING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING-TASK-PICTURE_DESCRIPTION",
+        "title": "Describe a picture",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 2,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "SPEAKING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING-TASK-ORAL_DESCRIPTION",
+        "title": "Describe a person, place or object",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 3,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "SPEAKING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING-TASK-READ_ALOUD",
+        "title": "Read aloud",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 4,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "SPEAKING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING-TASK-SELF_INTRODUCTION",
+        "title": "Talk about oneself",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 5,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "SPEAKING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING-TASK-SHORT_INTERVIEW",
+        "title": "Short interview",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 6,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-SPEAKING",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "SPEAKING",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-TERMINAL_TEST",
+        "title": "Terminal tests",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 6,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 10,
+        "overallWeightPercent": 10,
+        "internalWeightPercent": 20,
+        "description": "CDC-prescribed internal assessment component; 10 of 50 internal marks."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-TERMINAL_TEST-TASK-TWO_TERMINAL_TESTS",
+        "title": "Conduct two terminal tests and convert each result to five marks",
+        "nodeType": "ASSESSMENT_TASK",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-INTERNAL-TERMINAL_TEST",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "59-60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "skillArea": "TERMINAL_TEST",
+        "description": "Suggested task format explicitly listed in the CDC Grade 4–5 English internal-assessment specifications."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-EXTERNAL-READING",
+        "title": "External reading paper",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 1,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-EXTERNAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 25,
+        "overallWeightPercent": 25,
+        "description": "Reading carries 25 of the 50 external marks; tasks should assess literal comprehension, reorganisation and simple inference using practiced text types."
+      },
+      {
+        "code": "BAS2078-G4-5-ENG-ASSESSMENT-EXTERNAL-WRITING",
+        "title": "External writing paper",
+        "nodeType": "ASSESSMENT_COMPONENT",
+        "order": 2,
+        "parentCode": "BAS2078-G4-5-ENG-ASSESSMENT-EXTERNAL",
+        "curriculumVersionCode": "BASIC-2078-G4-5-COMPULSORY",
+        "subjectCode": "ENGLISH",
+        "curriculumSubjectCodes": [
+          "BAS2078-G4-ENGLISH",
+          "BAS2078-G5-ENGLISH"
+        ],
+        "sourcePage": "60",
+        "verificationStatus": "verified",
+        "sourceCodes": [
+          "CDC-BASIC-G4-5-COMPULSORY-2078"
+        ],
+        "marks": 25,
+        "overallWeightPercent": 25,
+        "description": "Writing carries 25 of the 50 external marks. Grammar is incorporated within the writing section rather than treated as a separate paper."
       }
     ],
     "cdc_learning_outcomes": [
