@@ -4463,6 +4463,67 @@ const gradeFourNepaliTeacherGuideRows: Array<{ day: number; pdfPage: number; pri
       { skillArea: 'writing', indicator: 'Review and improve story content in response to feedback.' },
     ],
   },
+
+  {
+    day: 1, pdfPage: 237, printedPage: 235, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Observe and describe visuals related to the poem and its theme.' },
+      { skillArea: 'reading', indicator: 'Recite the textbook poem with appropriate rhythm and expression.' },
+      { skillArea: 'language_structure', indicator: 'Identify the structure and form of the textbook poem.' },
+      { skillArea: 'vocabulary', indicator: 'Pronounce new words used in the poem accurately.' },
+    ],
+  },
+  {
+    day: 2, pdfPage: 239, printedPage: 237, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'vocabulary', indicator: 'Understand the meanings of words used in the poem and use them in sentences.' },
+      { skillArea: 'reading', indicator: 'Read the poem and demonstrate contextual comprehension.' },
+      { skillArea: 'writing', indicator: 'Convert selected rhythmic lines of the poem into prose.' },
+    ],
+  },
+  {
+    day: 3, pdfPage: 241, printedPage: 239, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'reading', indicator: 'Explain the meaning and central message of the poem.' },
+      { skillArea: 'reading', indicator: 'Answer questions based on the ideas expressed in the poem.' },
+      { skillArea: 'writing', indicator: 'Write the overall meaning of the poem in the learner’s own words.' },
+    ],
+  },
+  {
+    day: 4, pdfPage: 242, printedPage: 240, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify words in the poem that have the same sounds and similar structures.' },
+      { skillArea: 'language_structure', indicator: 'Identify letters occurring in the stanzas of the poem.' },
+    ],
+  },
+  {
+    day: 5, pdfPage: 243, printedPage: 241, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Transcribe the specified stanza of the poem accurately.' },
+      { skillArea: 'writing', indicator: 'Describe the meaning of the poem.' },
+      { skillArea: 'speaking', indicator: 'Express an independent opinion based on the poem.' },
+    ],
+  },
+  {
+    day: 6, pdfPage: 244, printedPage: 242, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'writing', indicator: 'Take notes on the content of the specified poem.' },
+      { skillArea: 'speaking', indicator: 'Present a self-introduction.' },
+    ],
+  },
+  {
+    day: 7, pdfPage: 246, printedPage: 244, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'language_structure', indicator: 'Identify and use grammatical gender agreement in sentences.' },
+    ],
+  },
+  {
+    day: 8, pdfPage: 247, printedPage: 245, unitCode: 'JUNATARA', themeTitle: 'जुनतारा छुन',
+    outcomes: [
+      { skillArea: 'speaking', indicator: 'Participate in discussion and interaction on the specified topic.' },
+      { skillArea: 'language_structure', indicator: 'Identify and use the different forms of the Nepali letter र in context.' },
+    ],
+  },
 ];
 const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideRows.flatMap((group) =>
   group.outcomes.map((outcome, index) => ({
@@ -4473,7 +4534,7 @@ const gradeFourNepaliTeacherGuideLearningOutcomes = gradeFourNepaliTeacherGuideR
     indicator: outcome.indicator,
     suggestedAssessmentTasks: ['Teacher-guided oral or written task based on the lesson outcome'],
     suggestedAssessmentTools: ['Teacher observation', 'Learner oral or written response'],
-    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती', PRIDE: 'Unit 9: घमण्डको फल', RIVER: 'Unit 10: सानी नदी', MUSEUM: 'Unit 11: नारायणहिटी दरबार सङ्ग्रहालय', NISAFF: 'Unit 12: निसाफ', GHALEGAUN: 'Unit 13: घले गाउँ' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
+    sourceLocation: { pdfPage: group.pdfPage, printedPage: group.printedPage, section: ({ GURU: 'Unit 1: सबै मेरा गुरु', MURTI: 'Unit 2: सुनको मूर्ति', BOOK: 'Unit 3: मलाई पुस्तक मन पर्छ', LETTER: 'Unit 4: साथीलाई चिठी', SPORTS: 'Unit 5: खेलकुदको महत्व', LIE: 'Unit 6: भुटको परिणाम', MAHAVIR: 'Unit 7: समाजसेवी महावीर पुन', ASPARAGUS: 'Unit 8: कुरिलो खेती', PRIDE: 'Unit 9: घमण्डको फल', RIVER: 'Unit 10: सानी नदी', MUSEUM: 'Unit 11: नारायणहिटी दरबार सङ्ग्रहालय', NISAFF: 'Unit 12: निसाफ', GHALEGAUN: 'Unit 13: घले गाउँ', JUNATARA: 'Unit 14: जुनतारा छुन' }[group.unitCode ?? 'GURU']) + '; Day ' + group.day + '; learning-outcome column; normalized English rendering' },
   })),
 );
 
