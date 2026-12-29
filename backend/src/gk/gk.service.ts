@@ -388,8 +388,8 @@ export class GkService {
     await this.assertKnowledgeCategoryScope(dto.categoryId, dto.knowledgeScope);
     this.assertKnowledgeValidity(dto.validFrom, dto.validUntil);
     this.assertKnowledgeAttributes(dto.attributes ?? []);
-    if (dto.status === 'approved' && (dto.verificationStatus !== 'verified' || !dto.sources?.length)) {
-      throw new BadRequestException('A knowledge record needs verified status and at least one source before approval');
+    if (dto.status === 'approved') {
+      throw new BadRequestException('New knowledge records must be created as draft or pending and published through the separate review workflow');
     }
     await this.assertKnowledgeRelationships(dto.relationships ?? []);
     return new this.knowledgeModel({
