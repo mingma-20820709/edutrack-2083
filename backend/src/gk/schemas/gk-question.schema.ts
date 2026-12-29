@@ -3,6 +3,8 @@ import { Types } from 'mongoose';
 import { skipSchoolTenant } from '../../schools/school-tenant.plugin.js';
 
 export const GK_QUESTION_TYPES = ['mcq', 'multiple_choice', 'true_false', 'short_answer', 'image_based', 'audio_based'] as const;
+export const GK_PRESENTATION_TYPES = ['text', 'image', 'audio', 'video', 'symbol', 'diagram', 'map', 'document', 'animation', 'equation'] as const;
+export const GK_MEDIA_TYPES = ['image', 'audio', 'video', 'document', 'animation'] as const;
 export type GkQuestionType = (typeof GK_QUESTION_TYPES)[number];
 export const GK_DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type GkDifficulty = (typeof GK_DIFFICULTIES)[number];
@@ -103,8 +105,12 @@ export class GkQuestion {
   @Prop({ trim: true, maxlength: 500 })
   mediaUrl?: string;
 
-  @Prop({ type: String, enum: ['image', 'audio'] })
-  mediaType?: 'image' | 'audio';
+  // Presentation describes what the participant sees/hears; type remains the response/evaluation format.
+  @Prop({ type: String, enum: GK_PRESENTATION_TYPES, default: 'text' })
+  presentationType: (typeof GK_PRESENTATION_TYPES)[number];
+
+  @Prop({ type: String, enum: GK_MEDIA_TYPES })
+  mediaType?: (typeof GK_MEDIA_TYPES)[number];
 
   @Prop({ type: String, enum: GK_QUESTION_STATUSES, default: 'approved' })
   status: GkQuestionStatus;
