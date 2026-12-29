@@ -303,6 +303,23 @@
         "Assessment blueprint and model questions"
       ],
       "notes": "Official CDC publication page and CDC specification-grid category listing identify a Grade 4-5 Health, Physical and Creative Arts specification grid, published 9 Bhadra 2082. The linked document has not yet been retrieved and inspected. This source is registered for assessment-framework cross-checking only; it does not replace the 2078 curriculum or authorize new curriculum outcomes."
+    },
+    {
+      "code": "CDC-G4-SOCIAL-STUDIES-TEXTBOOK-2079-PDF-COPY",
+      "title": "सामाजिक अध्ययन तथा मानव मूल्य शिक्षा, कक्षा ४ — २०७९ (PDF copy)",
+      "publisher": "Curriculum Development Centre, Nepal (book attribution); third-party PDF host",
+      "url": "https://media.edusanjal.com/u/grade-4-social-studies.pdf",
+      "documentUrl": "https://media.edusanjal.com/u/grade-4-social-studies.pdf",
+      "publicationYear": "2079 BS",
+      "sourceType": "third_party_hosted_cdc_textbook_pdf_copy",
+      "verificationStatus": "needs_review",
+      "retrievedAt": "2026-12-29",
+      "coverage": [
+        "Grade 4 Social Studies and Human Value Education textbook",
+        "Unit and lesson structure",
+        "Textbook activities and exercises"
+      ],
+      "notes": "A search-indexed PDF copy is attributed to the CDC Grade 4 Social Studies and Human Value Education textbook; the official CDC Grade Four catalogue independently lists the matching title and publication year 2079 BS. The PDF itself has not been fully downloaded or visually inspected in this session. Use only as a provisional textbook-content source; do not use it to verify curriculum outcomes or mark its lesson hierarchy verified until the PDF and edition are checked against the official catalogue."
     }
   ],
   "collections": {
@@ -977,7 +994,8 @@
         "language": "Nepali",
         "verificationStatus": "verified",
         "sourceCodes": [
-          "CDC-CATALOG-G4-TEXTBOOKS"
+          "CDC-CATALOG-G4-TEXTBOOKS",
+          "CDC-G4-SOCIAL-STUDIES-TEXTBOOK-2079-PDF-COPY"
         ]
       },
       {
