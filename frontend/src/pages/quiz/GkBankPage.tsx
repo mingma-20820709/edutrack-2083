@@ -3,7 +3,7 @@ import {
   Badge, Button, Card, Checkbox, Group, Modal, MultiSelect, Pagination,
   Select, SimpleGrid, Stack, Table, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
-import { IconPlus, IconSearch, IconTrash, IconEdit, IconBook } from '@tabler/icons-react';
+import { IconPlus, IconSearch, IconTrash, IconEdit, IconBook, IconFlag } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../../lib/api';
 import { useAuth } from '../../lib/useAuth';
@@ -52,6 +52,11 @@ export function GkBankPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({ ...emptyForm });
+  const [reportOpened, setReportOpened] = useState(false);
+  const [reportQuestion, setReportQuestion] = useState<GkQuestion | null>(null);
+  const [reportReason, setReportReason] = useState('incorrect_fact');
+  const [reportDetails, setReportDetails] = useState('');
+  const [reportSaving, setReportSaving] = useState(false);
 
   const parents = useMemo(() => categories.filter((item) => !item.parentId && (!scopeFilter || item.knowledgeScope === scopeFilter)), [categories, scopeFilter]);
   const children = useMemo(() => categories.filter((item) => item.parentId === form.categoryId), [categories, form.categoryId]);
@@ -208,6 +213,31 @@ export function GkBankPage() {
     }
   };
 
+  const submitQuestionReport = async () => {
+    if (!reportQuestion || !reportDetails.trim()) {
+      notifications.show({ title: 'Please describe the issue', message: 'Add enough detail for the GK team to investigate.', color: 'yellow' });
+      return;
+    }
+    setReportSaving(true);
+    try {
+      await api.post('/gk/question-reports', {
+        questionId: reportQuestion._id,
+        reason: reportReason,
+        details: reportDetails.trim(),
+      });
+      notifications.show({ title: 'Correction report submitted', message: 'The Platform Admin team can now review this question.', color: 'green' });
+      setReportOpened(false);
+      setReportQuestion(null);
+      setReportDetails('');
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      notifications.show({ title: 'Could not submit report', message: Array.isArray(message) ? message.join(', ') : message || 'Please try again.', color: 'red' });
+    } finally {
+      setReportSaving(false);
+    }
+  };
+
   const categoryName = (value: GkCategory | string | undefined) => {
     if (!value) return '—';
     if (typeof value !== 'string') return value.name;
@@ -248,7 +278,7 @@ export function GkBankPage() {
         </Group>
         <Table.ScrollContainer minWidth={760}>
           <Table striped highlightOnHover>
-            <Table.Thead><Table.Tr><Table.Th>Question</Table.Th><Table.Th>Category</Table.Th><Table.Th>Difficulty</Table.Th><Table.Th>Language</Table.Th><Table.Th>{canManage ? 'Review status' : 'Availability'}</Table.Th>{canManage && <Table.Th>Actions</Table.Th>}</Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>Question</Table.Th><Table.Th>Category</Table.Th><Table.Th>Difficulty</Table.Th><Table.Th>Language</Table.Th><Table.Th>{canManage ? 'Review status' : 'Availability'}</Table.Th>{(canManage || user?.role !== 'platform_admin') && <Table.Th>Actions</Table.Th>}</Table.Tr></Table.Thead>
             <Table.Tbody>
               {questions.map((question) => (
                 <Table.Tr key={question._id}>
@@ -258,9 +288,10 @@ export function GkBankPage() {
                   <Table.Td>{question.language}</Table.Td>
                   <Table.Td>{canManage ? <Stack gap={4}><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge><Badge variant="outline" color={question.verificationStatus === 'verified' ? 'teal' : 'gray'}>{question.verificationStatus || 'unverified'}</Badge></Stack> : <Badge color="green">Published</Badge>}</Table.Td>
                   {canManage && <Table.Td><Group gap={6} wrap="nowrap">{['pending', 'draft'].includes(question.status) && question.verificationStatus !== 'verified' && <Button size="xs" color="teal" variant="light" onClick={() => void verifyQuestion(question)}>Verify</Button>}{['pending', 'draft'].includes(question.status) && question.verificationStatus === 'verified' && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></Group></Table.Td>}
+                  {!canManage && <Table.Td><Button size="xs" variant="light" color="orange" leftSection={<IconFlag size={14} />} onClick={() => { setReportQuestion(question); setReportReason('incorrect_fact'); setReportDetails(''); setReportOpened(true); }}>Report issue</Button></Table.Td>}
                 </Table.Tr>
               ))}
-              {!questions.length && <Table.Tr><Table.Td colSpan={canManage ? 6 : 5}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading questions…' : 'No independent GK questions found.'}</Text></Table.Td></Table.Tr>}
+              {!questions.length && <Table.Tr><Table.Td colSpan={canManage ? 6 : 6}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading questions…' : 'No independent GK questions found.'}</Text></Table.Td></Table.Tr>}
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>
@@ -335,6 +366,24 @@ export function GkBankPage() {
             <MultiSelect label="Compatible round formats" placeholder="Choose formats (leave empty for any format)" searchable clearable value={form.compatibleRoundFormats} onChange={(value) => setForm((old) => ({ ...old, compatibleRoundFormats: value }))} data={['standard_qa', 'direct_answer', 'mcq', 'written', 'true_false', 'fill_blank', 'one_word', 'matching', 'buzzer', 'early_buzzer', 'rapid_fire', 'fastest_finger', 'picture', 'audio', 'video', 'riddle', 'sequence', 'logical_reasoning', 'team_consensus', 'general_knowledge', 'current_affairs', 'geography', 'history', 'science', 'technology', 'sports', 'literature_language', 'culture_heritage', 'local_knowledge'].map((value) => ({ value, label: value.replaceAll('_', ' ') }))} />
           </SimpleGrid>
           <Group justify="flex-end"><Button variant="default" onClick={() => setOpened(false)}>Cancel</Button><Button loading={saving} onClick={() => void save()}>{editingId ? 'Save changes' : 'Save GK question'}</Button></Group>
+        </Stack>
+      </Modal>
+
+      <Modal opened={reportOpened} onClose={() => setReportOpened(false)} title="Report a GK question issue" size="lg">
+        <Stack>
+          <Text size="sm" c="dimmed">Your school can flag a possible factual, answer, translation, or source issue. This does not edit the shared question bank; Platform Admin reviews every report.</Text>
+          {reportQuestion && <Card withBorder radius="md" p="sm"><Text fw={600}>{reportQuestion.text}</Text>{reportQuestion.textNepali && <Text size="sm" lang="ne" c="dimmed">{reportQuestion.textNepali}</Text>}</Card>}
+          <Select label="Issue type" value={reportReason} onChange={(value) => setReportReason(value || 'other')} data={[
+            { value: 'incorrect_fact', label: 'Fact appears incorrect' },
+            { value: 'incorrect_answer', label: 'Correct answer or options are wrong' },
+            { value: 'translation_issue', label: 'Nepali / English translation issue' },
+            { value: 'outdated_information', label: 'Information is outdated' },
+            { value: 'source_issue', label: 'Source or reference issue' },
+            { value: 'media_issue', label: 'Image, audio, or video issue' },
+            { value: 'other', label: 'Other' },
+          ]} />
+          <Textarea label="Describe the issue" required minRows={4} maxLength={2000} value={reportDetails} onChange={(event) => setReportDetails(event.currentTarget.value)} placeholder="Explain what seems wrong and, if possible, provide a reliable correction or source." />
+          <Group justify="flex-end"><Button variant="default" onClick={() => setReportOpened(false)}>Cancel</Button><Button loading={reportSaving} onClick={() => void submitQuestionReport()}>Submit report</Button></Group>
         </Stack>
       </Modal>
     </div>
