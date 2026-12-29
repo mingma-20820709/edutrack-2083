@@ -725,6 +725,18 @@ describe('GkService', () => {
     });
   });
 
+  it('rejects bilingual question imports without reviewed Nepali content', async () => {
+    const item = {
+      text: 'What is the capital of Nepal?', type: 'short_answer', correctAnswer: 'Kathmandu',
+      categoryId: new Types.ObjectId().toString(), sourceName: 'Reviewed reference source',
+      explanation: 'The cited source identifies Kathmandu as the capital.',
+      difficulty: 'easy', language: 'bilingual', questionFormat: 'TEXT', presentationType: 'text',
+    };
+    await expect(service.importQuestions([item] as any, 'preview', String(new Types.ObjectId())))
+      .rejects.toThrow(/needs reviewed Nepali question, answer and explanation text/);
+    expect(questionModel.find).not.toHaveBeenCalled();
+  });
+
   it('rejects question import rows without factual provenance', async () => {
     const item = {
       text: 'What is the answer?', type: 'short_answer', correctAnswer: 'Answer',
