@@ -18,7 +18,7 @@ export const GkKnowledgeLabelSchema = SchemaFactory.createForClass(GkKnowledgeLa
 @Schema({ _id: false })
 export class GkKnowledgeAttribute {
   @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 }) key: string;
-  @Prop({ required: true, enum: GK_ATTRIBUTE_TYPES }) valueType: typeof GK_ATTRIBUTE_TYPES[number];
+  @Prop({ type: String, required: true, enum: GK_ATTRIBUTE_TYPES }) valueType: typeof GK_ATTRIBUTE_TYPES[number];
   @Prop({ type: String, enum: GK_ATTRIBUTE_SEMANTIC_TYPES }) semanticType?: typeof GK_ATTRIBUTE_SEMANTIC_TYPES[number];
   @Prop({ type: String }) textValue?: string;
   @Prop({ type: Number }) numberValue?: number;
@@ -59,7 +59,7 @@ export const GkKnowledgeSourceSchema = SchemaFactory.createForClass(GkKnowledgeS
 @Schema({ timestamps: true, collection: 'gk_knowledge_records' })
 export class GkKnowledgeRecord {
   @Prop({ type: String, enum: ['global'], default: 'global', required: true }) scope: 'global';
-  @Prop({ required: true, enum: GK_KNOWLEDGE_SCOPES }) knowledgeScope: typeof GK_KNOWLEDGE_SCOPES[number];
+  @Prop({ type: String, required: true, enum: GK_KNOWLEDGE_SCOPES }) knowledgeScope: typeof GK_KNOWLEDGE_SCOPES[number];
   @Prop({ type: Types.ObjectId, ref: 'GkCategory', required: true }) categoryId: Types.ObjectId;
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' }) subcategoryId?: Types.ObjectId;
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' }) topicId?: Types.ObjectId;
