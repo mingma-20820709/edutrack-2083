@@ -193,10 +193,10 @@ export function GkKnowledgeRecordsPage() {
         descriptionNepali: form.descriptionNepali.trim() || undefined,
         attributes,
         sources: [{ name: form.sourceName.trim(), url: form.sourceUrl.trim() || undefined }],
-        verificationStatus: 'verified',
+        verificationStatus: 'needs_review',
         status: 'pending',
       });
-      notifications.show({ title: 'Knowledge record submitted', message: 'It is pending publication review.', color: 'green' });
+      notifications.show({ title: 'Knowledge record submitted', message: 'It is pending fact verification and publication review.', color: 'green' });
       setOpened(false);
       setForm({ ...emptyForm });
       await loadRecords(1);
@@ -230,6 +230,18 @@ export function GkKnowledgeRecordsPage() {
         message: Array.isArray(message) ? message.join(', ') : message || 'Add more approved records with matching fact attributes.',
         color: 'yellow',
       });
+    }
+  };
+
+  const verifyRecord = async (record: GkKnowledgeRecord) => {
+    try {
+      await api.patch(`/gk/knowledge-records/${record._id}`, { verificationStatus: 'verified' });
+      notifications.show({ title: 'Fact marked as verified', message: 'It is now eligible for a separate publication approval decision.', color: 'teal' });
+      await loadRecords(page);
+    } catch (error: unknown) {
+      const response = error as { response?: { data?: { message?: string | string[] } } };
+      const message = response.response?.data?.message;
+      notifications.show({ title: 'Verification failed', message: Array.isArray(message) ? message.join(', ') : message || 'Check the source and record details.', color: 'red' });
     }
   };
 
@@ -309,8 +321,10 @@ export function GkKnowledgeRecordsPage() {
                   <Table.Td><Badge color={record.verificationStatus === 'verified' ? 'teal' : 'gray'}>{record.verificationStatus}</Badge></Table.Td>
                   <Table.Td><Badge color={record.status === 'approved' ? 'green' : record.status === 'rejected' ? 'red' : 'yellow'}>{record.status}</Badge></Table.Td>
                   <Table.Td>
-                    {canManage && record.status === 'pending' && record.verificationStatus === 'verified'
-                      ? <Group gap={4} wrap="nowrap"><Button size="xs" color="green" onClick={() => void reviewRecord(record, 'approved')}>Approve</Button><Button size="xs" color="red" variant="subtle" onClick={() => void reviewRecord(record, 'rejected')}>Reject</Button></Group>
+                    {canManage && record.status === 'pending'
+                      ? record.verificationStatus === 'verified'
+                        ? <Group gap={4} wrap="nowrap"><Button size="xs" color="green" onClick={() => void reviewRecord(record, 'approved')}>Publish</Button><Button size="xs" color="red" variant="subtle" onClick={() => void reviewRecord(record, 'rejected')}>Reject</Button></Group>
+                        : <Button size="xs" variant="light" color="teal" onClick={() => void verifyRecord(record)}>Mark verified</Button>
                       : <Text size="xs" c="dimmed">—</Text>}
                   </Table.Td>
                 </Table.Tr>
@@ -322,7 +336,7 @@ export function GkKnowledgeRecordsPage() {
         {totalPages > 1 && <Group justify="center" mt="md"><Pagination value={page} onChange={(value) => void loadRecords(value)} total={totalPages} /></Group>}
       </Card>
 
-      <Modal opened={opened} onClose={() => setOpened(false)} title="Add verified GK knowledge record" size="lg">
+      <Modal opened={opened} onClose={() => setOpened(false)} title="Add GK knowledge record" size="lg">
         <Stack>
           <Text size="sm" c="dimmed">Add one fact or entity record. Attach a reliable source. Publication still requires platform review.</Text>
           <SimpleGrid cols={{ base: 1, sm: 2 }}>
