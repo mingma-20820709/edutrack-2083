@@ -900,3 +900,30 @@ Other seeded Unit 7 outcomes were retained after comparison with the correspondi
 **Unit 7 status:** 12/12 daily tables checked; 12/12 page references corrected; 34/34 seeded outcomes reviewed. The current Grade 4 Nepali teacher-guide array contains **437 normalized outcomes across 159 daily records**. No database import or staging/production write has been performed.
 
 Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 7, printed pages 100-116, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
+
+
+### Unit 8 — कुरिलो खेती: source-page and outcome-column audit
+
+The eleven daily learning-outcome tables for Unit 8 were checked against the first-edition 2080 PDF. The original seed page references were displaced into the following unit. The lesson sequence **कुरिलो खेती** actually begins at printed page 119 and its eleven daily tables continue through printed page 134. The seed now uses these verified physical PDF page indexes and printed-page footers:
+
+| Day | PDF page index | Printed page |
+|---:|---:|---:|
+| 1 | 121 | 119 |
+| 2 | 123 | 121 |
+| 3 | 124 | 122 |
+| 4 | 125 | 123 |
+| 5 | 128 | 126 |
+| 6 | 129 | 127 |
+| 7 | 131 | 129 |
+| 8 | 132 | 130 |
+| 9 | 133 | 131 |
+| 10 | 134 | 132 |
+| 11 | 136 | 134 |
+
+The source learning-outcome columns were compared with all **35 seeded English outcome statements** across the eleven days. The retained progression is: visual description, topic discussion, expressive reading and lesson vocabulary (Days 1-2); reading comprehension and essay structure (Days 3-5); main ideas, question formation and summary writing (Days 6-7); paragraph writing and topic-focused conversation (Day 8); present-tense verb forms (Day 9); छ्य/क्ष spelling patterns, listening comprehension and the specified project task (Day 10); and information gathering on occupations/businesses followed by paragraph composition (Day 11).
+
+The current seeded outcomes are semantically aligned with the relevant learning-outcome columns. Teaching instructions and assessment prompts have not been added as outcomes. This is a first-pass semantic comparison and normalized English rendering, not a certified word-for-word translation.
+
+**Unit 8 status:** 11/11 daily tables checked; 11/11 page references corrected; 35/35 seeded outcomes reviewed. The total Grade 4 Nepali teacher-guide array remains **437 normalized outcomes across 159 daily records**. No database import or staging/production write has been performed.
+
+Source: *Nepali Teacher Guide, Grade 4*, first edition 2080, Unit 8, printed pages 118-134, https://tejbinayak.edu.np/wp-content/uploads/2025/06/TG-Nepali-Grade-4.pdf.
