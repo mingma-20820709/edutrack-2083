@@ -86,6 +86,11 @@ describe('GkService', () => {
     expect(() => validate([{ key: 'EVENT_PERIOD', valueType: 'DATE_RANGE', dateRangeStart: new Date('1950-01-01') }])).toThrow(BadRequestException);
   });
 
+  it('rejects an attribute carrying more than one scalar value', () => {
+    const validate = (service as unknown as { assertKnowledgeAttributes: (attributes: any[]) => void }).assertKnowledgeAttributes.bind(service);
+    expect(() => validate([{ key: 'FOUNDING_YEAR', valueType: 'YEAR', numberValue: 1950, textValue: '1950' }])).toThrow(BadRequestException);
+  });
+
   it('accepts structured locations and validates coordinate pairs and ranges', () => {
     const validate = (service as unknown as { assertKnowledgeAttributes: (attributes: any[]) => void }).assertKnowledgeAttributes.bind(service);
     expect(() => validate([{ key: 'LOCATION', valueType: 'LOCATION', locationName: 'Kathmandu', locationCountry: 'Nepal', latitude: 27.7172, longitude: 85.324 }])).not.toThrow();
