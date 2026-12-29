@@ -141,6 +141,16 @@ describe('QuizService & QuizzesService', () => {
       .rejects.toBeInstanceOf(BadRequestException);
   });
 
+  it('rejects automatic GK type filters that conflict with the round format', async () => {
+    const build = (quizzesService as unknown as {
+      buildIndependentGkQuizQuestions: (...args: unknown[]) => Promise<unknown[]>;
+    }).buildIndependentGkQuizQuestions.bind(quizzesService);
+
+    await expect(build(undefined, { count: 1, types: ['mcq'] }, 10, ['short_answer'], 'written'))
+      .rejects.toBeInstanceOf(BadRequestException);
+    expect(gkQuestionModel.find).not.toHaveBeenCalled();
+  });
+
   it('rejects duplicate Independent GK question IDs in manual round selection', async () => {
     const questionId = new Types.ObjectId().toString();
     const build = (quizzesService as unknown as {
