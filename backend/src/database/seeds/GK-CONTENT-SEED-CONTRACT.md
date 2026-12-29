@@ -113,4 +113,12 @@ A batch is eligible for apply only after preview confirms:
 5. Preview/apply questions in small batches.
 6. Verify and publish through the Platform Admin review workflow.
 
+## Import interfaces
+
+- Knowledge records: Platform Admin `POST /api/gk/knowledge-records/import` with `{ mode: 'preview' | 'apply', items: [...] }`.
+- Questions: Platform Admin `POST /api/gk/questions/import` with `{ mode: 'preview' | 'apply', items: [...] }`.
+- Both imports are limited to 100 rows per batch, detect normalized duplicates, validate taxonomy/provenance and support a no-write preview.
+- Question imports require explicit difficulty, language, questionFormat and presentationType, plus an evidence-based explanation. Nepali/bilingual rows must include reviewed Nepali question, answer, explanation and every displayed option.
+- Question imports are always persisted as pending and unverified. Knowledge-record imports are also persisted as pending and unverified.
+
 No production content batch should be applied before its preview has been inspected and approved.
