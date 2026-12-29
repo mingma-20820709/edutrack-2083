@@ -12,7 +12,7 @@ type GkCategory = { _id: string; name: string; nameNepali?: string; slug: string
 type GkOption = { text: string; textNepali?: string; isCorrect: boolean };
 type GkQuestion = {
   _id: string; text: string; textNepali?: string; type: string; options: GkOption[];
-  correctAnswer: string; correctAnswerNepali?: string; explanation?: string;
+  correctAnswer: string; correctAnswerNepali?: string; explanation?: string; presentationType?: string; mediaUrl?: string; mediaType?: string;
   categoryId: GkCategory | string; subcategoryId?: GkCategory | string; subtopicId?: GkCategory | string; sourceName?: string; sourceUrl?: string; sourcePublishedAt?: string; validFrom?: string; validUntil?: string; verificationStatus?: string; compatibleRoundFormats?: string[];
   difficulty: 'easy' | 'medium' | 'hard'; language: 'english' | 'nepali' | 'bilingual';
   status: 'draft' | 'pending' | 'approved' | 'rejected'; createdBy?: { _id: string; displayName?: string; username?: string };
@@ -20,7 +20,7 @@ type GkQuestion = {
 type PageResponse<T> = { data: T[]; pagination: { total: number; page: number; limit: number; totalPages: number } };
 
 const emptyForm = {
-  text: '', textNepali: '', type: 'mcq', correctAnswer: '', correctAnswerNepali: '',
+  text: '', textNepali: '', type: 'mcq', presentationType: 'text', mediaUrl: '', mediaType: '', correctAnswer: '', correctAnswerNepali: '',
   explanation: '', explanationNepali: '', categoryId: '', subcategoryId: '', subtopicId: '', sourceName: '', sourceUrl: '', sourcePublishedAt: '', validFrom: '', validUntil: '', verificationStatus: 'unverified', compatibleRoundFormats: [] as string[],
   difficulty: 'medium' as 'easy' | 'medium' | 'hard',
   language: 'bilingual' as 'english' | 'nepali' | 'bilingual',
@@ -110,6 +110,7 @@ export function GkBankPage() {
       text: question.text,
       textNepali: question.textNepali || '',
       type: question.type,
+      presentationType: question.presentationType || 'text', mediaUrl: question.mediaUrl || '', mediaType: question.mediaType || '',
       correctAnswer: question.correctAnswer,
       correctAnswerNepali: question.correctAnswerNepali || '',
       explanation: question.explanation || '',
@@ -145,6 +146,8 @@ export function GkBankPage() {
     const payload = {
       ...form,
       options,
+      mediaUrl: form.mediaUrl || undefined,
+      mediaType: form.mediaType || undefined,
       subcategoryId: form.subcategoryId || undefined,
       subtopicId: form.subtopicId || undefined,
       sourcePublishedAt: form.sourcePublishedAt || undefined,
@@ -260,6 +263,9 @@ export function GkBankPage() {
             <Select label="Topic" clearable value={form.subcategoryId || null} onChange={(value) => setForm((old) => ({ ...old, subcategoryId: value || '', subtopicId: '' }))} data={children.map((item) => ({ value: item._id, label: item.name }))} />
             <Select label="Subtopic" clearable disabled={!form.subcategoryId} value={form.subtopicId || null} onChange={(value) => setForm((old) => ({ ...old, subtopicId: value || '' }))} data={subtopics.map((item) => ({ value: item._id, label: item.name }))} />
             <Select label="Question type" value={form.type} onChange={(value) => setForm((old) => ({ ...old, type: value || 'mcq' }))} data={[{ value: 'mcq', label: 'Single correct MCQ' }, { value: 'multiple_choice', label: 'Multiple correct' }, { value: 'true_false', label: 'True / False' }, { value: 'short_answer', label: 'Direct answer' }, { value: 'image_based', label: 'Image-based' }, { value: 'audio_based', label: 'Audio-based' }]} />
+            <Select label="Presentation type" value={form.presentationType} onChange={(value) => setForm((old) => ({ ...old, presentationType: value || 'text' }))} data={['text', 'image', 'audio', 'video', 'symbol', 'diagram', 'map', 'document', 'animation', 'equation'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
+            {form.presentationType !== 'text' && <TextInput label="Media URL" placeholder="Managed media URL" value={form.mediaUrl} onChange={(event) => setForm((old) => ({ ...old, mediaUrl: event.currentTarget.value }))} />}
+            {form.presentationType !== 'text' && <Select label="Media asset type" value={form.mediaType || null} onChange={(value) => setForm((old) => ({ ...old, mediaType: value || '' }))} data={['image', 'audio', 'video', 'document', 'animation'].map((value) => ({ value, label: value }))} />}
             <Select label="Difficulty" value={form.difficulty} onChange={(value) => setForm((old) => ({ ...old, difficulty: (value || 'medium') as typeof old.difficulty }))} data={['easy', 'medium', 'hard'].map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
             <Select label="Language" value={form.language} onChange={(value) => setForm((old) => ({ ...old, language: (value || 'bilingual') as typeof old.language }))} data={[{ value: 'english', label: 'English' }, { value: 'nepali', label: 'Nepali' }, { value: 'bilingual', label: 'Bilingual' }]} />
           </SimpleGrid>
