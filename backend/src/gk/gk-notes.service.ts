@@ -115,6 +115,44 @@ export class GkNotesService {
     return note.save();
   }
 
+  /** Revalidates published notes against their live linked records. Safe to run repeatedly. */
+  async auditPublishedDependencies() {
+    const notes = await this.noteModel.find({
+      publicationStatus: 'published',
+      verificationStatus: 'verified',
+    }).lean();
+    let checked = 0;
+    let invalidated = 0;
+    const issues: Array<{ noteId: string; reason: string }> = [];
+
+    for (const note of notes as any[]) {
+      checked += 1;
+      try {
+        const refs = this.normalizeReferences(note);
+        await this.assertReferencesExist(refs);
+        await this.assertTaxonomyAndFactScope(refs, note.knowledgeScope);
+        await this.assertPublishableReferences(refs);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : 'A linked GK reference is no longer publishable';
+        await this.noteModel.updateOne(
+          { _id: note._id, publicationStatus: 'published', verificationStatus: 'verified' },
+          {
+            $set: {
+              publicationStatus: 'draft',
+              verificationStatus: 'needs_review',
+              reviewWarnings: [`Dependency review required: ${reason}`],
+            },
+            $unset: { reviewedBy: 1, reviewedAt: 1 },
+          },
+        );
+        invalidated += 1;
+        issues.push({ noteId: String(note._id), reason });
+      }
+    }
+
+    return { checked, invalidated, unchanged: checked - invalidated, issues };
+  }
+
   private normalizeReferences(input: any) {
     const fields = ['categoryIds', 'entityIds', 'knowledgeRecordIds', 'sourceIds', 'geographicProfileIds', 'communityProfileIds', 'comparisonSnapshotIds', 'questionIds'];
     const result: Record<string, Types.ObjectId[]> = {};
