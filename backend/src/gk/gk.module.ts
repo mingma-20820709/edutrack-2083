@@ -13,6 +13,7 @@ import { GkMasterDataService } from './gk-master-data.service.js';
 import { GkComparisonDefinition, GkComparisonDefinitionSchema, GkComparisonSnapshot, GkComparisonSnapshotSchema } from './schemas/gk-comparison.schema.js';
 import { GkQuestionTemplate, GkQuestionTemplateSchema } from './schemas/gk-question-template.schema.js';
 import { GkQuestionGenerationJob, GkQuestionGenerationJobSchema } from './schemas/gk-question-generation-job.schema.js';
+import { GkComparisonService } from './gk-comparison.service.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -29,7 +30,7 @@ import { GkQuestionGenerationJob, GkQuestionGenerationJobSchema } from './schema
     { name: GkQuestionGenerationJob.name, schema: GkQuestionGenerationJobSchema },
   ])],
   controllers: [GkController],
-  providers: [GkService, GkMasterDataService],
+  providers: [GkService, GkMasterDataService, GkComparisonService],
   exports: [GkService],
 })
 export class GkModule {}
