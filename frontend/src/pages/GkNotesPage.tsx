@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Badge, Button, Card, Group, Modal, MultiSelect, Select, Stack, Text, TextInput, Textarea, Title } from '@mantine/core';
-import { IconBook2, IconEdit, IconPlus, IconRefresh } from '@tabler/icons-react';
+import { IconBook2, IconEdit, IconPlus, IconRefresh, IconHistory } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
@@ -12,6 +12,7 @@ type Note = {
   sourceIds?: string[]; geographicProfileIds?: string[]; communityProfileIds?: string[];
   comparisonSnapshotIds?: string[]; questionIds?: string[];
   sections?: Array<{ heading: string; headingNepali?: string; body: string; bodyNepali?: string; order?: number }>;
+  contentVersion?: number;
 };
 type Category = { _id: string; name: string; knowledgeScope?: string; parentId?: string | null };
 type Entity = { _id: string; entityType: string; names: { primary: string; english?: string } };
@@ -43,6 +44,10 @@ export function GkNotesPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [auditing, setAuditing] = useState(false);
+  const [historyOpened, setHistoryOpened] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyNoteTitle, setHistoryNoteTitle] = useState('');
+  const [history, setHistory] = useState<Array<{ _id: string; contentVersion: number; action: string; editedBy: string; createdAt: string; snapshot: any }>>([]);
   const [form, setForm] = useState({
     title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '',
     knowledgeScope: 'NEPAL' as 'NEPAL' | 'WORLD' | 'IQ',
@@ -151,6 +156,22 @@ export function GkNotesPage() {
     }
   };
 
+  const openHistory = async (note: Note) => {
+    setHistoryNoteTitle(note.title);
+    setHistoryOpened(true);
+    setHistoryLoading(true);
+    setHistory([]);
+    try {
+      const response = await api.get<{ revisions: typeof history }>(`/gk/notes/${note._id}/revisions`);
+      setHistory(response.data.revisions || []);
+    } catch (error: any) {
+      const message = error?.response?.data?.message;
+      notifications.show({ title: 'Revision history unavailable', message: Array.isArray(message) ? message.join(', ') : message || 'Could not load this note history.', color: 'red' });
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
   const auditDependencies = async () => {
     setAuditing(true);
     try {
@@ -237,6 +258,7 @@ export function GkNotesPage() {
                 </Stack>
                 {isPlatformAdmin && (
                   <Group gap="xs">
+                    <Button size="xs" variant="default" leftSection={<IconHistory size={14} />} onClick={() => void openHistory(note)}>History</Button>
                     <Button size="xs" variant="light" leftSection={<IconEdit size={14} />} onClick={() => {
                       setEditingId(note._id);
                       setForm({
@@ -264,6 +286,24 @@ export function GkNotesPage() {
           ))}
         </Stack>
       )}
+      <Modal opened={historyOpened} onClose={() => setHistoryOpened(false)} title={`Revision history · ${historyNoteTitle}`} size="xl">
+        <Stack gap="sm">
+          {historyLoading ? <Text size="sm" c="dimmed">Loading revisions…</Text> : history.length ? history.map((revision) => (
+            <Card key={revision._id} withBorder radius="md" p="sm">
+              <Group justify="space-between" align="center">
+                <Text fw={600}>Version {revision.contentVersion}</Text>
+                <Group gap="xs"><Badge variant="light">{revision.action}</Badge><Text size="xs" c="dimmed">{revision.createdAt ? new Date(revision.createdAt).toLocaleString() : '—'}</Text></Group>
+              </Group>
+              <Text fw={600} mt="xs">{revision.snapshot?.title || 'Untitled'}</Text>
+              {revision.snapshot?.titleNepali && <Text size="sm" c="dimmed">{revision.snapshot.titleNepali}</Text>}
+              <Text size="sm" mt={5}>{revision.snapshot?.summary}</Text>
+              {revision.snapshot?.summaryNepali && <Text size="sm" c="dimmed">{revision.snapshot.summaryNepali}</Text>}
+              {(revision.snapshot?.sections || []).map((section: any, index: number) => <div key={index}><Text size="sm" fw={600} mt="xs">{section.heading}</Text><Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>{section.body}</Text>{section.bodyNepali && <Text size="sm" c="dimmed" style={{ whiteSpace: 'pre-wrap' }}>{section.bodyNepali}</Text>}</div>)}
+              <Text size="xs" c="dimmed" mt="xs">Editor ID: {String(revision.editedBy?._id || revision.editedBy)}</Text>
+            </Card>
+          )) : <Text size="sm" c="dimmed">No saved revisions are available for this note yet.</Text>}
+        </Stack>
+      </Modal>
       <Modal opened={opened} onClose={() => { setOpened(false); setEditingId(null); }} title={editingId ? "Edit GK Note" : "Create linked GK Note"} size="lg">
         <Stack>
           <Select label="Knowledge scope" data={['NEPAL', 'WORLD', 'IQ']} value={form.knowledgeScope} onChange={(value) => setForm((current) => ({ ...current, knowledgeScope: (value || 'NEPAL') as 'NEPAL' | 'WORLD' | 'IQ', categoryIds: [], knowledgeRecordIds: [] }))} />
