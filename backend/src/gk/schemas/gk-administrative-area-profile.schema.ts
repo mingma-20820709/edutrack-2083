@@ -46,5 +46,8 @@ export class GkAdministrativeAreaProfile {
 }
 export const GkAdministrativeAreaProfileSchema = SchemaFactory.createForClass(GkAdministrativeAreaProfile);
 skipSchoolTenant(GkAdministrativeAreaProfileSchema);
-GkAdministrativeAreaProfileSchema.index({ countryEntityId: 1, administrativeLevel: 1, officialCode: 1 }, { unique: true, sparse: true });
+GkAdministrativeAreaProfileSchema.index(
+  { countryEntityId: 1, administrativeLevel: 1, officialCode: 1 },
+  { unique: true, partialFilterExpression: { officialCode: { $type: 'string' } } },
+);
 GkAdministrativeAreaProfileSchema.index({ countryEntityId: 1, parentAreaEntityId: 1, administrativeLevel: 1 });
