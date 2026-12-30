@@ -13,6 +13,17 @@ This is a source-selection register, not imported content. Each fact still needs
 | Nepal Tourism Board — National Parks of Nepal | https://ntb.gov.np/national-parks-of-nepal | Tourism-facing park profiles, location, ecological highlights and visitor information | Useful supporting source; visitor fees, access and operational information can change and need a checked date. |
 | Nepal Tourism Board — Sagarmatha National Park | https://ntb.gov.np/sagarmatha-national-park | Park location, attractions, wildlife and visitor context | Prefer UNESCO or government conservation sources for legal designation and protected-area facts. |
 
+| Nepal Law Commission — Constitution of Nepal (second amendment) | https://lawcommission.gov.np/content/13437/nepal-s-constitution/ | Current consolidated constitutional text; state structure and national symbols | Cite exact article/schedule and retain amendment/version context. |
+| National Statistics Office — Population Composition of Nepal (NPHC 2021) | https://censusnepal.cbs.gov.np/results/files/result-folder/Final_Population_compostion_12_2.pdf | National and provincial population values, growth and density | Table 3.1 for national census totals; Table 3.3 (printed page 24) for provincial values. Census reference date: 25 November 2021. |
+| Sagarmatha National Park Office — Establishment | https://www.snp.gov.np/establishment | Establishment date, national park context and local description | Government park-office source. Its stated area differs from UNESCO's World Heritage property area; do not combine or publish an area claim until the scope difference is reconciled. |
+
+## Research findings requiring careful authoring
+
+- Constitution Article 56(1) identifies three levels: Federation, State and Local level. Use the current Nepal Law Commission consolidated Constitution and cite Article 56(1), not a secondary summary.
+- The National Statistics Office's 2021 census report gives Nepal's census-day population as 29,164,578 on 25 November 2021. This is a dated census fact, not a current population estimate.
+- Population Composition of Nepal, Table 3.3 (printed page 24), reports 2021 provincial populations: Koshi 4,961,412; Madhesh 6,114,600; Bagmati 6,116,866; Gandaki 2,466,427; Lumbini 5,122,078; Karnali 1,688,412; Sudurpaschim 2,694,783. The values sum to the national total 29,164,578.
+- UNESCO lists Sagarmatha National Park as inscribed in 1979 with a World Heritage property area of 124,400 ha. The Sagarmatha National Park Office describes the park as 1,148 km² (114,800 ha). These may describe different mapped scopes or reflect source differences. Do not create a single generic "park area" fact until the boundary/scope is reconciled; if both are later retained, label the semantic scope explicitly (World Heritage property vs national park administrative area) and cite each source separately.
+
 ## Initial candidate knowledge records
 
 These are candidates for source-backed authoring, not ready-to-import rows:
