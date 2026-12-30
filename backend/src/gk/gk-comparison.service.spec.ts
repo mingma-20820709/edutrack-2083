@@ -9,13 +9,14 @@ describe('GkComparisonService', () => {
       Object.assign(this, payload);
       this.save = vi.fn().mockResolvedValue(this);
     }),
-    { find: vi.fn(), countDocuments: vi.fn(), findById: vi.fn() },
+    { find: vi.fn(), countDocuments: vi.fn(), findById: vi.fn(), updateOne: vi.fn() },
   );
   const knowledgeModel: any = { find: vi.fn() };
   const entityModel: any = { find: vi.fn(), findOne: vi.fn() };
   const relationshipModel: any = { find: vi.fn() };
   const geographicProfileModel: any = { find: vi.fn() };
   const sourceModel: any = { find: vi.fn() };
+  const questionModel: any = { updateMany: vi.fn() };
   let service: GkComparisonService;
 
   beforeEach(() => {
@@ -23,7 +24,7 @@ describe('GkComparisonService', () => {
     geographicProfileModel.find.mockReturnValue({
       select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
     });
-    service = new GkComparisonService(definitionModel, snapshotModel, knowledgeModel, entityModel, relationshipModel, geographicProfileModel, sourceModel);
+    service = new GkComparisonService(definitionModel, snapshotModel, knowledgeModel, entityModel, relationshipModel, geographicProfileModel, sourceModel, questionModel);
   });
 
   it('requires a comparison definition to compare one entity type at a time', async () => {
@@ -310,6 +311,39 @@ describe('GkComparisonService', () => {
     await expect(service.calculateSnapshot({ comparisonDefinitionId: String(definitionId), scope: 'WORLD' }))
       .rejects.toThrow(/Not enough verified comparable entities/);
     expect(geographicProfileModel.find.mock.calls[0][0].featureType).toEqual({ $in: [] });
+  });
+
+  it('invalidates published snapshots and their generated questions when a linked fact is no longer valid', async () => {
+    const entityId = new Types.ObjectId();
+    const recordId = new Types.ObjectId();
+    const snapshotId = new Types.ObjectId();
+    snapshotModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([{
+        _id: snapshotId, entityType: 'COUNTRY', metric: 'AREA',
+        referenceDate: new Date('2026-01-01T00:00:00.000Z'),
+        rankedEntities: [{ entityId, knowledgeRecordIds: [recordId], geographicProfileIds: [] }],
+      }]),
+    });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([{ _id: entityId, entityType: 'COUNTRY' }]) }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    snapshotModel.updateOne.mockResolvedValue({ modifiedCount: 1 });
+    questionModel.updateMany.mockResolvedValue({ modifiedCount: 2 });
+
+    const result = await service.auditPublishedDependencies();
+
+    expect(result).toMatchObject({ checked: 1, invalidated: 1, invalidatedQuestions: 2, unchanged: 0 });
+    expect(snapshotModel.updateOne).toHaveBeenCalledWith(
+      { _id: snapshotId, verificationStatus: 'verified', publicationStatus: 'published' },
+      expect.objectContaining({ $set: { verificationStatus: 'needs_review', publicationStatus: 'draft' } }),
+    );
+    expect(questionModel.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({ $or: expect.arrayContaining([{ comparisonSnapshotId: snapshotId }]) }),
+      expect.objectContaining({ $set: { status: 'rejected', verificationStatus: 'needs_review' } }),
+    );
   });
 
 });
