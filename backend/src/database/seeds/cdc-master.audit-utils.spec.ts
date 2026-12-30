@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getImportReadiness, hasVersionAwareReference } from './cdc-master.audit-utils.js';
+import { getImportReadiness, hasVersionAwareReference, withInheritedCurriculumVersion } from './cdc-master.audit-utils.js';
 
 describe('CDC master audit utilities', () => {
   describe('hasVersionAwareReference', () => {
@@ -40,6 +40,26 @@ describe('CDC master audit utilities', () => {
           { code: 'NODE-1' },
         ),
       ).toBe(false);
+    });
+  });
+
+  describe('withInheritedCurriculumVersion', () => {
+    it('inherits the curriculum version from a textbook parent when the edition omits it', () => {
+      const edition = { code: 'EDITION-1', parentCode: 'TEXTBOOK-1' };
+      const result = withInheritedCurriculumVersion(edition, [
+        { code: 'TEXTBOOK-1', curriculumVersionCode: 'CURR-2078' },
+      ]);
+
+      expect(result.curriculumVersionCode).toBe('CURR-2078');
+    });
+
+    it('does not overwrite an explicitly versioned child', () => {
+      const edition = { code: 'EDITION-1', parentCode: 'TEXTBOOK-1', curriculumVersionCode: 'CURR-2082' };
+      const result = withInheritedCurriculumVersion(edition, [
+        { code: 'TEXTBOOK-1', curriculumVersionCode: 'CURR-2078' },
+      ]);
+
+      expect(result.curriculumVersionCode).toBe('CURR-2082');
     });
   });
 
