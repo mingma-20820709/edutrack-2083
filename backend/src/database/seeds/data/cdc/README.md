@@ -74,27 +74,45 @@ Use stable codes and a flexible `nodeType` (for example `THEME`, `UNIT`, `CHAPTE
 
  Curriculum records also carry optional `curriculumScope`, `jurisdictionLevel`, `jurisdictionCode`, `jurisdictionName`, `curriculumTrack`, `approvalStatus`, `isNationallyApplicable`, `languageCode`, `script`, `mediumOfInstruction` and `publicationDate` metadata. Use these to distinguish national CDC curricula from municipality-owned local curricula and to preserve technical/vocational, mother-tongue, Sanskrit, Gurukul, Madarsa, Gonpa, Mundhum, special-education and ECED tracks. Draft/test status must not be promoted to approved or nationally applicable without an official decision/source. Workload records must distinguish credit hours, annual working hours, teaching hours, theory hours, practical hours, project/fieldwork hours, weekly periods and period duration. Keep source-prescribed values distinct from calculated values; never invent a credit allocation when the source does not prescribe one. Workload rules are versioned and may vary by grade, subject and programme.
 
-## Safe import
+## Safe, explicit CDC import
 
-From `backend/`:
+Run commands from `backend/`. Always select one populated dataset explicitly.
+
+First run the read-only audit and a strict dry-run:
 
 ```bash
-npm run seed:cdc:master -- --dry-run
-npm run seed:cdc:master -- --apply
+npm run audit:cdc:master
+npm run seed:cdc:master -- --dry-run --strict --dataset src/database/seeds/data/cdc/grade10-english-2078.dataset.json
 ```
 
-The default dataset is `src/database/seeds/data/cdc/master.dataset.json`. An alternate file can be supplied with `--dataset <path>`.
+Only after reviewing the dataset, source evidence and dry-run report should an operator explicitly authorize the matching dataset code:
 
-Before preparing any import, run `npm run audit:cdc:master` from `backend/`. This read-only audit scans every populated `*.dataset.json` file, checks stable-code uniqueness, source attribution, parent/foreign-key links, grade/subject relationships, dataset status and record verification status, and reports aggregate collection/source counts. It does not connect to MongoDB or write data; the same audit is a required CI step.
+```bash
+npm run seed:cdc:master -- --apply --dataset src/database/seeds/data/cdc/grade10-english-2078.dataset.json --confirm-dataset-code CDC-SEC-2078-G9-10-ENGLISH
+```
 
-- Dry-run is non-writing.
-- Apply requires a dataset marked `verified` and every imported row marked `verified`.
-- Records are upserted by dataset/version/code.
-- The importer never deletes, truncates or drops data.
-- The importer writes only to `cdc_*` collections and does not alter school-owned records.
-- New CDC editions should use a new `datasetVersion`; do not overwrite historical versions.
+The apply mode refuses to run without both an explicit dataset path and a `--confirm-dataset-code` value that exactly matches the dataset's own `datasetCode`. It also refuses to connect to MongoDB when structural validation or source provenance fails.
 
-The checked-in JSON is an empty draft template. It is not a populated CDC seed. Populate it only after extracting and verifying the official source documents. The importer deliberately refuses to apply this template.
+### Import gates
+
+- Dataset status must be `verified`, and every imported record must be content-level `verified`.
+- Every source code declared by the dataset and every source code cited by its records must exist in `source-register.json` with `verificationStatus: "verified"`.
+- `catalog_verified` means catalogue metadata was checked; it is not verification of the underlying curriculum/textbook document or its extracted content. `needs_review` and unregistered source codes block apply.
+- A strict dry-run returns a failing process status if structural validation or source provenance is incomplete. A non-strict dry-run still reports the provenance gaps for inspection.
+- No source status is promoted automatically. A human must inspect the exact official document and update its source-register entry before import is eligible.
+
+### Repeatability, history and reconciliation
+
+- The importer computes a SHA-256 hash of the exact dataset file and stores an import manifest in `cdc_dataset_imports`.
+- The unique datasetCode/datasetVersion manifest prevents concurrent duplicate imports. A dataset version with a different content hash is immutable and must not be overwritten; create a new `datasetVersion` for changed content.
+- Re-running a completed import with the same file is a no-op when the manifest and per-collection counts reconcile.
+- Interrupted imports are marked `failed`; the same exact file can be retried idempotently. A `running` manifest blocks a second process until the previous attempt is investigated.
+- Existing dataset/version records without a manifest trigger a manual-reconciliation stop rather than being silently overwritten.
+- After writes, expected counts are compared with actual dataset/version counts in all 13 CDC collections and `cdc_sources`. A mismatch marks the import failed and records the error for investigation.
+- Upserts preserve other dataset versions. No collection drops, deletes or truncation are performed, and school-owned collections are never written.
+- New CDC editions or changed content must use a new `datasetVersion`; historical versions are retained.
+
+The checked-in `master.dataset.json` is an empty draft template, not a populated CDC seed. It is not an import target. Never apply all datasets as a batch: select, inspect and authorize one dataset at a time.
 
 ## Initial official-source register
 
@@ -102,7 +120,7 @@ See `source-register.json` for the first source inventory. It records the CDC's 
 
 The CDC catalogue separates curriculum by grade bands and programme groups, including general, technical, local curriculum, mother tongue, Sanskrit and traditional education. The publications index also lists Grade 9–10 Optional Mathematics and updated Grade 11–12 compulsory-subject curriculum publications dated 2082. Therefore, older PDFs (including the 2078 secondary curriculum) must be retained as historical editions and must not automatically be treated as the current version.
 
-The source register currently contains 115 official-source records (19 content-verified documents, 95 catalogue-verified leads, and 1 item marked needs_review). A verified source means the document itself was inspected; it does not mean its full curriculum content has been extracted into a dataset. The Grade 10 Science teacher guide (481 pages; CDC E-Library resource 10858) and the 2082 Grade 10 Science specification-grid publication page have been added as separate supplementary sources. Both remain catalog-verified until their complete files are inspected. The register also includes the official Grade 9 Elective Mathematics translated-textbook page (2082), the Grades 9–10 Elective Mathematics specification-grid/sample-paper publication index (2082), and the CDC Library listing for Grade 9 and Grade 10 Yoga Education textbooks (2082). These are discovery leads only; their actual books and grid files must be inspected before content import. The CDC Science 2082 textbook page and catalogue record establish a modified 2082 edition (460 pages), distinct from the 2080 textbook already represented here; its complete contents remain unverified. The CDC site currently reports download/upload service interruption, and the page extraction available for the specification grid exposes the publication title/date but not the attached PDF. Do not create content nodes or assessment-weighting records from this metadata alone.\n\nThe 2025 Grade 5 National Assessment of Student Achievement framework from the Education Review Office is now registered as a supplementary assessment source for Nepali, English, Mathematics and Science and Technology; it remains distinct from CDC curriculum and textbook editions. The Grade 5 Social Studies and Human Value Education textbook publication page (2080) is also registered separately from the historical Grade 5 catalogue item dated 2075. Neither publication is treated as verified textbook content until its linked PDF and curriculum alignment are inspected.\n\nThe source register is not itself a verified curriculum-content import. It is a discovery and provenance aid. Before importing content, inspect the exact linked document and record its edition, effective date, grade, subject, language and page references. Keep the content records in `needs_review` until the extraction is checked against the source.
+The source register currently contains 121 official-source records (20 content-verified documents, 99 catalogue-verified leads, and 2 items marked needs_review). A verified source means the document itself was inspected; it does not mean its full curriculum content has been extracted into a dataset. The Grade 10 Science teacher guide (481 pages; CDC E-Library resource 10858) and the 2082 Grade 10 Science specification-grid publication page have been added as separate supplementary sources. Both remain catalog-verified until their complete files are inspected. The register also includes the official Grade 9 Elective Mathematics translated-textbook page (2082), the Grades 9–10 Elective Mathematics specification-grid/sample-paper publication index (2082), and the CDC Library listing for Grade 9 and Grade 10 Yoga Education textbooks (2082). These are discovery leads only; their actual books and grid files must be inspected before content import. The CDC Science 2082 textbook page and catalogue record establish a modified 2082 edition (460 pages), distinct from the 2080 textbook already represented here; its complete contents remain unverified. The CDC site currently reports download/upload service interruption, and the page extraction available for the specification grid exposes the publication title/date but not the attached PDF. Do not create content nodes or assessment-weighting records from this metadata alone.\n\nThe 2025 Grade 5 National Assessment of Student Achievement framework from the Education Review Office is now registered as a supplementary assessment source for Nepali, English, Mathematics and Science and Technology; it remains distinct from CDC curriculum and textbook editions. The Grade 5 Social Studies and Human Value Education textbook publication page (2080) is also registered separately from the historical Grade 5 catalogue item dated 2075. Neither publication is treated as verified textbook content until its linked PDF and curriculum alignment are inspected.\n\nThe source register is not itself a verified curriculum-content import. It is a discovery and provenance aid. Before importing content, inspect the exact linked document and record its edition, effective date, grade, subject, language and page references. Keep the content records in `needs_review` until the extraction is checked against the source.
 
 ## First verified content slices
 
