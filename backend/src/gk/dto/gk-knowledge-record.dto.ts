@@ -54,6 +54,7 @@ export class CreateGkKnowledgeRecordDto {
   @IsOptional() @Type(() => Date) @IsDate() validFrom?: Date;
   @IsOptional() @Type(() => Date) @IsDate() validUntil?: Date;
   @IsOptional() @IsArray() @IsString({ each: true }) tags?: string[];
+  @IsOptional() @IsString() @MaxLength(80) seedSource?: string;
 }
 export class UpdateGkKnowledgeRecordDto extends PartialType(CreateGkKnowledgeRecordDto) {}
 
