@@ -34,6 +34,9 @@ export class GkComparisonDefinition {
   @Prop({ type: String, required: true, enum: GK_COMPARISON_DIRECTIONS })
   direction: (typeof GK_COMPARISON_DIRECTIONS)[number];
 
+  @Prop({ type: [String], enum: ['NEPAL', 'WORLD', 'IQ'], default: ['WORLD'] })
+  knowledgeScopes: Array<'NEPAL' | 'WORLD' | 'IQ'>;
+
   @Prop({ type: [String], enum: GK_ENTITY_TYPES, required: true })
   applicableEntityTypes: (typeof GK_ENTITY_TYPES[number])[];
 
@@ -84,6 +87,9 @@ export class GkRankedEntity {
 
   @Prop({ type: [{ type: Types.ObjectId, ref: 'GkSource' }], default: [] })
   sourceIds: Types.ObjectId[];
+
+  @Prop({ type: [{ type: Types.ObjectId, ref: 'GkKnowledgeRecord' }], default: [] })
+  knowledgeRecordIds: Types.ObjectId[];
 }
 export const GkRankedEntitySchema = SchemaFactory.createForClass(GkRankedEntity);
 
