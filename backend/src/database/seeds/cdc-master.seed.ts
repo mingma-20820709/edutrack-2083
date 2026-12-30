@@ -99,7 +99,7 @@ function parseArgs() {
   if (modes.length !== 1 || (datasetIndex >= 0 && (!datasetPath || datasetPath.startsWith('--'))) ||
       (confirmIndex >= 0 && (!confirmDatasetCode || confirmDatasetCode.startsWith('--')))) {
     throw new Error(
-      'Usage: npm run seed:cdc:master -- --dry-run [--strict] --dataset <json-path> | --apply --dataset <json-path> --confirm-dataset-code <datasetCode>',
+      'Usage: npm run seed:cdc:master -- --dry-run [--strict] [--strict-provenance] --dataset <json-path> | --apply --dataset <json-path> --confirm-dataset-code <datasetCode>',
     );
   }
   const mode = modes[0] === '--apply' ? 'apply' : 'dry-run';
@@ -109,6 +109,7 @@ function parseArgs() {
   return {
     mode,
     strict: args.includes('--strict'),
+    strictProvenance: args.includes('--strict-provenance'),
     datasetPath: resolve(datasetPath ?? 'src/database/seeds/data/cdc/master.dataset.json'),
     confirmDatasetCode,
   };
@@ -277,7 +278,7 @@ async function upsertCatalogue(db: NonNullable<typeof mongoose.connection.db>, d
 }
 
 async function main() {
-  const { mode, strict, datasetPath, confirmDatasetCode } = parseArgs();
+  const { mode, strict, strictProvenance, datasetPath, confirmDatasetCode } = parseArgs();
   const raw = await readFile(datasetPath, 'utf8');
   const dataset = JSON.parse(raw) as Dataset;
   const sourceRegister = JSON.parse(
@@ -328,11 +329,13 @@ async function main() {
     validationErrors: errors,
     provenanceErrors,
     strictValidation: strict,
+    strictSourceProvenance: strictProvenance,
     safety: 'Explicit dataset confirmation; verified source provenance required; upsert only; import manifest and count reconciliation; no collection drops, deletes, truncation, or school-owned writes.',
   }, null, 2));
 
-  if (errors.length || (mode === 'apply' && !provenance.provenanceEligible) ||
-      (strict && provenanceErrors.length > 0)) {
+  if ((errors.length && (mode === 'apply' || strict)) ||
+      (mode === 'apply' && !provenance.provenanceEligible) ||
+      (strictProvenance && provenanceErrors.length > 0)) {
     throw new Error('CDC dataset preflight failed; no records were written.');
   }
   if (mode === 'dry-run') return;
