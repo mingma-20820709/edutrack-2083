@@ -208,4 +208,61 @@ describe('GkComparisonService', () => {
       scope: 'WORLD',
     })).rejects.toThrow(/incompatible units/);
   });
+
+  it('uses only matching geographic feature profiles with active source records', async () => {
+    const entityIds = [new Types.ObjectId(), new Types.ObjectId()];
+    const definitionId = new Types.ObjectId();
+    const sourceIds = [new Types.ObjectId(), new Types.ObjectId()];
+    const profiles = entityIds.map((featureEntityId, index) => ({
+      _id: new Types.ObjectId(), featureEntityId, sourceIds: [sourceIds[index]],
+      measurements: [{ metric: 'LENGTH', value: index ? 80 : 120, normalizedValue: index ? 80 : 120,
+        unit: 'km', normalizedUnit: 'km', measurementContext: 'main channel length' }],
+    }));
+    definitionModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue({
+      _id: definitionId, isActive: true, allowedScopes: ['WORLD'], knowledgeScopes: ['WORLD'],
+      applicableEntityTypes: ['RIVER'], minimumComparableEntities: 2, metric: 'LENGTH',
+      direction: 'DESCENDING', requireSameMeasurementContext: true,
+    }) });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(entityIds.map((_id) => ({ _id }))) }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    geographicProfileModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(profiles) }),
+    });
+    sourceModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(sourceIds.map((_id) => ({ _id }))) }),
+    });
+
+    const snapshot = await service.calculateSnapshot({ comparisonDefinitionId: String(definitionId), scope: 'WORLD' });
+
+    expect(geographicProfileModel.find.mock.calls[0][0].featureType).toBe('RIVER');
+    expect(snapshot.rankedEntities.map((item: any) => item.rank)).toEqual([1, 2]);
+    expect(snapshot.rankedEntities.every((item: any) => item.knowledgeRecordIds.length === 0 && item.geographicProfileIds.length === 1)).toBe(true);
+  });
+
+  it('does not use geographic profiles for non-geographic entity types', async () => {
+    const definitionId = new Types.ObjectId();
+    definitionModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue({
+      _id: definitionId, isActive: true, allowedScopes: ['WORLD'], knowledgeScopes: ['WORLD'],
+      applicableEntityTypes: ['COUNTRY'], minimumComparableEntities: 2, metric: 'AREA',
+      direction: 'DESCENDING', requireSameMeasurementContext: false,
+    }) });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    geographicProfileModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+
+    await expect(service.calculateSnapshot({ comparisonDefinitionId: String(definitionId), scope: 'WORLD' }))
+      .rejects.toThrow(/Not enough verified comparable entities/);
+    expect(geographicProfileModel.find.mock.calls[0][0].featureType).toEqual({ $in: [] });
+  });
+
 });
