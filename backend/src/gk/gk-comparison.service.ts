@@ -143,13 +143,19 @@ export class GkComparisonService {
       return definition.direction === 'DESCENDING' ? bv - av : av - bv;
     });
 
-    const rankedEntities = ordered.map((record: any, index: number) => {
+    const rankedEntities: Array<Record<string, unknown>> = [];
+    for (let index = 0; index < ordered.length; index += 1) {
+      const record: any = ordered[index];
       const measurement = record.measurement;
       const value = measurement.normalizedValue ?? measurement.value;
-      const previous = index > 0 ? ordered[index - 1].measurement.normalizedValue ?? ordered[index - 1].measurement.value : undefined;
-      const previousRank = index > 0 ? (rankedEntitiesPlaceholder[index - 1]?.rank ?? index) : undefined;
-      const rank = index > 0 && value === previous ? previousRank! : index + 1;
-      return {
+      const previousRecord: any = index > 0 ? ordered[index - 1] : undefined;
+      const previousValue = previousRecord
+        ? previousRecord.measurement.normalizedValue ?? previousRecord.measurement.value
+        : undefined;
+      const rank = index > 0 && value === previousValue
+        ? Number(rankedEntities[index - 1].rank)
+        : index + 1;
+      rankedEntities.push({
         entityId: record.subjectEntityId,
         measuredValue: measurement.value,
         unit: measurement.unit,
@@ -158,8 +164,8 @@ export class GkComparisonService {
         rank,
         sourceIds: [],
         knowledgeRecordIds: [record._id],
-      };
-    });
+      });
+    }
 
     const snapshot = new this.snapshotModel({
       comparisonDefinitionId: definition._id,
