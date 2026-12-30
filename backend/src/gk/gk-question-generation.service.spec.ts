@@ -10,6 +10,7 @@ describe('GkQuestionGenerationService', () => {
   const entityModel: any = { find: vi.fn() };
   const knowledgeModel: any = { find: vi.fn() };
   const geographicProfileModel: any = { find: vi.fn() };
+  const sourceModel: any = { find: vi.fn() };
   const questionModel: any = { find: vi.fn(), insertMany: vi.fn() };
   const jobModel: any = vi.fn().mockImplementation(function (this: any, data: any) {
     Object.assign(this, data);
@@ -23,7 +24,7 @@ describe('GkQuestionGenerationService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     service = new GkQuestionGenerationService(
-      snapshotModel, definitionModel, templateModel, jobModel, questionModel, knowledgeModel, entityModel, categoryModel, geographicProfileModel,
+      snapshotModel, definitionModel, templateModel, jobModel, questionModel, knowledgeModel, entityModel, categoryModel, geographicProfileModel, sourceModel,
     );
   });
 
