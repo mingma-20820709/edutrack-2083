@@ -152,6 +152,23 @@ export class GkMasterDataService {
     if (dto.status === 'approved') {
       if (!relationship.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a relationship');
       await this.assertSourcesExist(relationship.sourceIds.map(String));
+      if (relationship.validFrom && relationship.validUntil && relationship.validUntil < relationship.validFrom) {
+        throw new BadRequestException('Relationship validUntil must be on or after validFrom');
+      }
+      const [fromEntity, toEntity] = await Promise.all([
+        this.entityModel.findOne({
+          _id: relationship.fromEntityId, lifecycleStatus: 'active',
+          verificationStatus: 'verified', publicationStatus: 'published',
+        }).select('_id entityType').lean(),
+        this.entityModel.findOne({
+          _id: relationship.toEntityId, lifecycleStatus: 'active',
+          verificationStatus: 'verified', publicationStatus: 'published',
+        }).select('_id entityType').lean(),
+      ]);
+      if (!fromEntity || !toEntity) {
+        throw new BadRequestException('Both relationship entities must still be published and verified');
+      }
+      this.assertRelationshipEntityTypes(relationship.relationshipType, (fromEntity as any).entityType, (toEntity as any).entityType);
       relationship.verificationStatus = 'verified';
       relationship.publicationStatus = 'published';
     } else {
@@ -194,7 +211,7 @@ export class GkMasterDataService {
 
   private async assertSourcesExist(sourceIds: Array<string | Types.ObjectId>) {
     if (!sourceIds.length) return;
-    const sources = await this.sourceModel.find({ _id: { $in: sourceIds } }).select('_id').lean();
+    const sources = await this.sourceModel.find({ _id: { $in: sourceIds }, status: 'active' }).select('_id').lean();
     if (sources.length !== sourceIds.length) throw new BadRequestException('One or more GK source references do not exist');
   }
 
