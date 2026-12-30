@@ -20,6 +20,15 @@ const entityTypes = ['CONTINENT', 'COUNTRY', 'TERRITORY', 'ADMINISTRATIVE_AREA',
 const families = ['SIZE', 'LENGTH', 'HEIGHT', 'DEPTH', 'POPULATION', 'AGE', 'SPEED', 'TEMPERATURE', 'DISTANCE', 'QUANTITY', 'RANKING'];
 const difficulties = ['easy', 'medium', 'hard'];
 
+async function fetchAllPages<T>(url: string, params: Record<string, string | number> = {}) {
+  const first = await api.get<{ items: T[]; pages: number }>(url, { params: { ...params, page: 1, limit: 100 } });
+  const later = await Promise.all(Array.from(
+    { length: Math.max(0, first.data.pages - 1) },
+    (_, index) => api.get<{ items: T[] }>(url, { params: { ...params, page: index + 2, limit: 100 } }),
+  ));
+  return [...(first.data.items || []), ...later.flatMap((response) => response.data.items || [])];
+}
+
 export function PlatformGkComparisonsPage() {
   const [tab, setTab] = useState<TabKey>('definitions');
   const [definitions, setDefinitions] = useState<Definition[]>([]);
@@ -62,10 +71,10 @@ export function PlatformGkComparisonsPage() {
         api.get<Template[]>('/gk/question-templates'),
         api.get<{ items: Job[] }>('/gk/question-generation-jobs', { params: { page: 1, limit: 100 } }),
         api.get<Category[]>('/gk/categories'),
-        api.get<{ items: Entity[] }>('/gk/entities', { params: { entityType: 'COUNTRY', page: 1, limit: 100 } }),
-        api.get<{ items: Entity[] }>('/gk/entities', { params: { entityType: 'CONTINENT', page: 1, limit: 100 } }),
-        api.get<{ items: Entity[] }>('/gk/entities', { params: { entityType: 'ADMINISTRATIVE_AREA', page: 1, limit: 100 } }),
-        api.get<{ items: Entity[] }>('/gk/entities', { params: { entityType: 'STAR', page: 1, limit: 100 } }),
+        fetchAllPages<Entity>('/gk/entities', { entityType: 'COUNTRY' }),
+        fetchAllPages<Entity>('/gk/entities', { entityType: 'CONTINENT' }),
+        fetchAllPages<Entity>('/gk/entities', { entityType: 'ADMINISTRATIVE_AREA' }),
+        fetchAllPages<Entity>('/gk/entities', { entityType: 'STAR' }),
       ]);
       setDefinitions(definitionResponse.data || []);
       setSnapshots(snapshotResponse.data.items || []);
@@ -73,10 +82,10 @@ export function PlatformGkComparisonsPage() {
       setJobs(jobResponse.data.items || []);
       setCategories(categoryResponse.data || []);
       setEntities({
-        COUNTRY: countryResponse.data.items || [],
-        CONTINENT: continentResponse.data.items || [],
-        ADMINISTRATIVE_AREA: areaResponse.data.items || [],
-        STAR: starResponse.data.items || [],
+        COUNTRY: countryResponse,
+        CONTINENT: continentResponse,
+        ADMINISTRATIVE_AREA: areaResponse,
+        STAR: starResponse,
       });
     } catch {
       notifications.show({ title: 'Could not load comparison workspace', message: 'Check GK API access and refresh the page.', color: 'red' });
