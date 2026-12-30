@@ -88,6 +88,9 @@ export class GkQuestionGenerationService {
       throw new BadRequestException('The question template is linked to a different comparison definition');
     }
     if (!template.allowedDifficulties?.length) throw new BadRequestException('The question template has no enabled difficulty levels');
+    if (dto.difficulty && !template.allowedDifficulties.includes(dto.difficulty)) {
+      throw new BadRequestException('The requested difficulty is not enabled on this question template');
+    }
 
     const ranked = [...(snapshot.rankedEntities || [])].sort((a: any, b: any) => a.rank - b.rank);
     if (ranked.length < 4) throw new BadRequestException('At least four ranked entities are required to generate a four-option MCQ');
@@ -180,8 +183,10 @@ export class GkQuestionGenerationService {
         let questionText = template.questionPattern.english;
         for (const [token, value] of Object.entries(replacements)) questionText = questionText.split(token).join(value);
         if (!questionText.trim()) continue;
+        const distractorEntities = distractorRows.map((item: any) => entityById.get(String(item.entityId)));
+        const hasCompleteNepaliOptions = Boolean(targetNameNepali) && distractorEntities.every((entity: any) => Boolean(entity?.names?.nepali));
         let questionTextNepali: string | undefined;
-        if (template.questionPattern.nepali?.trim()) {
+        if (template.questionPattern.nepali?.trim() && hasCompleteNepaliOptions) {
           questionTextNepali = template.questionPattern.nepali;
           for (const [token, value] of Object.entries(replacements)) questionTextNepali = questionTextNepali.split(token).join(value);
         }
@@ -220,7 +225,7 @@ export class GkQuestionGenerationService {
       if (!generated.length) throw new BadRequestException('No valid questions could be produced from this snapshot');
       const inserted = await this.questionModel.insertMany(generated, { ordered: true });
       job.generatedCount = inserted.length;
-      job.status = inserted.length + job.rejectedCount >= dto.requestedCount ? 'completed' : 'completed_with_warnings';
+      job.status = inserted.length >= dto.requestedCount ? 'completed' : 'completed_with_warnings';
       job.resultQuestionIds = inserted.map((item: any) => item._id);
       if (job.status === 'completed_with_warnings') job.warnings = ['Some requested questions could not be generated from the available ranked entities.'];
       job.completedAt = new Date();
