@@ -10,6 +10,7 @@ describe('GkNotesService', () => {
   noteModel.find = vi.fn();
   noteModel.countDocuments = vi.fn();
   noteModel.findById = vi.fn();
+  noteModel.updateOne = vi.fn();
   const categoryModel: any = { countDocuments: vi.fn(), find: vi.fn() };
   const entityModel: any = { countDocuments: vi.fn() };
   const knowledgeModel: any = { countDocuments: vi.fn(), find: vi.fn() };
@@ -73,6 +74,40 @@ describe('GkNotesService', () => {
       knowledgeScope: 'IQ', categoryIds: [String(categoryId)],
     }, String(new Types.ObjectId()))).rejects.toBeInstanceOf(BadRequestException);
     expect(noteModel).not.toHaveBeenCalled();
+  });
+
+  it('automatically invalidates published notes whose linked facts are no longer approved', async () => {
+    const factId = new Types.ObjectId();
+    const noteId = new Types.ObjectId();
+    noteModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([{
+        _id: noteId, knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [],
+        knowledgeRecordIds: [factId], sourceIds: [], geographicProfileIds: [],
+        communityProfileIds: [], comparisonSnapshotIds: [], questionIds: [],
+      }]),
+    });
+    noteModel.updateOne.mockResolvedValue({ modifiedCount: 1 });
+    for (const model of [categoryModel, entityModel, knowledgeModel, sourceModel, geographicModel, communityModel, comparisonModel, questionModel]) {
+      model.countDocuments.mockResolvedValue(0);
+    }
+    knowledgeModel.countDocuments
+      .mockResolvedValueOnce(1)
+      .mockResolvedValueOnce(0);
+    knowledgeModel.find.mockReturnValue(chain([{ _id: factId }]));
+
+    const result = await service.auditPublishedDependencies();
+
+    expect(result).toMatchObject({ checked: 1, invalidated: 1, unchanged: 0 });
+    expect(noteModel.updateOne).toHaveBeenCalledWith(
+      { _id: noteId, publicationStatus: 'published', verificationStatus: 'verified' },
+      expect.objectContaining({
+        $set: expect.objectContaining({
+          publicationStatus: 'draft',
+          verificationStatus: 'needs_review',
+        }),
+        $unset: { reviewedBy: 1, reviewedAt: 1 },
+      }),
+    );
   });
 
   it('refuses publication when a linked fact is no longer approved and verified', async () => {
