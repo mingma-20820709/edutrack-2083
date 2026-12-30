@@ -52,7 +52,7 @@ export class GkCountryDataService {
     const profile = await this.profileModel.findById(id);
     if (!profile) throw new NotFoundException('GK country profile not found');
     if (dto.status === 'approved') {
-      await this.assertEntityType(String(profile.countryEntityId), 'COUNTRY');
+      await this.assertEntityType(String(profile.countryEntityId), 'COUNTRY', true);
       if (!profile.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a country profile');
       await this.assertSources(profile.sourceIds.map(String));
       profile.verificationStatus = 'verified';
@@ -77,9 +77,12 @@ export class GkCountryDataService {
     await this.assertEntityType(dto.countryEntityId, 'COUNTRY');
     await this.assertEntityType(dto.languageEntityId, 'LANGUAGE');
     this.assertDateWindow(dto.validFrom, dto.validUntil);
+    const scopeLevel = dto.scopeLevel || 'NATIONAL';
     if (dto.administrativeAreaEntityId) {
-      if (dto.scopeLevel === 'NATIONAL') throw new BadRequestException('A national language relation cannot target a specific administrative area');
+      if (scopeLevel === 'NATIONAL') throw new BadRequestException('A national language relation cannot target a specific administrative area');
       await this.assertEntityType(dto.administrativeAreaEntityId, 'ADMINISTRATIVE_AREA');
+    } else if (scopeLevel !== 'NATIONAL') {
+      throw new BadRequestException('A non-national language relation must identify its administrative area');
     }
     const sourceIds = this.uniqueIds(dto.sourceIds || []);
     await this.assertSources(sourceIds);
@@ -88,7 +91,7 @@ export class GkCountryDataService {
       countryEntityId: new Types.ObjectId(dto.countryEntityId),
       languageEntityId: new Types.ObjectId(dto.languageEntityId),
       ...(dto.administrativeAreaEntityId ? { administrativeAreaEntityId: new Types.ObjectId(dto.administrativeAreaEntityId) } : {}),
-      scopeLevel: dto.scopeLevel || 'NATIONAL',
+      scopeLevel,
       sourceIds,
       verificationStatus: 'unverified',
       publicationStatus: 'pending',
@@ -101,9 +104,9 @@ export class GkCountryDataService {
     if (!relation) throw new NotFoundException('GK country-language relation not found');
     if (dto.status === 'approved') {
       await Promise.all([
-        this.assertEntityType(String(relation.countryEntityId), 'COUNTRY'),
-        this.assertEntityType(String(relation.languageEntityId), 'LANGUAGE'),
-        ...(relation.administrativeAreaEntityId ? [this.assertEntityType(String(relation.administrativeAreaEntityId), 'ADMINISTRATIVE_AREA')] : []),
+        this.assertEntityType(String(relation.countryEntityId), 'COUNTRY', true),
+        this.assertEntityType(String(relation.languageEntityId), 'LANGUAGE', true),
+        ...(relation.administrativeAreaEntityId ? [this.assertEntityType(String(relation.administrativeAreaEntityId), 'ADMINISTRATIVE_AREA', true)] : []),
       ]);
       if (!relation.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a language relation');
       await this.assertSources(relation.sourceIds.map(String));
@@ -149,7 +152,7 @@ export class GkCountryDataService {
     if (dto.status === 'approved') {
       await Promise.all([
         this.assertEntityType(String(relation.countryEntityId), 'COUNTRY'),
-        this.assertEntityType(String(relation.currencyEntityId), 'CURRENCY'),
+        this.assertEntityType(String(relation.currencyEntityId), 'CURRENCY', true),
       ]);
       if (!relation.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a currency relation');
       await this.assertSources(relation.sourceIds.map(String));
@@ -194,8 +197,8 @@ export class GkCountryDataService {
     if (!membership) throw new NotFoundException('GK organization membership not found');
     if (dto.status === 'approved') {
       await Promise.all([
-        this.assertEntityType(String(membership.organizationEntityId), 'ORGANIZATION'),
-        this.assertEntityType(String(membership.memberEntityId), 'COUNTRY'),
+        this.assertEntityType(String(membership.organizationEntityId), 'ORGANIZATION', true),
+        this.assertEntityType(String(membership.memberEntityId), 'COUNTRY', true),
       ]);
       if (!membership.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving an organization membership');
       await this.assertSources(membership.sourceIds.map(String));
@@ -211,16 +214,18 @@ export class GkCountryDataService {
     return membership.save();
   }
 
-  private async assertEntityType(id: string, entityType: string) {
-    const entity = await this.entityModel.findOne({
-      _id: new Types.ObjectId(id), entityType, lifecycleStatus: 'active',
-    }).select('_id').lean();
-    if (!entity) throw new BadRequestException(`Expected an active ${entityType.toLowerCase()} entity`);
+  private async assertEntityType(id: string, entityType: string, requirePublished = false) {
+    const filter: Record<string, unknown> = { _id: new Types.ObjectId(id), entityType, lifecycleStatus: 'active' };
+    if (requirePublished) Object.assign(filter, { verificationStatus: 'verified', publicationStatus: 'published' });
+    const entity = await this.entityModel.findOne(filter).select('_id').lean();
+    if (!entity) throw new BadRequestException(requirePublished
+      ? `Expected a published and verified ${entityType.toLowerCase()} entity`
+      : `Expected an active ${entityType.toLowerCase()} entity`);
   }
 
   private async assertSources(sourceIds: Array<string | Types.ObjectId>) {
     if (!sourceIds.length) return;
-    const sources = await this.sourceModel.find({ _id: { $in: sourceIds } }).select('_id').lean();
+    const sources = await this.sourceModel.find({ _id: { $in: sourceIds }, status: 'active' }).select('_id').lean();
     if (sources.length !== sourceIds.length) throw new BadRequestException('One or more GK source references do not exist');
   }
 
