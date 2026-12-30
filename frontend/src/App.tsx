@@ -43,6 +43,7 @@ import { MonthlyAttendancePage } from './pages/MonthlyAttendancePage';
 import { QuestionBankPage } from './pages/quiz/QuestionBankPage';
 import { GkBankPage } from './pages/quiz/GkBankPage';
 import { GkKnowledgeRecordsPage } from './pages/quiz/GkKnowledgeRecordsPage';
+import { GkWorldDataPage } from './pages/GkWorldDataPage';
 import { QuizzesPage } from './pages/quiz/QuizzesPage';
 import { SelectionManagementPage } from './pages/quiz/SelectionManagementPage';
 import { LiveQuizPage } from './pages/quiz/LiveQuizPage';
@@ -141,6 +142,7 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['platform_admin', 'admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer']} />}>
             <Route path="/gk-bank" element={<GkBankPage />} />
+            <Route path="/gk-world-data" element={<GkWorldDataPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={allQuizParticipantRoles} />}>
             <Route path="/quiz" element={<QuizDashboardPage />} />
