@@ -27,6 +27,7 @@ export function GkNotesPage() {
   const [opened, setOpened] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [auditing, setAuditing] = useState(false);
   const [form, setForm] = useState({
     title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '',
     knowledgeScope: 'NEPAL' as 'NEPAL' | 'WORLD' | 'IQ',
@@ -95,6 +96,29 @@ export function GkNotesPage() {
     }
   };
 
+  const auditDependencies = async () => {
+    setAuditing(true);
+    try {
+      const response = await api.post('/gk/notes/audit-dependencies');
+      const result = response.data as { checked: number; invalidated: number; unchanged: number };
+      notifications.show({
+        title: 'GK dependency audit completed',
+        message: `${result.checked} notes checked; ${result.invalidated} returned to review; ${result.unchanged} unchanged.`,
+        color: result.invalidated > 0 ? 'yellow' : 'green',
+      });
+      await load();
+    } catch (error: any) {
+      const message = error?.response?.data?.message;
+      notifications.show({
+        title: 'Dependency audit failed',
+        message: Array.isArray(message) ? message.join(', ') : message || 'Could not audit linked GK records.',
+        color: 'red',
+      });
+    } finally {
+      setAuditing(false);
+    }
+  };
+
   const review = async (note: Note, status: 'approved' | 'rejected') => {
     try {
       await api.patch(`/gk/notes/${note._id}/review`, { status });
@@ -115,6 +139,7 @@ export function GkNotesPage() {
         </div>
         <Group>
           <Button variant="light" leftSection={<IconRefresh size={16} />} onClick={() => void load()} loading={loading}>Refresh</Button>
+          {isPlatformAdmin && <Button variant="light" color="orange" onClick={() => void auditDependencies()} loading={auditing}>Audit linked data</Button>}
           {isPlatformAdmin && <Button leftSection={<IconPlus size={16} />} onClick={() => { setEditingId(null); setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [] }); setOpened(true); }}>Create note</Button>}
         </Group>
       </Group>
