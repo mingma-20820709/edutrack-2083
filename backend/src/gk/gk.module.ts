@@ -20,6 +20,7 @@ import { GkCountryLanguageRelation, GkCountryLanguageRelationSchema } from './sc
 import { GkCountryCurrencyRelation, GkCountryCurrencyRelationSchema } from './schemas/gk-country-currency.schema.js';
 import { GkOrganizationMembership, GkOrganizationMembershipSchema } from './schemas/gk-organization-membership.schema.js';
 import { GkCountryDataService } from './gk-country-data.service.js';
+import { GkAdministrativeAreaProfile, GkAdministrativeAreaProfileSchema } from './schemas/gk-administrative-area-profile.schema.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -38,6 +39,7 @@ import { GkCountryDataService } from './gk-country-data.service.js';
     { name: GkCountryLanguageRelation.name, schema: GkCountryLanguageRelationSchema },
     { name: GkCountryCurrencyRelation.name, schema: GkCountryCurrencyRelationSchema },
     { name: GkOrganizationMembership.name, schema: GkOrganizationMembershipSchema },
+    { name: GkAdministrativeAreaProfile.name, schema: GkAdministrativeAreaProfileSchema },
   ])],
   controllers: [GkController],
   providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService, GkCountryDataService],
