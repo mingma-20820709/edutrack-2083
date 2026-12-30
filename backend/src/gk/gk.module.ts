@@ -10,6 +10,9 @@ import { GkEntity, GkEntitySchema } from './schemas/gk-entity.schema.js';
 import { GkSource, GkSourceSchema } from './schemas/gk-source.schema.js';
 import { GkEntityRelationship, GkEntityRelationshipSchema } from './schemas/gk-entity-relationship.schema.js';
 import { GkMasterDataService } from './gk-master-data.service.js';
+import { GkComparisonDefinition, GkComparisonDefinitionSchema, GkComparisonSnapshot, GkComparisonSnapshotSchema } from './schemas/gk-comparison.schema.js';
+import { GkQuestionTemplate, GkQuestionTemplateSchema } from './schemas/gk-question-template.schema.js';
+import { GkQuestionGenerationJob, GkQuestionGenerationJobSchema } from './schemas/gk-question-generation-job.schema.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -20,6 +23,10 @@ import { GkMasterDataService } from './gk-master-data.service.js';
     { name: GkEntity.name, schema: GkEntitySchema },
     { name: GkSource.name, schema: GkSourceSchema },
     { name: GkEntityRelationship.name, schema: GkEntityRelationshipSchema },
+    { name: GkComparisonDefinition.name, schema: GkComparisonDefinitionSchema },
+    { name: GkComparisonSnapshot.name, schema: GkComparisonSnapshotSchema },
+    { name: GkQuestionTemplate.name, schema: GkQuestionTemplateSchema },
+    { name: GkQuestionGenerationJob.name, schema: GkQuestionGenerationJobSchema },
   ])],
   controllers: [GkController],
   providers: [GkService, GkMasterDataService],
