@@ -6,6 +6,7 @@ import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
 import { GkQuestionReport } from './schemas/gk-question-report.schema.js';
+import { GkEntity } from './schemas/gk-entity.schema.js';
 import { CreateGkKnowledgeRecordDto, GenerateGkQuestionFromKnowledgeDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
 import { CreateGkQuestionDto, QueryGkQuestionsDto, ReviewGkQuestionDto, UpdateGkQuestionDto } from './dto/gk-question.dto.js';
 import { CreateGkQuestionReportDto, QueryGkQuestionReportsDto, ReviewGkQuestionReportDto } from './dto/gk-question-report.dto.js';
@@ -17,6 +18,7 @@ export class GkService {
     @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
     @InjectModel(GkKnowledgeRecord.name) private readonly knowledgeModel: Model<GkKnowledgeRecord>,
     @InjectModel(GkQuestionReport.name) private readonly questionReportModel: Model<GkQuestionReport>,
+    @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
   ) {}
 
   async categories() {
@@ -549,12 +551,17 @@ export class GkService {
       throw new BadRequestException('New knowledge records must be created as draft or pending and published through the separate review workflow');
     }
     await this.assertKnowledgeRelationships(dto.relationships ?? []);
+    await this.assertGkEntityReferences([dto.subjectEntityId, dto.objectEntityId, ...Object.values(dto.geographicScope ?? {})]);
     return new this.knowledgeModel({
       ...dto,
       scope: 'global',
       categoryId: new Types.ObjectId(dto.categoryId),
       subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
       topicId: dto.topicId ? new Types.ObjectId(dto.topicId) : undefined,
+      subjectEntityId: dto.subjectEntityId ? new Types.ObjectId(dto.subjectEntityId) : undefined,
+      predicate: dto.predicate?.trim().toUpperCase(),
+      objectEntityId: dto.objectEntityId ? new Types.ObjectId(dto.objectEntityId) : undefined,
+      geographicScope: dto.geographicScope ? Object.fromEntries(Object.entries(dto.geographicScope).map(([key, value]) => [key, value ? new Types.ObjectId(value) : undefined])) : undefined,
       relationships: (dto.relationships ?? []).map((item) => ({ ...item, targetRecordId: new Types.ObjectId(item.targetRecordId) })),
       attributes: (dto.attributes ?? []).map((item) => ({ ...item, recordValue: item.recordValue ? new Types.ObjectId(item.recordValue) : undefined })),
       createdBy: new Types.ObjectId(userId),
@@ -606,6 +613,7 @@ export class GkService {
       this.assertKnowledgeValidity(item.validFrom, item.validUntil);
       this.assertKnowledgeAttributes(item.attributes ?? []);
       await this.assertKnowledgeRelationships(item.relationships ?? []);
+      await this.assertGkEntityReferences([item.subjectEntityId, item.objectEntityId, ...Object.values(item.geographicScope ?? {})]);
       rows.push({ index: index + 1, title: item.title, outcome: 'ready' });
     }
 
@@ -645,6 +653,7 @@ export class GkService {
     this.assertKnowledgeValidity(dto.validFrom ?? record.validFrom, dto.validUntil ?? record.validUntil);
     this.assertKnowledgeAttributes(dto.attributes ?? record.attributes ?? []);
     await this.assertKnowledgeRelationships(dto.relationships ?? []);
+    await this.assertGkEntityReferences([dto.subjectEntityId ?? (record.subjectEntityId ? String(record.subjectEntityId) : undefined), dto.objectEntityId ?? (record.objectEntityId ? String(record.objectEntityId) : undefined), ...Object.values(dto.geographicScope ?? record.geographicScope ?? {})]);
     const nextVerificationStatus = dto.verificationStatus ?? record.verificationStatus;
     const nextSources = dto.sources ?? record.sources;
     if (nextVerificationStatus === 'verified' && !nextSources?.length) {
@@ -655,7 +664,7 @@ export class GkService {
     // verification. The editor must save the change, then verify it separately.
     const verificationSensitiveFields = [
       'knowledgeScope', 'recordType', 'title', 'titleNepali', 'description',
-      'descriptionNepali', 'aliases', 'attributes', 'relationships', 'sources',
+      'descriptionNepali', 'aliases', 'attributes', 'relationships', 'sources', 'subjectEntityId', 'predicate', 'objectEntityId', 'measurement', 'geographicScope',
       'validFrom', 'validUntil', 'categoryId', 'subcategoryId', 'topicId',
     ] as const;
     const factualContentChanged = verificationSensitiveFields.some((field) =>
@@ -810,6 +819,14 @@ export class GkService {
         throw new BadRequestException(`Attribute ${key} must contain a valid year`);
       }
     }
+  }
+
+  private async assertGkEntityReferences(values: Array<string | Types.ObjectId | undefined>) {
+    const ids = [...new Set(values.filter(Boolean).map(String))];
+    if (!ids.length) return;
+    if (ids.some((id) => !isValidObjectId(id))) throw new BadRequestException('Knowledge entity references must be valid entity IDs');
+    const entities = await this.entityModel.find({ _id: { $in: ids }, lifecycleStatus: 'active' }).select('_id').lean();
+    if (entities.length !== ids.length) throw new BadRequestException('One or more linked GK entities do not exist or are inactive');
   }
 
   private async assertKnowledgeRelationships(relationships: any[]) {
