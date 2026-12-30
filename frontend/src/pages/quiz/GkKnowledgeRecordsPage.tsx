@@ -33,6 +33,7 @@ type GkKnowledgeRecord = {
   status: 'draft' | 'pending' | 'approved' | 'rejected';
   validFrom?: string;
   validUntil?: string;
+  seedSource?: string;
 };
 type PageResponse<T> = { data: T[]; pagination: { total: number; page: number; limit: number; totalPages: number } };
 
@@ -359,6 +360,7 @@ export function GkKnowledgeRecordsPage() {
                   <Table.Td>
                     <Text fw={600}>{record.title}</Text>
                     {record.titleNepali && <Text size="xs" c="dimmed">{record.titleNepali}</Text>}
+                    {record.seedSource && <Text size="xs" c="dimmed">Batch: {record.seedSource}</Text>}
                     {(record.attributes ?? []).map((attribute, index) => {
                       const value = attribute.valueType === 'DATE_RANGE'
                         ? `${attribute.dateRangeStart ? new Date(attribute.dateRangeStart).toLocaleDateString() : '—'} – ${attribute.dateRangeEnd ? new Date(attribute.dateRangeEnd).toLocaleDateString() : '—'}`
