@@ -113,10 +113,10 @@ The `gk_notes` collection stores authored learning notes without duplicating can
 - Category and knowledge-record links must match the note's `NEPAL`, `WORLD` or `IQ` scope. All linked references must exist.
 - Publication rechecks linked entities, facts, sources, profiles, comparison snapshots and questions against their current approved/published state. If a linked item is no longer eligible, publication is blocked.
 - School readers, students and parents can list only `published + verified` notes. Platform Admin can inspect all editorial states.
-- Notes can be filtered by scope, taxonomy category, entity, knowledge record, source, geographic profile, community profile, comparison snapshot and question. These filters provide backlink lookup paths from every canonical GK data area. These fields provide the first backlink lookup path from canonical GK data to explanatory notes.
+- Notes can be filtered by scope, taxonomy category, entity, knowledge record, source, geographic profile, community profile, comparison snapshot and question. These filters provide backlink lookup paths from every canonical GK data area.
 - APIs: `GET /api/gk/notes`, `POST /api/gk/notes`, `PATCH /api/gk/notes/:id` and `PATCH /api/gk/notes/:id/review`.
 
-The first admin and school-facing notes workspace is now connected to these APIs. Draft editing increments `contentVersion` and resets verification/publication so changed content must be reviewed again. A complete immutable revision-history collection and automatic stale-note notifications/backlink panels remain future work.
+The first admin and school-facing notes workspace is now connected to these APIs. Draft editing increments `contentVersion` and resets verification/publication so changed content must be reviewed again. A Platform Admin dependency-audit endpoint, `POST /api/gk/notes/audit-dependencies`, rechecks all published notes against their currently linked records. Notes with missing, wrong-scope or no-longer-publishable dependencies are returned to `draft + needs_review`, their reviewer metadata is cleared, and the reason is recorded in `reviewWarnings`. The audit is repeatable and safe to run more than once. This is an on-demand safety mechanism; automatic event-driven invalidation and immutable revision-history storage remain future work.
 
 ## Publication rules
 
