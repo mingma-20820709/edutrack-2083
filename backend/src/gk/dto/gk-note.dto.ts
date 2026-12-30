@@ -1,5 +1,6 @@
 import { ArrayMaxSize, ArrayUnique, IsArray, IsEnum, IsMongoId, IsNotEmpty, IsOptional, IsString, MaxLength, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
+import { PartialType } from '@nestjs/mapped-types';
 
 export class GkNoteSectionDto {
   @IsString() @IsNotEmpty() @MaxLength(180) heading: string;
@@ -38,3 +39,5 @@ export class QueryGkNotesDto {
 export class ReviewGkNoteDto {
   @IsEnum(['approved', 'rejected']) status: 'approved' | 'rejected';
 }
+
+export class UpdateGkNoteDto extends PartialType(CreateGkNoteDto) {}
