@@ -105,17 +105,17 @@ export class GkNotesService {
   }
 
   private async assertReferencesExist(refs: Record<string, Types.ObjectId[]>) {
-    const checks = [
-      [this.categoryModel, refs.categoryIds, {}],
-      [this.entityModel, refs.entityIds, {}],
-      [this.knowledgeModel, refs.knowledgeRecordIds, {}],
-      [this.sourceModel, refs.sourceIds, {}],
-      [this.geographicModel, refs.geographicProfileIds, {}],
-      [this.communityModel, refs.communityProfileIds, {}],
-      [this.comparisonModel, refs.comparisonSnapshotIds, {}],
-      [this.questionModel, refs.questionIds, {}],
-    ] as const;
-    for (const [model, ids] of checks) {
+    const checks: Array<{ model: Model<any>; ids: Types.ObjectId[] }> = [
+      { model: this.categoryModel, ids: refs.categoryIds },
+      { model: this.entityModel, ids: refs.entityIds },
+      { model: this.knowledgeModel, ids: refs.knowledgeRecordIds },
+      { model: this.sourceModel, ids: refs.sourceIds },
+      { model: this.geographicModel, ids: refs.geographicProfileIds },
+      { model: this.communityModel, ids: refs.communityProfileIds },
+      { model: this.comparisonModel, ids: refs.comparisonSnapshotIds },
+      { model: this.questionModel, ids: refs.questionIds },
+    ];
+    for (const { model, ids } of checks) {
       if (!ids.length) continue;
       const count = await model.countDocuments({ _id: { $in: ids } });
       if (count !== ids.length) throw new BadRequestException('One or more linked GK knowledge references do not exist');
@@ -145,16 +145,16 @@ export class GkNotesService {
   }
 
   private async assertPublishableReferences(refs: Record<string, Types.ObjectId[]>) {
-    const checks = [
-      [this.entityModel, refs.entityIds, { lifecycleStatus: 'active', verificationStatus: 'verified', publicationStatus: 'published' }],
-      [this.knowledgeModel, refs.knowledgeRecordIds, { status: 'approved', verificationStatus: 'verified' }],
-      [this.sourceModel, refs.sourceIds, { status: 'active' }],
-      [this.geographicModel, refs.geographicProfileIds, { verificationStatus: 'verified', publicationStatus: 'published' }],
-      [this.communityModel, refs.communityProfileIds, { verificationStatus: 'verified', publicationStatus: 'published' }],
-      [this.comparisonModel, refs.comparisonSnapshotIds, { verificationStatus: 'verified', publicationStatus: 'published' }],
-      [this.questionModel, refs.questionIds, { verificationStatus: 'verified', status: 'approved' }],
-    ] as const;
-    for (const [model, ids, state] of checks) {
+    const checks: Array<{ model: Model<any>; ids: Types.ObjectId[]; state: Record<string, string> }> = [
+      { model: this.entityModel, ids: refs.entityIds, state: { lifecycleStatus: 'active', verificationStatus: 'verified', publicationStatus: 'published' } },
+      { model: this.knowledgeModel, ids: refs.knowledgeRecordIds, state: { status: 'approved', verificationStatus: 'verified' } },
+      { model: this.sourceModel, ids: refs.sourceIds, state: { status: 'active' } },
+      { model: this.geographicModel, ids: refs.geographicProfileIds, state: { verificationStatus: 'verified', publicationStatus: 'published' } },
+      { model: this.communityModel, ids: refs.communityProfileIds, state: { verificationStatus: 'verified', publicationStatus: 'published' } },
+      { model: this.comparisonModel, ids: refs.comparisonSnapshotIds, state: { verificationStatus: 'verified', publicationStatus: 'published' } },
+      { model: this.questionModel, ids: refs.questionIds, state: { verificationStatus: 'verified', status: 'approved' } },
+    ];
+    for (const { model, ids, state } of checks) {
       if (!ids.length) continue;
       const count = await model.countDocuments({ _id: { $in: ids }, ...state });
       if (count !== ids.length) throw new BadRequestException('Every linked GK item must be published/verified (or approved) before the note can be published');
