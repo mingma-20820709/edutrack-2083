@@ -266,6 +266,7 @@ describe('GkService', () => {
     const item = {
       knowledgeScope: 'NEPAL', categoryId: String(categoryId), recordType: 'place', title: 'Pokhara',
       sources: [{ name: 'Official source', url: 'https://example.org' }],
+      seedSource: 'nepal-facts-batch-01',
     };
     knowledgeModel.find.mockReturnValue({
       select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
