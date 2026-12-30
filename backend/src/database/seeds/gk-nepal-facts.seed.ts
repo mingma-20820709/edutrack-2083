@@ -72,7 +72,6 @@ const facts: Fact[] = [
     source: {
       name: 'National Statistics Office — Population Composition of Nepal',
       url: 'https://censusnepal.cbs.gov.np/results/files/result-folder/Final_Population_compostion_12_2.pdf',
-      publishedAt: new Date('2024-01-01T00:00:00.000Z'),
       locator: 'Table 3.3, provincial population, 2021 census',
     },
     tags: ['census', 'population', 'province', '2021'],
@@ -150,7 +149,6 @@ async function main() {
     scope: 'global',
     categoryId: { $in: categoryIds },
     knowledgeScope: 'NEPAL',
-    seedSource: BATCH,
   }, { projection: { categoryId: 1, recordType: 1, title: 1, _id: 1 } }).toArray();
   const existingKeys = new Set(existing.map((row) =>
     [String(row.categoryId), String(row.recordType).toUpperCase(), normalize(String(row.title))].join('|')));
@@ -169,7 +167,7 @@ async function main() {
     taxonomy: { resolvedSlugs: requiredSlugs.length, unresolved: 0 },
     totalFacts: facts.length,
     readyToInsert: ready.length,
-    existingBatchDuplicates: planned.length - ready.length,
+    existingDuplicates: planned.length - ready.length,
     records: planned.map(({ fact, duplicate }) => ({ title: fact.title, category: fact.categorySlug, subcategory: fact.subcategorySlug, outcome: duplicate ? 'skip-existing-batch-record' : 'ready' })),
     safety: 'No existing records are updated or deleted. All inserted records are pending and unverified. No questions are generated.',
   }, null, 2));
