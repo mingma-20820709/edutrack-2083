@@ -6,6 +6,7 @@ import { GkEntityRelationship } from './schemas/gk-entity-relationship.schema.js
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
 import { GkGeographicProfile } from './schemas/gk-geographic-profile.schema.js';
 import { GkSource } from './schemas/gk-source.schema.js';
+import { GkQuestion } from './schemas/gk-question.schema.js';
 import { GkComparisonDefinition, GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
 import { CreateGkComparisonDefinitionDto, CalculateGkComparisonDto, QueryGkComparisonSnapshotsDto, ReviewGkComparisonSnapshotDto } from './dto/gk-comparison.dto.js';
 
@@ -19,7 +20,7 @@ export class GkComparisonService {
     @InjectModel(GkEntityRelationship.name) private readonly relationshipModel: Model<GkEntityRelationship>,
     @InjectModel(GkGeographicProfile.name) private readonly geographicProfileModel: Model<GkGeographicProfile>,
     @InjectModel(GkSource.name) private readonly sourceModel: Model<GkSource>,
-    @InjectModel('GkQuestion') private readonly questionModel: Model<any>,
+    @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
   ) {}
 
   async listDefinitions() {
