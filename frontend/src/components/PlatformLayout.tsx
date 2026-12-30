@@ -27,6 +27,7 @@ const sections = [
     items: [
       { label: 'GK Question Bank', path: '/platform/gk-bank', icon: IconBook },
       { label: 'Knowledge Records', path: '/platform/gk-knowledge', icon: IconBook },
+      { label: 'GK Notes', path: '/platform/gk-notes', icon: IconBook },
       { label: 'Countries & Geography', path: '/platform/gk-master-data', icon: IconBuilding },
       { label: 'Comparisons & Generation', path: '/platform/gk-comparisons', icon: IconChartBar },
       { label: 'Correction Reports', path: '/platform/gk-reports', icon: IconFlag },
@@ -125,6 +126,8 @@ export function PlatformLayout() {
                   : location.pathname.startsWith('/platform/gk-bank') ? 'Independent GK Question Bank'
                      : location.pathname.startsWith('/platform/gk-comparisons') ? 'Comparisons & Auto-generation'
                      : location.pathname.startsWith('/platform/gk-master-data') ? 'Countries, Geography & Organizations'
+                      
+                      : location.pathname.startsWith('/platform/gk-notes') ? 'GK Notes'
                       : location.pathname.startsWith('/platform/gk-knowledge') ? 'GK Knowledge Records'
                       : location.pathname.startsWith('/platform/gk-reports') ? 'GK Correction Reports'
                       : location.pathname.startsWith('/platform/schools/') ? 'School Details' : 'Dashboard'}
