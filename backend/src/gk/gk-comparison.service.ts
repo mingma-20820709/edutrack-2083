@@ -261,6 +261,7 @@ export class GkComparisonService {
         unit: measurement.unit,
         normalizedValue: measurement.normalizedValue,
         normalizedUnit: measurement.normalizedUnit,
+        measurementContext: measurement.measurementContext,
         rank,
         sourceIds: record.sourceIds || [],
         knowledgeRecordIds: record.knowledgeRecordIds || (record.geographicProfileIds ? [] : [record._id]),
@@ -349,12 +350,26 @@ export class GkComparisonService {
               reason = 'A source fact no longer belongs to its ranked entity';
               break;
             }
+            const expectedValue = item.normalizedValue ?? item.measuredValue;
+            const expectedUnit = item.normalizedUnit || item.unit;
+            if (linkedRecords.some((record: any) => {
+              const measurement = record.measurement || {};
+              return (measurement.normalizedValue ?? measurement.value) !== expectedValue ||
+                (measurement.normalizedUnit || measurement.unit) !== expectedUnit ||
+                (item.measurementContext && measurement.measurementContext !== item.measurementContext);
+            })) {
+              reason = 'A source fact measurement changed after the comparison snapshot was published';
+              break;
+            }
             for (const profileId of item.geographicProfileIds || []) {
               const profile: any = profiles.find((candidate: any) => String(candidate._id) === String(profileId));
               if (!profile || String(profile.featureEntityId) !== entityId ||
                   !profile.measurements?.some((measurement: any) =>
                     measurement.metric === snapshot.metric &&
                     Number.isFinite(measurement.normalizedValue ?? measurement.value) &&
+                    (measurement.normalizedValue ?? measurement.value) === (item.normalizedValue ?? item.measuredValue) &&
+                    (measurement.normalizedUnit || measurement.unit) === (item.normalizedUnit || item.unit) &&
+                    (!item.measurementContext || measurement.measurementContext === item.measurementContext) &&
                     (!measurement.measuredAt || new Date(measurement.measuredAt) <= new Date(snapshot.referenceDate)),
                   )) {
                 reason = 'A geographic profile no longer supports its ranked entity and metric';
