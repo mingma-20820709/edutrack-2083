@@ -26,6 +26,7 @@ import { GkGeographicDataService } from './gk-geographic-data.service.js';
 import { GkCommunityProfile, GkCommunityProfileSchema } from './schemas/gk-community-profile.schema.js';
 import { GkCommunityDataService } from './gk-community-data.service.js';
 import { GkNote, GkNoteSchema } from './schemas/gk-note.schema.js';
+import { GkNoteRevision, GkNoteRevisionSchema } from './schemas/gk-note-revision.schema.js';
 import { GkNotesService } from './gk-notes.service.js';
 
 @Module({
@@ -49,6 +50,7 @@ import { GkNotesService } from './gk-notes.service.js';
     { name: GkGeographicProfile.name, schema: GkGeographicProfileSchema },
     { name: GkCommunityProfile.name, schema: GkCommunityProfileSchema },
     { name: GkNote.name, schema: GkNoteSchema },
+    { name: GkNoteRevision.name, schema: GkNoteRevisionSchema },
   ])],
   controllers: [GkController],
   providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService, GkCountryDataService, GkGeographicDataService, GkCommunityDataService, GkNotesService],
