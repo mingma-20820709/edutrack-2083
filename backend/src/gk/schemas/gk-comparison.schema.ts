@@ -90,6 +90,9 @@ export class GkRankedEntity {
 
   @Prop({ type: [{ type: Types.ObjectId, ref: 'GkKnowledgeRecord' }], default: [] })
   knowledgeRecordIds: Types.ObjectId[];
+
+  @Prop({ type: [{ type: Types.ObjectId, ref: 'GkGeographicProfile' }], default: [] })
+  geographicProfileIds: Types.ObjectId[];
 }
 export const GkRankedEntitySchema = SchemaFactory.createForClass(GkRankedEntity);
 
