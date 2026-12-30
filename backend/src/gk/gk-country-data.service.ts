@@ -176,6 +176,11 @@ export class GkCountryDataService {
     if (dto.administrativeAreaEntityId) {
       if (scopeLevel === 'NATIONAL') throw new BadRequestException('A national language relation cannot target a specific administrative area');
       await this.assertEntityType(dto.administrativeAreaEntityId, 'ADMINISTRATIVE_AREA');
+      const areaProfile = await this.administrativeAreaModel.findOne({
+        administrativeAreaEntityId: new Types.ObjectId(dto.administrativeAreaEntityId),
+        countryEntityId: new Types.ObjectId(dto.countryEntityId),
+      }).select('_id').lean();
+      if (!areaProfile) throw new BadRequestException('The language relation administrative area must belong to the selected country');
     } else if (scopeLevel !== 'NATIONAL') {
       throw new BadRequestException('A non-national language relation must identify its administrative area');
     }
@@ -203,6 +208,14 @@ export class GkCountryDataService {
         this.assertEntityType(String(relation.languageEntityId), 'LANGUAGE', true),
         ...(relation.administrativeAreaEntityId ? [this.assertEntityType(String(relation.administrativeAreaEntityId), 'ADMINISTRATIVE_AREA', true)] : []),
       ]);
+      if (relation.administrativeAreaEntityId) {
+        const areaProfile = await this.administrativeAreaModel.findOne({
+          administrativeAreaEntityId: relation.administrativeAreaEntityId,
+          countryEntityId: relation.countryEntityId,
+          verificationStatus: 'verified', publicationStatus: 'published',
+        }).select('_id').lean();
+        if (!areaProfile) throw new BadRequestException('The language relation administrative area must be published in the selected country');
+      }
       if (!relation.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a language relation');
       await this.assertSources(relation.sourceIds.map(String));
       this.assertDateWindow(relation.validFrom, relation.validUntil);
