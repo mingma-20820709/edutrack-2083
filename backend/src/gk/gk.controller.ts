@@ -37,6 +37,8 @@ const gkReaderRoles = [
 @Controller('gk')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class GkController {
+  private readonly logger = new Logger(GkController.name);
+
   constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService, private readonly questionGeneration: GkQuestionGenerationService, private readonly countryData: GkCountryDataService, private readonly geographicData: GkGeographicDataService, private readonly communityData: GkCommunityDataService, private readonly notes: GkNotesService) {}
 
   private async auditNotesAfterMutation<T>(operation: Promise<T>): Promise<T> {
