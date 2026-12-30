@@ -36,6 +36,7 @@ type GkKnowledgeRecord = {
   seedSource?: string;
 };
 type PageResponse<T> = { data: T[]; pagination: { total: number; page: number; limit: number; totalPages: number } };
+type LinkedNote = { _id: string; title: string; titleNepali?: string; slug: string; publicationStatus: string; verificationStatus: string };
 
 const emptyForm = {
   knowledgeScope: 'NEPAL' as 'NEPAL' | 'WORLD' | 'IQ',
@@ -84,6 +85,9 @@ export function GkKnowledgeRecordsPage() {
   const [importBusy, setImportBusy] = useState(false);
   const [importPreview, setImportPreview] = useState<{ total: number; ready: number; duplicates: number; inserted: number; rows: Array<{ index: number; title: string; outcome: 'ready' | 'duplicate'; reason?: string }> } | null>(null);
   const [form, setForm] = useState({ ...emptyForm });
+  const [linkedNotes, setLinkedNotes] = useState<LinkedNote[]>([]);
+  const [notesRecord, setNotesRecord] = useState<GkKnowledgeRecord | null>(null);
+  const [notesLoading, setNotesLoading] = useState(false);
 
   const roots = useMemo(() => categories.filter((item) => !item.parentId && item.knowledgeScope === form.knowledgeScope), [categories, form.knowledgeScope]);
   const subcategories = useMemo(() => categories.filter((item) => item.parentId === form.categoryId), [categories, form.categoryId]);
@@ -275,6 +279,22 @@ export function GkKnowledgeRecordsPage() {
     }
   };
 
+  const showLinkedNotes = async (record: GkKnowledgeRecord) => {
+    setNotesRecord(record);
+    setLinkedNotes([]);
+    setNotesLoading(true);
+    try {
+      const { data } = await api.get<{ items: LinkedNote[] }>('/gk/notes', {
+        params: { knowledgeRecordId: record._id, page: 1, limit: 100 },
+      });
+      setLinkedNotes(data.items || []);
+    } catch {
+      notifications.show({ title: 'Linked notes unavailable', message: 'Could not retrieve notes referencing this knowledge record.', color: 'red' });
+    } finally {
+      setNotesLoading(false);
+    }
+  };
+
   const generateQuestion = async (record: GkKnowledgeRecord, attributeKey: string) => {
     try {
       await api.post('/gk/questions/generate-from-knowledge', {
@@ -361,6 +381,7 @@ export function GkKnowledgeRecordsPage() {
                     <Text fw={600}>{record.title}</Text>
                     {record.titleNepali && <Text size="xs" c="dimmed">{record.titleNepali}</Text>}
                     {record.seedSource && <Text size="xs" c="dimmed">Batch: {record.seedSource}</Text>}
+                    <Button size="compact-xs" variant="subtle" onClick={() => void showLinkedNotes(record)}>Linked notes</Button>
                     {(record.attributes ?? []).map((attribute, index) => {
                       const value = attribute.valueType === 'DATE_RANGE'
                         ? `${attribute.dateRangeStart ? new Date(attribute.dateRangeStart).toLocaleDateString() : '—'} – ${attribute.dateRangeEnd ? new Date(attribute.dateRangeEnd).toLocaleDateString() : '—'}`
@@ -403,6 +424,26 @@ export function GkKnowledgeRecordsPage() {
         </Table.ScrollContainer>
         {totalPages > 1 && <Group justify="center" mt="md"><Pagination value={page} onChange={(value) => void loadRecords(value)} total={totalPages} /></Group>}
       </Card>
+
+      <Modal opened={Boolean(notesRecord)} onClose={() => setNotesRecord(null)} title={notesRecord ? "GK Notes linked to: " + notesRecord.title : "Linked GK Notes"} size="lg">
+        <Stack>
+          {notesLoading ? <Text size="sm" c="dimmed">Loading linked notes…</Text> : linkedNotes.length ? linkedNotes.map((note) => (
+            <Card key={note._id} withBorder radius="md" p="sm">
+              <Group justify="space-between" align="flex-start">
+                <div>
+                  <Text fw={600}>{note.title}</Text>
+                  {note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>}
+                  <Text size="xs" c="dimmed">{note.slug}</Text>
+                </div>
+                <Stack gap={4} align="flex-end">
+                  <Badge color={note.publicationStatus === "published" ? "teal" : "yellow"}>{note.publicationStatus}</Badge>
+                  <Badge variant="light">{note.verificationStatus}</Badge>
+                </Stack>
+              </Group>
+            </Card>
+          )) : <Text size="sm" c="dimmed">No GK Notes currently reference this knowledge record.</Text>}
+        </Stack>
+      </Modal>
 
       <Modal opened={importOpened} onClose={() => { setImportOpened(false); setImportPreview(null); }} title="Bulk import knowledge records" size="xl">
         <Stack>
