@@ -136,6 +136,10 @@ export class GkQuestion {
   @Prop({ trim: true, maxlength: 80 })
   seedSource?: string;
 
+  // Deterministic key prevents the same comparison/template/entity combination being generated twice.
+  @Prop({ trim: true, maxlength: 240 })
+  generationKey?: string;
+
   @Prop({ type: Types.ObjectId, ref: 'User', required: true })
   createdBy: Types.ObjectId;
 
@@ -152,4 +156,5 @@ GkQuestionSchema.index({ scope: 1, categoryId: 1, subcategoryId: 1, topicId: 1, 
 // Transitional index for legacy rows queried through subtopicId.
 GkQuestionSchema.index({ scope: 1, categoryId: 1, subcategoryId: 1, subtopicId: 1, difficulty: 1, status: 1 });
 GkQuestionSchema.index({ scope: 1, status: 1, createdAt: -1 });
+GkQuestionSchema.index({ generationKey: 1 }, { unique: true, sparse: true });
 GkQuestionSchema.index({ scope: 1, text: 'text', textNepali: 'text' });
