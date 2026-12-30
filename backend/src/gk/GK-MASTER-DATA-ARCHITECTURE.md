@@ -175,3 +175,12 @@ Comparison-based MCQ generation is implemented behind the Platform Admin endpoin
 - An invalid snapshot is moved from `published/verified` to `draft/needs_review`; reviewer metadata is cleared. Dependent generated questions are moved to `rejected/needs_review`, using their explicit `comparisonSnapshotId` provenance and the legacy deterministic generation key fallback.
 - The audit is idempotent and guarded by the current published/verified state. It does not automatically republish changed data; Platform Admin must resolve the source and review the snapshot and questions again.
 - The mutation succeeds even if a background dependency audit fails; the failure is logged and Platform Admin can rerun the audit with `POST /api/gk/comparisons/audit-dependencies`.
+
+
+## GK Notes revision history
+
+- `gk_notes` remains the current published/draft note document. Each successful create or content update also writes a separate immutable `gk_note_revisions` record.
+- A revision stores the note ID, monotonically increasing content version, action (`created` or `updated`), editor ID, timestamp and a snapshot of bilingual note content, ordered sections, scope and all linked reference IDs.
+- A unique `(noteId, contentVersion)` index prevents duplicate versions. Revision fields and the snapshot are immutable; there is no update/delete API for revision records.
+- `GET /api/gk/notes/:id/revisions` is Platform Admin only. The reader returns newest versions first and reports the current note version. School readers only receive the current published and verified note.
+- Content edits still reset the current note to `draft/needs_review`; publishing/rejection state changes do not rewrite the content snapshot.
