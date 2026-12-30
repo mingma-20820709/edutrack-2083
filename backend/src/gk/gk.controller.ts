@@ -13,6 +13,8 @@ import { GkMasterDataService } from './gk-master-data.service.js';
 import { CreateGkEntityDto, CreateGkEntityRelationshipDto, CreateGkSourceDto, QueryGkEntitiesDto, QueryGkEntityRelationshipsDto, ReviewGkMasterRecordDto } from './dto/gk-master-data.dto.js';
 import { GkComparisonService } from './gk-comparison.service.js';
 import { CalculateGkComparisonDto, CreateGkComparisonDefinitionDto, QueryGkComparisonSnapshotsDto, ReviewGkComparisonSnapshotDto } from './dto/gk-comparison.dto.js';
+import { GkQuestionGenerationService } from './gk-question-generation.service.js';
+import { GenerateQuestionsFromComparisonDto } from './dto/gk-question-generation.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -26,7 +28,7 @@ const gkReaderRoles = [
 @Controller('gk')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class GkController {
-  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService) {}
+  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService, private readonly questionGeneration: GkQuestionGenerationService) {}
 
   @Get('categories')
   @Roles(...gkReaderRoles)
@@ -104,6 +106,12 @@ export class GkController {
   @Roles(...gkReaderRoles)
   comparisonSnapshots(@Query() query: QueryGkComparisonSnapshotsDto, @CurrentUser('role') role: UserRole) {
     return this.comparisons.listSnapshots(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Post('questions/generate-from-comparison')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  generateFromComparison(@Body() dto: GenerateQuestionsFromComparisonDto, @CurrentUser('userId') userId: string) {
+    return this.questionGeneration.generateFromComparison(dto, userId);
   }
 
   @Patch('comparisons/snapshots/:id/review')
