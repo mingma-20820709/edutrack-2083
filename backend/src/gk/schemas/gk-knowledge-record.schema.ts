@@ -81,6 +81,7 @@ export class GkKnowledgeRecord {
   @Prop({ type: Types.ObjectId, ref: 'User' }) reviewedBy?: Types.ObjectId;
   @Prop({ type: Date }) reviewedAt?: Date;
   @Prop({ type: [String], default: [] }) tags: string[];
+  @Prop({ trim: true, maxlength: 80 }) seedSource?: string;
 }
 export const GkKnowledgeRecordSchema = SchemaFactory.createForClass(GkKnowledgeRecord);
 skipSchoolTenant(GkKnowledgeRecordSchema);
