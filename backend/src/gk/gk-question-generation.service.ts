@@ -9,6 +9,7 @@ import { GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
 import { GkQuestionTemplate } from './schemas/gk-question-template.schema.js';
 import { GkQuestionGenerationJob } from './schemas/gk-question-generation-job.schema.js';
 import { GenerateQuestionsFromComparisonDto } from './dto/gk-question-generation.dto.js';
+import { CreateGkQuestionTemplateDto } from './dto/gk-question-template.dto.js';
 
 @Injectable()
 export class GkQuestionGenerationService {
@@ -21,6 +22,47 @@ export class GkQuestionGenerationService {
     @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
     @InjectModel(GkCategory.name) private readonly categoryModel: Model<GkCategory>,
   ) {}
+
+  async listTemplates(knowledgeScope?: string, entityType?: string) {
+    const filter: Record<string, unknown> = { isActive: true };
+    if (knowledgeScope) filter.knowledgeScopes = knowledgeScope;
+    if (entityType) filter.applicableEntityTypes = entityType;
+    return this.templateModel.find(filter).sort({ name: 1 }).lean();
+  }
+
+  async createTemplate(dto: CreateGkQuestionTemplateDto, userId: string) {
+    if (!/\\{(?:rank|value)\\}/.test(dto.questionPattern.english)) {
+      throw new BadRequestException('The English question pattern must include a {rank} or {value} placeholder');
+    }
+    if (!dto.knowledgeScopes.length || !dto.applicableEntityTypes.length || !dto.allowedDifficulties.length) {
+      throw new BadRequestException('A template needs at least one scope, entity type and difficulty');
+    }
+    if (dto.comparisonDefinitionId) {
+      const definitionExists = await this.snapshotModel.db.model('GkComparisonDefinition')
+        .exists({ _id: new Types.ObjectId(dto.comparisonDefinitionId), isActive: true });
+      if (!definitionExists) throw new NotFoundException('Active comparison definition not found');
+    }
+    return new this.templateModel({
+      ...dto,
+      templateCode: dto.templateCode.trim().toUpperCase(),
+      answerPredicate: 'ENTITY_NAME',
+      isActive: true,
+      requiresReview: true,
+      requireVerifiedSources: true,
+      minimumDistractors: 3,
+      createdBy: new Types.ObjectId(userId),
+    }).save();
+  }
+
+  async listJobs(page = 1, limit = 20) {
+    const safePage = Math.max(1, Number(page) || 1);
+    const safeLimit = Math.min(100, Math.max(1, Number(limit) || 20));
+    const [items, total] = await Promise.all([
+      this.jobModel.find().sort({ createdAt: -1 }).skip((safePage - 1) * safeLimit).limit(safeLimit).lean(),
+      this.jobModel.countDocuments(),
+    ]);
+    return { items, page: safePage, limit: safeLimit, total, pages: Math.ceil(total / safeLimit) };
+  }
 
   async generateFromComparison(dto: GenerateQuestionsFromComparisonDto, userId: string) {
     const [snapshot, template, category] = await Promise.all([
