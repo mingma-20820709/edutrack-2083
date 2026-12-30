@@ -98,7 +98,7 @@ The apply mode refuses to run without both an explicit dataset path and a `--con
 - Dataset status must be `verified`, and every imported record must be content-level `verified`.
 - Every source code declared by the dataset and every source code cited by its records must exist in `source-register.json` with `verificationStatus: "verified"`.
 - `catalog_verified` means catalogue metadata was checked; it is not verification of the underlying curriculum/textbook document or its extracted content. `needs_review` and unregistered source codes block apply.
-- A strict dry-run returns a failing process status if structural validation or source provenance is incomplete. A non-strict dry-run still reports the provenance gaps for inspection.
+- `--strict` makes structural/reference validation failures return a non-zero status. `--strict-provenance` separately makes missing or non-verified source evidence return a non-zero status. This separation lets CI validate structurally sound datasets while still reporting which ones are not yet safe to import. Apply always enforces both gates regardless of flags.
 - No source status is promoted automatically. A human must inspect the exact official document and update its source-register entry before import is eligible.
 
 ### Repeatability, history and reconciliation
