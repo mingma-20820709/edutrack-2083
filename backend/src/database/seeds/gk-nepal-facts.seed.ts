@@ -1,4 +1,5 @@
 import mongoose, { Types } from 'mongoose';
+import { GkKnowledgeRecordSchema } from '../../gk/schemas/gk-knowledge-record.schema.js';
 
 type Scope = 'NEPAL';
 type Attribute = {
@@ -46,7 +47,7 @@ const facts: Fact[] = [
       { key: 'POPULATION', valueType: 'NUMBER', semanticType: 'NUMBER', numberValue: 29164578 },
       { key: 'CENSUS_DAY', valueType: 'DATE', semanticType: 'DATE', dateValue: new Date('2021-11-25T00:00:00.000Z') },
     ],
-    source: { name: 'National Statistics Office — National Population and Housing Census 2021, National Report', url: 'https://censusnepal.cbs.gov.np/results/files/result-folder/National%20Report_English.pdf', locator: 'National Report; national population total; census day 25 November 2021' },
+    source: { name: 'National Statistics Office — National Population and Housing Census 2021, National Report', url: 'https://censusnepal.cbs.gov.np/results/files/result-folder/National%20Report_English.pdf', locator: 'National Report, Table 3.1; national population total; census day 25 November 2021' },
     tags: ['census', 'population', '2021'],
   },
   ...[
@@ -121,6 +122,7 @@ async function main() {
 
   const categories = db.collection('gk_categories');
   const records = db.collection('gk_knowledge_records');
+  const knowledgeModel = mongoose.model('GkKnowledgeRecord', GkKnowledgeRecordSchema);
   const requiredSlugs = [...new Set(facts.flatMap((fact) => [fact.categorySlug, fact.subcategorySlug]))];
   const taxonomyRows = await categories.find({
     scope: 'global',
@@ -192,8 +194,8 @@ async function main() {
       createdAt: now,
       updatedAt: now,
     }));
-    const result = await records.insertMany(documents, { ordered: true });
-    console.log(`Inserted ${result.insertedCount} pending/unverified Nepal knowledge records.`);
+    const result = await knowledgeModel.insertMany(documents, { ordered: true });
+    console.log(`Inserted ${result.length} pending/unverified Nepal knowledge records.`);
   } else if (mode === '--apply') {
     console.log('No new records to insert; batch is already present.');
   } else {
