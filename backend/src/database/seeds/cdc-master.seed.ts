@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { getSourceProvenanceReadiness } from './cdc-master.audit-utils.js';
 
 type CdcCollectionName =
   | 'cdc_curriculum_frameworks'
@@ -42,6 +44,8 @@ type Dataset = {
   }>;
   collections: Record<CdcCollectionName, SeedRecord[]>;
 };
+
+type SourceRegister = { sources: Array<{ code: string; verificationStatus?: string; [key: string]: unknown }> };
 
 const COLLECTIONS: CdcCollectionName[] = [
   'cdc_curriculum_frameworks',
@@ -86,15 +90,29 @@ const REQUIRED_REFERENCES: Partial<Record<CdcCollectionName, string[]>> = {
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const mode = args.includes('--apply') ? 'apply' : args.includes('--dry-run') ? 'dry-run' : null;
+  const modes = args.filter((arg) => arg === '--apply' || arg === '--dry-run');
   const datasetIndex = args.indexOf('--dataset');
+  const confirmIndex = args.indexOf('--confirm-dataset-code');
   const datasetPath = datasetIndex >= 0 ? args[datasetIndex + 1] : undefined;
-  if (!mode || (datasetIndex >= 0 && (!datasetPath || datasetPath.startsWith('--')))) {
+  const confirmDatasetCode = confirmIndex >= 0 ? args[confirmIndex + 1] : undefined;
+
+  if (modes.length !== 1 || (datasetIndex >= 0 && (!datasetPath || datasetPath.startsWith('--'))) ||
+      (confirmIndex >= 0 && (!confirmDatasetCode || confirmDatasetCode.startsWith('--')))) {
     throw new Error(
-      'Usage: npm run seed:cdc:master -- --dry-run [--strict] [--dataset <json-path>] | --apply [--dataset <json-path>]',
+      'Usage: npm run seed:cdc:master -- --dry-run [--strict] [--strict-provenance] --dataset <json-path> | --apply --dataset <json-path> --confirm-dataset-code <datasetCode>',
     );
   }
-  return { mode, strict: args.includes('--strict'), datasetPath: resolve(datasetPath ?? 'src/database/seeds/data/cdc/master.dataset.json') };
+  const mode = modes[0] === '--apply' ? 'apply' : 'dry-run';
+  if (mode === 'apply' && (!datasetPath || !confirmDatasetCode)) {
+    throw new Error('Apply requires an explicit --dataset path and matching --confirm-dataset-code.');
+  }
+  return {
+    mode,
+    strict: args.includes('--strict'),
+    strictProvenance: args.includes('--strict-provenance'),
+    datasetPath: resolve(datasetPath ?? 'src/database/seeds/data/cdc/master.dataset.json'),
+    confirmDatasetCode,
+  };
 }
 
 function validateDataset(dataset: Dataset) {
@@ -260,46 +278,182 @@ async function upsertCatalogue(db: NonNullable<typeof mongoose.connection.db>, d
 }
 
 async function main() {
-  const { mode, strict, datasetPath } = parseArgs();
+  const { mode, strict, strictProvenance, datasetPath, confirmDatasetCode } = parseArgs();
   const raw = await readFile(datasetPath, 'utf8');
   const dataset = JSON.parse(raw) as Dataset;
+  const sourceRegister = JSON.parse(
+    await readFile(resolve('src/database/seeds/data/cdc/source-register.json'), 'utf8'),
+  ) as SourceRegister;
   const errors = validateDataset(dataset);
-
+  const datasetSourceCodes = (dataset.sources ?? []).map((source) => source.code).filter(Boolean);
+  const referencedSourceCodes = COLLECTIONS.flatMap((name) =>
+    (dataset.collections?.[name] ?? []).flatMap((row) => row.sourceCodes ?? []),
+  );
+  const provenance = getSourceProvenanceReadiness({
+    datasetSourceCodes,
+    referencedSourceCodes,
+    registeredSources: sourceRegister.sources ?? [],
+  });
+  const provenanceErrors = [
+    ...provenance.missingFromRegister.map((code) => `Source code is missing from source-register.json: ${code}`),
+    ...provenance.nonVerifiedRegisteredSources.map((code) =>
+      `Source code is not content-verified in source-register.json: ${code}`),
+  ];
+  const datasetContentHash = createHash('sha256').update(raw).digest('hex');
   const counts = COLLECTIONS.map((name) => ({
     collection: name,
     planned: dataset.collections[name]?.length ?? 0,
   }));
+  const totals = counts.reduce((sum, row) => sum + row.planned, 0);
+
+  if (mode === 'apply' && confirmDatasetCode !== dataset.datasetCode) {
+    throw new Error(
+      `Confirmation mismatch: --confirm-dataset-code must exactly match datasetCode "${dataset.datasetCode}". No records were written.`,
+    );
+  }
+
   console.log(JSON.stringify({
     mode,
     dataset: dataset.datasetCode,
     version: dataset.datasetVersion,
     status: dataset.status,
+    datasetContentHash,
     sourceDocuments: dataset.sources?.length ?? 0,
-    totals: counts.reduce((sum, row) => sum + row.planned, 0),
+    sourceProvenance: {
+      eligible: provenance.provenanceEligible,
+      missingFromRegister: provenance.missingFromRegister,
+      nonVerifiedRegisteredSources: provenance.nonVerifiedRegisteredSources,
+    },
+    totals,
     collections: counts,
     validationErrors: errors,
+    provenanceErrors,
     strictValidation: strict,
-    safety: 'Upsert only. No collection drops, deletes, truncation, or writes to school-owned collections.',
+    strictSourceProvenance: strictProvenance,
+    safety: 'Explicit dataset confirmation; verified source provenance required; upsert only; import manifest and count reconciliation; no collection drops, deletes, truncation, or school-owned writes.',
   }, null, 2));
 
-  if (errors.length) {
-    if (mode === 'apply' || strict) throw new Error('CDC dataset failed validation; no records were written.');
-    return;
+  if ((errors.length && (mode === 'apply' || strict)) ||
+      (mode === 'apply' && !provenance.provenanceEligible) ||
+      (strictProvenance && provenanceErrors.length > 0)) {
+    throw new Error('CDC dataset preflight failed; no records were written.');
   }
   if (mode === 'dry-run') return;
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
 
   await mongoose.connect(process.env.MONGODB_URI);
-  try {
-    const db = mongoose.connection.db;
-    if (!db) throw new Error('Database connection was not established.');
-    const now = new Date();
-    await upsertCatalogue(db, dataset, now);
+  const db = mongoose.connection.db;
+  if (!db) {
+    await mongoose.disconnect();
+    throw new Error('Database connection was not established.');
+  }
 
+  const importHistory = db.collection('cdc_dataset_imports');
+  const now = new Date();
+  const filter = { datasetCode: dataset.datasetCode, datasetVersion: dataset.datasetVersion };
+  const plannedCounts = Object.fromEntries(counts.map((row) => [row.collection, row.planned]));
+  const expectedSourceCount = dataset.sources.length;
+  let manifestStarted = false;
+
+  const readActualCounts = async () => {
+    const actual: Record<string, number> = {};
+    for (const name of COLLECTIONS) {
+      actual[name] = await db.collection(name).countDocuments(filter);
+      actual[`${name}HashMatched`] = await db.collection(name).countDocuments({
+        ...filter,
+        datasetContentHash,
+      });
+    }
+    actual.cdc_sources = await db.collection('cdc_sources').countDocuments(filter);
+    actual.cdc_sourcesHashMatched = await db.collection('cdc_sources').countDocuments({
+      ...filter,
+      datasetContentHash,
+    });
+    return actual;
+  };
+
+  try {
+    await importHistory.createIndex(
+      { datasetCode: 1, datasetVersion: 1 },
+      { unique: true, name: 'cdc_dataset_import_identity_unique' },
+    );
+    const existingManifest = await importHistory.findOne(filter);
+    const existingCounts = await readActualCounts();
+    const existingRecordCount = Object.values(existingCounts).reduce((sum, count) => sum + count, 0);
+
+    if (existingManifest && existingManifest.contentHash !== datasetContentHash) {
+      throw new Error('This dataset version already has an import manifest with a different content hash. Create a new datasetVersion; existing versions are immutable.');
+    }
+    if (!existingManifest && existingRecordCount > 0) {
+      throw new Error('Records for this dataset/version already exist without an import manifest. Stop for manual reconciliation; no records were written.');
+    }
+    if (existingManifest?.status === 'running') {
+      throw new Error('An import manifest is already marked running. Check the previous process before retrying.');
+    }
+    if (existingManifest?.status === 'completed') {
+      const matches = COLLECTIONS.every((name) =>
+        existingCounts[name] === plannedCounts[name] &&
+        existingCounts[`${name}HashMatched`] === plannedCounts[name]) &&
+        existingCounts.cdc_sources === expectedSourceCount &&
+        existingCounts.cdc_sourcesHashMatched === expectedSourceCount;
+      if (matches) {
+        console.log(JSON.stringify({
+          result: 'already-imported-and-reconciled',
+          dataset: dataset.datasetCode,
+          version: dataset.datasetVersion,
+          contentHash: datasetContentHash,
+          actualCounts: existingCounts,
+          note: 'No database writes were needed.',
+        }, null, 2));
+        return;
+      }
+    }
+
+    if (existingManifest) {
+      await importHistory.updateOne(filter, {
+        $set: { status: 'running', startedAt: now, lastAttemptAt: now, lastError: null },
+      });
+    } else {
+      await importHistory.insertOne({
+        ...filter,
+        contentHash: datasetContentHash,
+        status: 'running',
+        startedAt: now,
+        createdAt: now,
+        sourceCodes: [...new Set(datasetSourceCodes)].sort(),
+        plannedCounts,
+        plannedSourceCount: expectedSourceCount,
+      });
+    }
+    manifestStarted = true;
+
+    await db.collection('cdc_catalogue_records').createIndex(
+      { identityKey: 1 },
+      { unique: true, name: 'cdc_catalogue_identity_unique' },
+    );
+    await db.collection('cdc_catalogue_records').createIndex(
+      { entityType: 1, code: 1 },
+      { name: 'cdc_catalogue_type_code' },
+    );
+    for (const name of COLLECTIONS) {
+      await db.collection(name).createIndex(
+        { datasetCode: 1, datasetVersion: 1, code: 1 },
+        { unique: true, name: 'cdc_dataset_version_code_unique' },
+      );
+    }
+    await db.collection('cdc_sources').createIndex(
+      { datasetCode: 1, datasetVersion: 1, code: 1 },
+      { unique: true, name: 'cdc_source_dataset_version_code_unique' },
+    );
+
+    await upsertCatalogue(db, dataset, now);
+    const sourceRegisterByCode = new Map(sourceRegister.sources.map((source) => [source.code, source]));
     const sourceRows = dataset.sources.map((source) => ({
       ...source,
+      sourceRegisterVerificationStatus: sourceRegisterByCode.get(source.code)?.verificationStatus,
       datasetCode: dataset.datasetCode,
       datasetVersion: dataset.datasetVersion,
+      datasetContentHash,
       updatedAt: now,
     }));
     if (sourceRows.length) {
@@ -320,6 +474,7 @@ async function main() {
           ...row,
           datasetCode: dataset.datasetCode,
           datasetVersion: dataset.datasetVersion,
+          datasetContentHash,
           updatedAt: now,
         };
         return {
@@ -334,21 +489,61 @@ async function main() {
           },
         };
       }), { ordered: false });
-      await db.collection(name).createIndex(
-        { datasetCode: 1, datasetVersion: 1, code: 1 },
-        { unique: true, name: 'cdc_dataset_version_code_unique' },
-      );
     }
-    await db.collection('cdc_sources').createIndex(
-      { datasetCode: 1, datasetVersion: 1, code: 1 },
-      { unique: true, name: 'cdc_source_dataset_version_code_unique' },
-    );
-    console.log('CDC master dataset applied successfully. Existing versions and school data were preserved.');
+
+    const actualCounts = await readActualCounts();
+    const mismatches = [
+      ...COLLECTIONS.flatMap((name) => [
+        ...(actualCounts[name] !== plannedCounts[name]
+          ? [`${name}: expected ${plannedCounts[name]}, found ${actualCounts[name]}`]
+          : []),
+        ...(actualCounts[`${name}HashMatched`] !== plannedCounts[name]
+          ? [`${name}: expected ${plannedCounts[name]} records with the current dataset hash, found ${actualCounts[`${name}HashMatched`]}`]
+          : []),
+      ]),
+      ...(actualCounts.cdc_sources !== expectedSourceCount
+        ? [`cdc_sources: expected ${expectedSourceCount}, found ${actualCounts.cdc_sources}`]
+        : []),
+      ...(actualCounts.cdc_sourcesHashMatched !== expectedSourceCount
+        ? [`cdc_sources: expected ${expectedSourceCount} records with the current dataset hash, found ${actualCounts.cdc_sourcesHashMatched}`]
+        : []),
+    ];
+    if (mismatches.length) throw new Error(`Post-import reconciliation failed: ${mismatches.join('; ')}`);
+
+    await importHistory.updateOne(filter, {
+      $set: {
+        status: 'completed',
+        completedAt: new Date(),
+        actualCounts,
+        totalRecords: totals,
+        sourceCount: actualCounts.cdc_sources,
+        lastError: null,
+      },
+    });
+    console.log(JSON.stringify({
+      result: 'imported-and-reconciled',
+      dataset: dataset.datasetCode,
+      version: dataset.datasetVersion,
+      contentHash: datasetContentHash,
+      actualCounts,
+      importHistoryCollection: 'cdc_dataset_imports',
+      safety: 'All expected dataset/version record counts reconciled. Existing versions and school data were preserved.',
+    }, null, 2));
+  } catch (error) {
+    if (manifestStarted) {
+      await importHistory.updateOne(filter, {
+        $set: {
+          status: 'failed',
+          failedAt: new Date(),
+          lastError: error instanceof Error ? error.message : String(error),
+        },
+      }).catch(() => undefined);
+    }
+    throw error;
   } finally {
     await mongoose.disconnect();
   }
 }
-
 main().catch((error: unknown) => {
   console.error('CDC master seed failed:', error instanceof Error ? error.message : error);
   process.exitCode = 1;
