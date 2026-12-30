@@ -23,6 +23,8 @@ import { GkCountryDataService } from './gk-country-data.service.js';
 import { GkAdministrativeAreaProfile, GkAdministrativeAreaProfileSchema } from './schemas/gk-administrative-area-profile.schema.js';
 import { GkGeographicProfile, GkGeographicProfileSchema } from './schemas/gk-geographic-profile.schema.js';
 import { GkGeographicDataService } from './gk-geographic-data.service.js';
+import { GkCommunityProfile, GkCommunityProfileSchema } from './schemas/gk-community-profile.schema.js';
+import { GkCommunityDataService } from './gk-community-data.service.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -43,9 +45,10 @@ import { GkGeographicDataService } from './gk-geographic-data.service.js';
     { name: GkOrganizationMembership.name, schema: GkOrganizationMembershipSchema },
     { name: GkAdministrativeAreaProfile.name, schema: GkAdministrativeAreaProfileSchema },
     { name: GkGeographicProfile.name, schema: GkGeographicProfileSchema },
+    { name: GkCommunityProfile.name, schema: GkCommunityProfileSchema },
   ])],
   controllers: [GkController],
-  providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService, GkCountryDataService, GkGeographicDataService],
+  providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService, GkCountryDataService, GkGeographicDataService, GkCommunityDataService],
   exports: [GkService],
 })
 export class GkModule {}
