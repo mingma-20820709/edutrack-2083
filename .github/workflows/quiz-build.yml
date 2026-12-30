@@ -116,8 +116,8 @@ jobs:
             src/database/seeds/data/cdc/grade10-optional-computer-science-curriculum-2081.dataset.json; do
             npm run seed:cdc:master -- --dry-run --strict --dataset "$dataset"
           done
-          if npm run seed:cdc:master -- --dry-run --strict-provenance --dataset src/database/seeds/data/cdc/grade9-english-2078.dataset.json; then
-            echo "Expected incomplete CDC-NCF provenance to block strict provenance validation"
+          if npm run seed:cdc:master -- --dry-run --strict-provenance --dataset src/database/seeds/data/cdc/grade4-5-compulsory-curriculum-2078.dataset.json; then
+            echo "Expected unverified source provenance to block strict provenance validation"
             exit 1
           else
             echo "Correctly blocked a dataset with catalogue-only source evidence"
