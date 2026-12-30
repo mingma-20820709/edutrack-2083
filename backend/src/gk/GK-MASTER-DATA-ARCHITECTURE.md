@@ -31,12 +31,26 @@ Reusable source register with publisher, source type, URL, publication/access da
 
 Connects canonical entities using typed relationships such as `PART_OF`, `LOCATED_IN`, `BORDERS`, `FLOWS_THROUGH`, `HAS_CAPITAL`, `MEMBER_OF`, `SPOKEN_IN` and `USES_CURRENCY`. Relationships have optional validity dates and source references.
 
+## Comparative GK engine
+
+- `gk_comparison_definitions`: reusable comparison rules such as largest-by-area, longest-by-length, highest-by-elevation and most-populated.
+- `gk_comparison_snapshots`: source-backed ranking snapshots scoped to the world, a continent, a country, an administrative area, the solar system or the universe.
+- Comparisons define compatible entity types, metric, sort direction, minimum candidate count, unit requirements and measurement-context requirements.
+- Snapshots retain ranked entities, original and normalized measurements, source references and a reference date. Historical snapshots are not silently overwritten.
+
+## Question generation foundations
+
+- `gk_question_templates`: reusable bilingual question patterns linked to entity types, answer predicates, comparison definitions, question formats and distractor strategies.
+- `gk_question_generation_jobs`: auditable requests with scope, taxonomy filters, comparison codes, requested count, difficulty distribution, result question IDs and warnings.
+- Generated questions continue to be stored in the existing `gk_questions` collection and require independent review before publication.
+
 ## Knowledge record extensions
 
 Existing knowledge records now support:
 
 - `subjectEntityId`, `predicate` and `objectEntityId` for structured claims.
 - `geographicScope` references for continent, country, administrative area and specific location.
+- `measurement` values are validated for a metric, finite numeric value and unit; normalized values must include a normalized unit.
 - `measurement` with metric, original value/unit, optional normalized value/unit, method, context and reference date.
 
 The original typed attributes and embedded sources remain supported for backward compatibility. Entity references must resolve to active canonical entities. Measurements require a metric, finite value and unit; normalized values must include their normalized unit.
@@ -70,3 +84,13 @@ The original typed attributes and embedded sources remain supported for backward
 6. Controlled source-backed seed batches with preview/dry-run before apply.
 
 Do not run bulk GK seed imports until the schema and migration review is complete.
+
+
+## Additional collections registered
+
+- `gk_comparison_definitions`
+- `gk_comparison_snapshots`
+- `gk_question_templates`
+- `gk_question_generation_jobs`
+
+These are schema foundations only at this stage. Comparison calculation, template execution, job orchestration and the corresponding management screens remain future implementation tasks.
