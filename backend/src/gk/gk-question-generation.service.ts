@@ -75,6 +75,27 @@ export class GkQuestionGenerationService {
     }
     if (!template) throw new NotFoundException('Active GK question template not found');
     if (!category || category.parentId) throw new BadRequestException('Choose an active top-level global GK category');
+    if (dto.topicId && !dto.subcategoryId) {
+      throw new BadRequestException('Choose a subcategory before assigning a generated question to a topic');
+    }
+    const subcategory: any = dto.subcategoryId
+      ? await this.categoryModel.findOne({
+          _id: new Types.ObjectId(dto.subcategoryId), scope: 'global', parentId: category._id,
+          knowledgeScope: category.knowledgeScope, isActive: true,
+        }).lean()
+      : undefined;
+    if (dto.subcategoryId && !subcategory) {
+      throw new BadRequestException('The selected subcategory does not belong to the chosen GK category');
+    }
+    const topic: any = dto.topicId
+      ? await this.categoryModel.findOne({
+          _id: new Types.ObjectId(dto.topicId), scope: 'global', parentId: subcategory._id,
+          knowledgeScope: category.knowledgeScope, isActive: true,
+        }).lean()
+      : undefined;
+    if (dto.topicId && !topic) {
+      throw new BadRequestException('The selected topic does not belong to the chosen GK subcategory');
+    }
     if (!template.knowledgeScopes.includes(category.knowledgeScope as any)) {
       throw new BadRequestException('The selected question template and GK category use different knowledge scopes');
     }
@@ -152,7 +173,7 @@ export class GkQuestionGenerationService {
     const requestedTargets = eligibleTargets.slice(0, dto.requestedCount);
     if (!requestedTargets.length) throw new BadRequestException('No unambiguous ranked entity has a usable display name');
     const generationKeys = requestedTargets.map((item: any) =>
-      `comparison:${snapshot._id}:template:${template._id}:category:${category._id}:entity:${item.entityId}`,
+      `comparison:${snapshot._id}:template:${template._id}:category:${category._id}:subcategory:${dto.subcategoryId || 'none'}:topic:${dto.topicId || 'none'}:entity:${item.entityId}`,
     );
     const existingQuestions = await this.questionModel.find({ generationKey: { $in: generationKeys } })
       .select('generationKey').lean();
@@ -167,7 +188,7 @@ export class GkQuestionGenerationService {
       categoryIds: [category._id],
       comparisonCodes: [snapshot.comparisonCode],
       questionTypes: ['mcq'],
-      difficulties: [dto.difficulty || template.allowedDifficulties[0]],
+      difficulties: dto.difficulty ? [dto.difficulty] : template.allowedDifficulties,
       requestedCount: dto.requestedCount,
       generatedCount: 0,
       rejectedCount: dto.requestedCount - count,
@@ -228,12 +249,15 @@ export class GkQuestionGenerationService {
           type: 'mcq', options, knowledgeRecordIds: sourceIds,
           correctAnswer: targetName, ...(targetNameNepali ? { correctAnswerNepali: targetNameNepali } : {}),
           explanation: `Based on the verified ${snapshot.metric.toLowerCase().replace(/_/g, ' ')} comparison snapshot dated ${new Date(snapshot.referenceDate).toISOString().slice(0, 10)}.`,
-          categoryId: category._id, difficulty, language: questionTextNepali ? 'bilingual' : 'english',
+          categoryId: category._id,
+          ...(subcategory ? { subcategoryId: subcategory._id } : {}),
+          ...(topic ? { topicId: topic._id, subtopicId: topic._id } : {}),
+          difficulty, language: questionTextNepali ? 'bilingual' : 'english',
           presentationType: 'text', verificationStatus: 'needs_review', status: 'pending',
           sourceName: firstSource?.name || 'Verified GK comparison sources',
           sourceUrl: firstSource?.url, sourcePublishedAt: firstSource?.publishedAt,
           createdBy: new Types.ObjectId(userId), seedSource: `comparison:${snapshot.comparisonCode}`,
-          generationKey: `comparison:${snapshot._id}:template:${template._id}:category:${category._id}:entity:${target.entityId}`,
+          generationKey: `comparison:${snapshot._id}:template:${template._id}:category:${category._id}:subcategory:${dto.subcategoryId || 'none'}:topic:${dto.topicId || 'none'}:entity:${target.entityId}`,
           tags: ['comparison', snapshot.comparisonCode.toLowerCase(), snapshot.scope.toLowerCase()],
         });
       }
