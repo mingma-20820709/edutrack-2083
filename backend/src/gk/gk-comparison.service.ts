@@ -115,12 +115,51 @@ export class GkComparisonService {
       .select('_id subjectEntityId measurement sources')
       .lean();
 
-    const comparable = records.filter((record: any) =>
+    const validRecords = records.filter((record: any) =>
       record.measurement && Number.isFinite(record.measurement.normalizedValue ?? record.measurement.value),
     );
+    const recordsByEntity = new Map<string, any[]>();
+    for (const record of validRecords) {
+      const key = String(record.subjectEntityId);
+      recordsByEntity.set(key, [...(recordsByEntity.get(key) || []), record]);
+    }
+    const comparable: any[] = [];
+    for (const [entityId, entityRecords] of recordsByEntity) {
+      const measurementKey = (record: any) => JSON.stringify({
+        value: record.measurement.normalizedValue ?? record.measurement.value,
+        unit: record.measurement.normalizedUnit || record.measurement.unit,
+        context: record.measurement.measurementContext || '',
+      });
+      const distinctMeasurements = new Set(entityRecords.map(measurementKey));
+      if (distinctMeasurements.size === 1) {
+        comparable.push({
+          ...entityRecords[0],
+          knowledgeRecordIds: entityRecords.map((record: any) => record._id),
+        });
+        continue;
+      }
+      if (entityRecords.some((record: any) => !record.measurement.measuredAt)) {
+        throw new BadRequestException(
+          `Conflicting measurements for entity ${entityId} need measuredAt dates before a comparison can select the current fact`,
+        );
+      }
+      const latestTimestamp = Math.max(...entityRecords.map((record: any) => new Date(record.measurement.measuredAt).getTime()));
+      const latestRecords = entityRecords.filter((record: any) =>
+        new Date(record.measurement.measuredAt).getTime() === latestTimestamp,
+      );
+      if (new Set(latestRecords.map(measurementKey)).size !== 1) {
+        throw new BadRequestException(
+          `Conflicting measurements for entity ${entityId} share the latest measuredAt date; resolve the source facts before ranking`,
+        );
+      }
+      comparable.push({
+        ...latestRecords[0],
+        knowledgeRecordIds: latestRecords.map((record: any) => record._id),
+      });
+    }
     if (comparable.length < definition.minimumComparableEntities) {
       throw new BadRequestException(
-        `Not enough verified comparable facts: need ${definition.minimumComparableEntities}, found ${comparable.length}`,
+        `Not enough verified comparable entities: need ${definition.minimumComparableEntities}, found ${comparable.length}`,
       );
     }
 
@@ -163,7 +202,7 @@ export class GkComparisonService {
         normalizedUnit: measurement.normalizedUnit,
         rank,
         sourceIds: [],
-        knowledgeRecordIds: [record._id],
+        knowledgeRecordIds: record.knowledgeRecordIds || [record._id],
       });
     }
 
