@@ -59,6 +59,7 @@ describe('GkCountryDataService', () => {
     expect(() => validate('RURAL_MUNICIPALITY', 'DISTRICT')).not.toThrow();
     expect(() => validate('WARD', 'MUNICIPALITY')).not.toThrow();
     expect(() => validate('DISTRICT', 'MUNICIPALITY')).toThrow(/must be nested under/);
+    expect(() => validate('PROVINCE', 'DISTRICT')).toThrow(/top-level administrative area/);
   });
 
   it('creates a pending country profile only against an active country entity', async () => {
