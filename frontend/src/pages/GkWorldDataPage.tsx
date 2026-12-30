@@ -16,6 +16,7 @@ type CountryProfile = {
 type LanguageRelation = { languageEntityId: string; recognitionStatus: string; scopeLevel: string; administrativeAreaEntityId?: string; validFrom?: string; validUntil?: string };
 type CurrencyRelation = { currencyEntityId: string; usageType: string; validFrom?: string; validUntil?: string };
 type AreaProfile = { administrativeAreaEntityId: string; administrativeLevel: string; parentAreaEntityId?: string; administrativeCenterEntityId?: string; officialCode?: string; shortCode?: string };
+type MembershipRelation = { organizationEntityId: string; membershipStatus: string; validFrom?: string; validUntil?: string };
 
 async function fetchAllPages<T>(url: string, params: Record<string, string | number> = {}) {
   const first = await api.get<{ items: T[]; pages: number }>(url, { params: { ...params, page: 1, limit: 100 } });
@@ -31,11 +32,13 @@ export function GkWorldDataPage() {
   const [languages, setLanguages] = useState<Entity[]>([]);
   const [currencies, setCurrencies] = useState<Entity[]>([]);
   const [areas, setAreas] = useState<Entity[]>([]);
+  const [organizations, setOrganizations] = useState<Entity[]>([]);
   const [selectedCountryId, setSelectedCountryId] = useState('');
   const [profile, setProfile] = useState<CountryProfile | null>(null);
   const [languageRelations, setLanguageRelations] = useState<LanguageRelation[]>([]);
   const [currencyRelations, setCurrencyRelations] = useState<CurrencyRelation[]>([]);
   const [areaProfiles, setAreaProfiles] = useState<AreaProfile[]>([]);
+  const [membershipRelations, setMembershipRelations] = useState<MembershipRelation[]>([]);
   const [search, setSearch] = useState('');
   const [loadingCountries, setLoadingCountries] = useState(true);
   const [loadingDetails, setLoadingDetails] = useState(false);
@@ -45,16 +48,18 @@ export function GkWorldDataPage() {
     setLoadingCountries(true);
     setError('');
     try {
-      const [countryList, languageList, currencyList, areaList] = await Promise.all([
+      const [countryList, languageList, currencyList, areaList, organizationList] = await Promise.all([
         fetchAllPages<Entity>('/gk/entities', { entityType: 'COUNTRY' }),
         fetchAllPages<Entity>('/gk/entities', { entityType: 'LANGUAGE' }),
         fetchAllPages<Entity>('/gk/entities', { entityType: 'CURRENCY' }),
         fetchAllPages<Entity>('/gk/entities', { entityType: 'ADMINISTRATIVE_AREA' }),
+        fetchAllPages<Entity>('/gk/entities', { entityType: 'ORGANIZATION' }),
       ]);
       setCountries(countryList);
       setLanguages(languageList);
       setCurrencies(currencyList);
       setAreas(areaList);
+      setOrganizations(organizationList);
       if (countryList.length) setSelectedCountryId((current) => current || countryList[0]._id);
     } catch {
       setError('Global GK reference data is currently unavailable.');
@@ -71,20 +76,23 @@ export function GkWorldDataPage() {
       setLanguageRelations([]);
       setCurrencyRelations([]);
       setAreaProfiles([]);
+      setMembershipRelations([]);
       return;
     }
     setLoadingDetails(true);
     try {
-      const [profileResponse, languageResponse, currencyResponse, areaResponse] = await Promise.all([
+      const [profileResponse, languageResponse, currencyResponse, areaResponse, membershipResponse] = await Promise.all([
         api.get<CountryProfile[]>('/gk/country-profiles', { params: { countryEntityId: selectedCountryId } }),
         api.get<LanguageRelation[]>('/gk/country-language-relations', { params: { countryEntityId: selectedCountryId } }),
         api.get<CurrencyRelation[]>('/gk/country-currency-relations', { params: { countryEntityId: selectedCountryId } }),
         api.get<AreaProfile[]>('/gk/administrative-area-profiles', { params: { countryEntityId: selectedCountryId } }),
+        api.get<MembershipRelation[]>('/gk/organization-memberships', { params: { memberEntityId: selectedCountryId } }),
       ]);
       setProfile(profileResponse.data[0] || null);
       setLanguageRelations(languageResponse.data || []);
       setCurrencyRelations(currencyResponse.data || []);
       setAreaProfiles(areaResponse.data || []);
+      setMembershipRelations(membershipResponse.data || []);
     } catch {
       setError('Could not load published country details. Please refresh and try again.');
     } finally {
@@ -96,7 +104,7 @@ export function GkWorldDataPage() {
 
   const entityName = (id?: string) => {
     if (!id) return '—';
-    const entity = [...countries, ...languages, ...currencies, ...areas].find((item) => item._id === id);
+    const entity = [...countries, ...languages, ...currencies, ...areas, ...organizations].find((item) => item._id === id);
     return entity?.names.english || entity?.names.primary || id;
   };
   const selectedCountry = countries.find((item) => item._id === selectedCountryId);
@@ -143,6 +151,7 @@ export function GkWorldDataPage() {
               <Tabs.Tab value="areas">Administrative areas ({areaProfiles.length})</Tabs.Tab>
               <Tabs.Tab value="languages">Languages ({languageRelations.length})</Tabs.Tab>
               <Tabs.Tab value="currencies">Currencies ({currencyRelations.length})</Tabs.Tab>
+              <Tabs.Tab value="organizations">Organizations ({membershipRelations.length})</Tabs.Tab>
             </Tabs.List>
 
             <Tabs.Panel value="overview">
@@ -227,6 +236,19 @@ export function GkWorldDataPage() {
                     <Table.Td>{[item.validFrom?.slice(0, 10), item.validUntil?.slice(0, 10)].filter(Boolean).join(' → ') || 'Current'}</Table.Td>
                   </Table.Tr>)}
                   {!currencyRelations.length && <Table.Tr><Table.Td colSpan={3}><Text c="dimmed" ta="center" py="lg">No published currency relations.</Text></Table.Td></Table.Tr>}
+                </Table.Tbody>
+              </Table></Table.ScrollContainer>
+            </Tabs.Panel>
+
+            <Tabs.Panel value="organizations">
+              <Table.ScrollContainer minWidth={600}><Table striped highlightOnHover>
+                <Table.Thead><Table.Tr><Table.Th>Organization</Table.Th><Table.Th>Membership</Table.Th><Table.Th>Validity</Table.Th></Table.Tr></Table.Thead>
+                <Table.Tbody>
+                  {membershipRelations.map((item, index) => <Table.Tr key={`${item.organizationEntityId}-${index}`}>
+                    <Table.Td>{entityName(item.organizationEntityId)}</Table.Td><Table.Td>{item.membershipStatus}</Table.Td>
+                    <Table.Td>{[item.validFrom?.slice(0, 10), item.validUntil?.slice(0, 10)].filter(Boolean).join(' → ') || 'Current'}</Table.Td>
+                  </Table.Tr>)}
+                  {!membershipRelations.length && <Table.Tr><Table.Td colSpan={3}><Text c="dimmed" ta="center" py="lg">No published organization memberships.</Text></Table.Td></Table.Tr>}
                 </Table.Tbody>
               </Table></Table.ScrollContainer>
             </Tabs.Panel>
