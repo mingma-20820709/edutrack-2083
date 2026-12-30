@@ -104,6 +104,7 @@ export class GkComparisonService {
       $and: [
         { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: referenceDate } }] },
         { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: referenceDate } }] },
+        { $or: [{ 'measurement.measuredAt': { $exists: false } }, { 'measurement.measuredAt': null }, { 'measurement.measuredAt': { $lte: referenceDate } }] },
       ],
     };
 
@@ -273,6 +274,7 @@ export class GkComparisonService {
           $and: [
             { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: snapshot.referenceDate } }] },
             { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: snapshot.referenceDate } }] },
+            { $or: [{ 'measurement.measuredAt': { $exists: false } }, { 'measurement.measuredAt': null }, { 'measurement.measuredAt': { $lte: snapshot.referenceDate } }] },
           ],
         }).select('_id sources').lean(),
       ]);
