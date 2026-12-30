@@ -31,6 +31,26 @@ describe('GkService', () => {
     );
   });
 
+  it('validates comparison measurements and requires normalized value/unit pairs', () => {
+    const validate = (service as any).assertKnowledgeMeasurement.bind(service);
+    expect(() => validate({ metric: 'LENGTH', value: 120, unit: 'km' })).not.toThrow();
+    expect(() => validate({ metric: 'LENGTH', value: 120, unit: 'km', normalizedValue: 120000 })).toThrow(/both normalizedValue and normalizedUnit/);
+    expect(() => validate({ metric: 'LENGTH', value: Number.NaN, unit: 'km' })).toThrow(/finite numeric value/);
+  });
+
+  it('requires knowledge entity references to resolve to active canonical entities', async () => {
+    const id = new Types.ObjectId();
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([{ _id: id }]) }),
+    });
+    const validate = (service as any).assertGkEntityReferences.bind(service);
+    await expect(validate([String(id)])).resolves.toBeUndefined();
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    await expect(validate([String(id)])).rejects.toThrow(/do not exist or are inactive/);
+  });
+
   it('requires image-based questions to reference an image asset', () => {
     expect(() => (service as any).assertMediaConfiguration('IMAGE', 'image', 'https://cdn.example.test/q.png', 'audio'))
       .toThrow(/must use an image media asset/);
