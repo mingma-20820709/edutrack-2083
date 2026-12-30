@@ -1,4 +1,5 @@
 import { Type } from 'class-transformer';
+import { GK_ADMINISTRATIVE_AREA_LEVELS } from '../schemas/gk-administrative-area-profile.schema.js';
 import {
   ArrayMaxSize, ArrayUnique, IsArray, IsDate, IsEnum, IsMongoId,
   IsOptional, IsString, MaxLength, ValidateNested,
@@ -56,5 +57,16 @@ export class CreateGkOrganizationMembershipDto {
   @IsOptional() @Type(() => Date) @IsDate() validFrom?: Date;
   @IsOptional() @Type(() => Date) @IsDate() validUntil?: Date;
   @IsOptional() @IsString() @MaxLength(1000) note?: string;
+  @IsOptional() @IsArray() @ArrayMaxSize(20) @ArrayUnique() @IsMongoId({ each: true }) sourceIds?: string[];
+}
+
+export class CreateGkAdministrativeAreaProfileDto {
+  @IsMongoId() administrativeAreaEntityId: string;
+  @IsMongoId() countryEntityId: string;
+  @IsEnum(GK_ADMINISTRATIVE_AREA_LEVELS) administrativeLevel: typeof GK_ADMINISTRATIVE_AREA_LEVELS[number];
+  @IsOptional() @IsMongoId() parentAreaEntityId?: string;
+  @IsOptional() @IsMongoId() administrativeCenterEntityId?: string;
+  @IsOptional() @IsString() @MaxLength(100) officialCode?: string;
+  @IsOptional() @IsString() @MaxLength(100) shortCode?: string;
   @IsOptional() @IsArray() @ArrayMaxSize(20) @ArrayUnique() @IsMongoId({ each: true }) sourceIds?: string[];
 }
