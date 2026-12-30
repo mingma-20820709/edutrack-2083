@@ -7,8 +7,14 @@ export class GkNoteSection {
   @Prop({ required: true, trim: true, maxlength: 180 })
   heading: string;
 
+  @Prop({ trim: true, maxlength: 180 })
+  headingNepali?: string;
+
   @Prop({ required: true, trim: true, maxlength: 30000 })
   body: string;
+
+  @Prop({ trim: true, maxlength: 30000 })
+  bodyNepali?: string;
 
   @Prop({ type: Number, min: 0, default: 0 })
   order: number;
