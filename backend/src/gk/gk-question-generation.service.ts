@@ -229,7 +229,6 @@ export class GkQuestionGenerationService {
     await job.save();
 
     try {
-      const sourceIds = recordIds.map((id) => new Types.ObjectId(id));
       const generated: any[] = [];
       for (let index = 0; index < targetsToGenerate.length; index += 1) {
         const target = targetsToGenerate[index];
@@ -258,6 +257,9 @@ export class GkQuestionGenerationService {
           questionTextNepali = template.questionPattern.nepali;
           for (const [token, value] of Object.entries(replacements)) questionTextNepali = questionTextNepali.split(token).join(value);
         }
+        const evidenceRows = [target, ...distractorRows];
+        const questionRecordIds = [...new Set(evidenceRows.flatMap((item: any) => (item.knowledgeRecordIds || []).map(String)))];
+        const questionProfileIds = [...new Set(evidenceRows.flatMap((item: any) => (item.geographicProfileIds || []).map(String)))];
         const options = [
           { text: targetName, ...(targetNameNepali ? { textNepali: targetNameNepali } : {}), ...(target.knowledgeRecordIds?.[0] ? { knowledgeRecordId: target.knowledgeRecordIds[0] } : {}), ...(target.geographicProfileIds?.[0] ? { geographicProfileId: target.geographicProfileIds[0] } : {}), isCorrect: true },
           ...distractorRows.map((item: any) => {
@@ -279,8 +281,9 @@ export class GkQuestionGenerationService {
         generated.push({
           scope: 'global', text: questionText,
           ...(questionTextNepali ? { textNepali: questionTextNepali } : {}),
-          type: 'mcq', options, knowledgeRecordIds: sourceIds,
-          geographicProfileIds: profileIds.map((id) => new Types.ObjectId(id)),
+          type: 'mcq', options,
+          knowledgeRecordIds: questionRecordIds.map((id) => new Types.ObjectId(id)),
+          geographicProfileIds: questionProfileIds.map((id) => new Types.ObjectId(id)),
           correctAnswer: targetName, ...(targetNameNepali ? { correctAnswerNepali: targetNameNepali } : {}),
           explanation: `Based on the verified ${snapshot.metric.toLowerCase().replace(/_/g, ' ')} comparison snapshot dated ${new Date(snapshot.referenceDate).toISOString().slice(0, 10)}.`,
           categoryId: category._id,
