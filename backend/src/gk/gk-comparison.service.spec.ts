@@ -346,4 +346,38 @@ describe('GkComparisonService', () => {
     );
   });
 
+  it('invalidates a published snapshot when an approved fact measurement changes', async () => {
+    const entityId = new Types.ObjectId();
+    const recordId = new Types.ObjectId();
+    const snapshotId = new Types.ObjectId();
+    snapshotModel.find.mockReturnValue({
+      lean: vi.fn().mockResolvedValue([{
+        _id: snapshotId, entityType: 'COUNTRY', metric: 'AREA',
+        referenceDate: new Date('2026-01-01T00:00:00.000Z'),
+        rankedEntities: [{
+          entityId, measuredValue: 100, normalizedValue: 100, unit: 'km2', normalizedUnit: 'km2',
+          knowledgeRecordIds: [recordId], geographicProfileIds: [],
+        }],
+      }]),
+    });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([{ _id: entityId, entityType: 'COUNTRY' }]) }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([{
+        _id: recordId, subjectEntityId: entityId,
+        measurement: { value: 90, normalizedValue: 90, unit: 'km2', normalizedUnit: 'km2' },
+        sources: [{ url: 'https://example.org/current-fact' }],
+      }]) }),
+    });
+    snapshotModel.updateOne.mockResolvedValue({ modifiedCount: 1 });
+    questionModel.updateMany.mockResolvedValue({ modifiedCount: 1 });
+
+    const result = await service.auditPublishedDependencies();
+
+    expect(result.invalidated).toBe(1);
+    expect(result.issues[0].reason).toMatch(/measurement changed/);
+    expect(questionModel.updateMany).toHaveBeenCalledTimes(1);
+  });
+
 });
