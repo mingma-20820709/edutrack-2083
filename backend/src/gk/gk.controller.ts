@@ -165,8 +165,10 @@ export class GkController {
 
   @Post('comparisons/audit-dependencies')
   @Roles(UserRole.PLATFORM_ADMIN)
-  auditComparisonDependencies() {
-    return this.comparisons.auditPublishedDependencies();
+  async auditComparisonDependencies() {
+    const comparisons = await this.comparisons.auditPublishedDependencies();
+    const notes = await this.notes.auditPublishedDependencies();
+    return { comparisons, notes };
   }
 
   @Get('comparisons/snapshots')
