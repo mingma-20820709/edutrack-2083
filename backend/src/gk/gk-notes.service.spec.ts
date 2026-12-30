@@ -192,4 +192,26 @@ describe('GkNotesService', () => {
     expect(revisionModel.find).toHaveBeenCalledWith({ noteId });
   });
 
+  it('filters notes by question and comparison backlinks for published readers', async () => {
+    const questionId = new Types.ObjectId();
+    const comparisonSnapshotId = new Types.ObjectId();
+    const chain: any = {
+      sort: vi.fn().mockReturnThis(),
+      skip: vi.fn().mockReturnThis(),
+      limit: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockResolvedValue([]),
+    };
+    noteModel.find.mockReturnValue(chain);
+    noteModel.countDocuments.mockResolvedValue(0);
+
+    await service.list({ questionId: String(questionId), comparisonSnapshotId: String(comparisonSnapshotId), page: 1, limit: 20 } as any, false);
+
+    expect(noteModel.find).toHaveBeenCalledWith(expect.objectContaining({
+      publicationStatus: 'published',
+      verificationStatus: 'verified',
+      questionIds: questionId,
+      comparisonSnapshotIds: comparisonSnapshotId,
+    }));
+  });
+
 });
