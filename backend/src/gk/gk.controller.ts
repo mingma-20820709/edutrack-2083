@@ -17,6 +17,8 @@ import { GkQuestionGenerationService } from './gk-question-generation.service.js
 import { GenerateQuestionsFromComparisonDto } from './dto/gk-question-generation.dto.js';
 import { CreateGkQuestionTemplateDto } from './dto/gk-question-template.dto.js';
 import { GkCountryDataService } from './gk-country-data.service.js';
+import { GkGeographicDataService } from './gk-geographic-data.service.js';
+import { CreateGkGeographicProfileDto, QueryGkGeographicProfilesDto } from './dto/gk-geographic-profile.dto.js';
 import { CreateGkCountryProfileDto, CreateGkCountryLanguageRelationDto, CreateGkCountryCurrencyRelationDto, CreateGkOrganizationMembershipDto, CreateGkAdministrativeAreaProfileDto } from './dto/gk-country-data.dto.js';
 
 const gkReaderRoles = [
@@ -31,7 +33,7 @@ const gkReaderRoles = [
 @Controller('gk')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class GkController {
-  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService, private readonly questionGeneration: GkQuestionGenerationService, private readonly countryData: GkCountryDataService) {}
+  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService, private readonly questionGeneration: GkQuestionGenerationService, private readonly countryData: GkCountryDataService, private readonly geographicData: GkGeographicDataService) {}
 
   @Get('categories')
   @Roles(...gkReaderRoles)
@@ -109,6 +111,24 @@ export class GkController {
   @Roles(...gkReaderRoles)
   comparisonSnapshots(@Query() query: QueryGkComparisonSnapshotsDto, @CurrentUser('role') role: UserRole) {
     return this.comparisons.listSnapshots(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Get('geographic-profiles')
+  @Roles(...gkReaderRoles)
+  geographicProfiles(@Query() query: QueryGkGeographicProfilesDto, @CurrentUser('role') role: UserRole) {
+    return this.geographicData.listProfiles(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Post('geographic-profiles')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createGeographicProfile(@Body() dto: CreateGkGeographicProfileDto, @CurrentUser('userId') userId: string) {
+    return this.geographicData.createProfile(dto, userId);
+  }
+
+  @Patch('geographic-profiles/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewGeographicProfile(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
+    return this.geographicData.reviewProfile(id, dto, reviewerId);
   }
 
   @Get('administrative-area-profiles')
