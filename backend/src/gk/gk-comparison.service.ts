@@ -131,6 +131,20 @@ export class GkComparisonService {
     };
     if (dto.scope === 'COUNTRY') profileFilter.countryEntityIds = scopeEntity._id;
     if (dto.scope === 'ADMINISTRATIVE_AREA') profileFilter.administrativeAreaEntityIds = scopeEntity._id;
+    if (dto.scope === 'CONTINENT') {
+      const countryMemberships = await this.relationshipModel.find({
+        relationshipType: 'PART_OF',
+        toEntityId: scopeEntity._id,
+        verificationStatus: 'verified',
+        publicationStatus: 'published',
+        $and: [
+          { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: referenceDate } }] },
+          { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: referenceDate } }] },
+        ],
+      }).select('fromEntityId').lean();
+      const countryEntityIds = countryMemberships.map((item: any) => item.fromEntityId);
+      profileFilter.countryEntityIds = { $in: countryEntityIds };
+    }
     const geographicProfiles = await this.geographicProfileModel.find(profileFilter)
       .select('_id featureEntityId measurements sourceIds')
       .lean();
