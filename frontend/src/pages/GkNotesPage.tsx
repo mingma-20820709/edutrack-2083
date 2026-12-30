@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Badge, Button, Card, Group, Modal, MultiSelect, Select, Stack, Text, TextInput, Textarea, Title } from '@mantine/core';
-import { IconBook2, IconPlus, IconRefresh } from '@tabler/icons-react';
+import { IconBook2, IconEdit, IconPlus, IconRefresh } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
@@ -25,6 +25,7 @@ export function GkNotesPage() {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
   const [opened, setOpened] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
     title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '',
@@ -77,6 +78,7 @@ export function GkNotesPage() {
       });
       notifications.show({ title: 'GK Note created', message: 'It is saved as a draft and needs Platform Admin review.', color: 'green' });
       setOpened(false);
+      setEditingId(null);
       setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [] });
       await load();
     } catch (error: any) {
@@ -107,7 +109,7 @@ export function GkNotesPage() {
         </div>
         <Group>
           <Button variant="light" leftSection={<IconRefresh size={16} />} onClick={() => void load()} loading={loading}>Refresh</Button>
-          {isPlatformAdmin && <Button leftSection={<IconPlus size={16} />} onClick={() => setOpened(true)}>Create note</Button>}
+          {isPlatformAdmin && <Button leftSection={<IconPlus size={16} />} onClick={() => { setEditingId(null); setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [] }); setOpened(true); }}>Create note</Button>}
         </Group>
       </Group>
       <Group align="end">
@@ -129,10 +131,24 @@ export function GkNotesPage() {
                     <Text size="xs" c="dimmed">{note.categoryIds.length} categories · {note.entityIds.length} entities · {note.knowledgeRecordIds.length} facts</Text>
                   </Group>
                 </Stack>
-                {isPlatformAdmin && note.publicationStatus !== 'published' && note.publicationStatus !== 'archived' && (
+                {isPlatformAdmin && (
                   <Group gap="xs">
-                    <Button size="xs" color="green" onClick={() => void review(note, 'approved')}>Publish</Button>
-                    <Button size="xs" color="red" variant="light" onClick={() => void review(note, 'rejected')}>Reject</Button>
+                    <Button size="xs" variant="light" leftSection={<IconEdit size={14} />} onClick={() => {
+                      setEditingId(note._id);
+                      setForm({
+                        title: note.title, titleNepali: note.titleNepali || '', slug: note.slug,
+                        summary: note.summary, summaryNepali: '', knowledgeScope: note.knowledgeScope,
+                        categoryIds: note.categoryIds || [], entityIds: note.entityIds || [],
+                        knowledgeRecordIds: note.knowledgeRecordIds || [],
+                      });
+                      setOpened(true);
+                    }}>Edit</Button>
+                    {note.publicationStatus !== 'published' && note.publicationStatus !== 'archived' && (
+                      <>
+                        <Button size="xs" color="green" onClick={() => void review(note, 'approved')}>Publish</Button>
+                        <Button size="xs" color="red" variant="light" onClick={() => void review(note, 'rejected')}>Reject</Button>
+                      </>
+                    )}
                   </Group>
                 )}
               </Group>
@@ -140,7 +156,7 @@ export function GkNotesPage() {
           ))}
         </Stack>
       )}
-      <Modal opened={opened} onClose={() => setOpened(false)} title="Create linked GK Note" size="lg">
+      <Modal opened={opened} onClose={() => { setOpened(false); setEditingId(null); }} title={editingId ? "Edit GK Note" : "Create linked GK Note"} size="lg">
         <Stack>
           <Select label="Knowledge scope" data={['NEPAL', 'WORLD', 'IQ']} value={form.knowledgeScope} onChange={(value) => setForm((current) => ({ ...current, knowledgeScope: (value || 'NEPAL') as 'NEPAL' | 'WORLD' | 'IQ', categoryIds: [], knowledgeRecordIds: [] }))} />
           <TextInput label="Title" value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.currentTarget.value }))} required />
@@ -153,8 +169,8 @@ export function GkNotesPage() {
           <MultiSelect label="Knowledge records / facts" searchable data={factOptions} value={form.knowledgeRecordIds} onChange={(value) => setForm((current) => ({ ...current, knowledgeRecordIds: value }))} />
           <Text size="xs" c="dimmed">Notes are saved as drafts. Publishing rechecks the linked facts and sources.</Text>
           <Group justify="end">
-            <Button variant="default" onClick={() => setOpened(false)}>Cancel</Button>
-            <Button onClick={() => void create()} loading={saving}>Save draft</Button>
+            <Button variant="default" onClick={() => { setOpened(false); setEditingId(null); }}>Cancel</Button>
+            <Button onClick={() => void create()} loading={saving}>{editingId ? 'Save changes' : 'Save draft'}</Button>
           </Group>
         </Stack>
       </Modal>
