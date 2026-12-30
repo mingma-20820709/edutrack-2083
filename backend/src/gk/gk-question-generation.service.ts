@@ -132,6 +132,7 @@ export class GkQuestionGenerationService {
       return Boolean(name);
     });
     const requestedTargets = eligibleTargets.slice(0, dto.requestedCount);
+    if (!requestedTargets.length) throw new BadRequestException('No ranked entity has a usable display name');
     const generationKeys = requestedTargets.map((item: any) =>
       `comparison:${snapshot._id}:template:${template._id}:category:${category._id}:entity:${item.entityId}`,
     );
