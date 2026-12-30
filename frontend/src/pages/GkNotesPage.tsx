@@ -237,6 +237,7 @@ export function GkNotesPage() {
                   {(note as any).sections?.length > 0 && <Stack gap="xs" mt="xs">{[...(note as any).sections].sort((a: any, b: any) => (a.order || 0) - (b.order || 0)).map((section: any, index: number) => <div key={index}><Text fw={600} size="sm">{section.heading}</Text>{section.headingNepali && <Text size="sm" c="dimmed">{section.headingNepali}</Text>}<Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>{section.body}</Text>{section.bodyNepali && <Text size="sm" c="dimmed" style={{ whiteSpace: 'pre-wrap' }}>{section.bodyNepali}</Text>}</div>)}</Stack>}
                   <Group gap="xs">
                     <Badge variant="light">{note.knowledgeScope}</Badge>
+                    <Badge variant="outline">v{note.contentVersion || 1}</Badge>
                     <Badge color={note.publicationStatus === 'published' ? 'green' : note.publicationStatus === 'rejected' ? 'red' : 'yellow'}>{note.publicationStatus}</Badge>
                     <Text size="xs" c="dimmed">{note.categoryIds.length} categories · {note.entityIds.length} entities · {note.knowledgeRecordIds.length} facts</Text>
                   </Group>
