@@ -27,7 +27,7 @@ const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
   UserRole.ECA_COORDINATOR, UserRole.QUIZ_CLUB_COACH, UserRole.QUIZ_COORDINATOR,
   UserRole.QUIZ_ORGANIZER, UserRole.ACADEMIC_COORDINATOR, UserRole.ACADEMIC_HEAD,
-  UserRole.PRINCIPAL, UserRole.EXAM_COORDINATOR,
+  UserRole.PRINCIPAL, UserRole.EXAM_COORDINATOR, UserRole.STUDENT, UserRole.PARENT,
 ];
 
 @ApiTags('Global GK Bank')
