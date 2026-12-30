@@ -46,13 +46,13 @@ export class GkComparisonService {
       throw new BadRequestException('This comparison definition is not available for the requested scope');
     }
 
-    const expectedScopeEntityType: Record<string, string> = {
+    const expectedScopeEntityType = {
       CONTINENT: 'CONTINENT',
       COUNTRY: 'COUNTRY',
       ADMINISTRATIVE_AREA: 'ADMINISTRATIVE_AREA',
       SOLAR_SYSTEM: 'STAR',
-    };
-    const expectedType = expectedScopeEntityType[dto.scope];
+    } as const;
+    const expectedType = expectedScopeEntityType[dto.scope as keyof typeof expectedScopeEntityType];
     if (expectedType && !dto.scopeEntityId) {
       throw new BadRequestException('The selected comparison scope requires a scope entity');
     }
