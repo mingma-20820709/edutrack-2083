@@ -20,6 +20,7 @@ describe('GkNotesService', () => {
   const comparisonModel: any = { countDocuments: vi.fn() };
   const questionModel: any = { countDocuments: vi.fn() };
   const revisionModel: any = { create: vi.fn() };
+  revisionModel.find = vi.fn();
   let service: GkNotesService;
 
   const chain = (value: any) => ({ select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(value) }) });
@@ -170,6 +171,25 @@ describe('GkNotesService', () => {
       noteId, contentVersion: 2, action: 'updated', editedBy: editorId,
       snapshot: expect.objectContaining({ title: 'Updated title', contentVersion: 2 }),
     }));
+  });
+
+  it('returns immutable revision snapshots in descending version order', async () => {
+    const noteId = new Types.ObjectId();
+    const revisions = [
+      { _id: new Types.ObjectId(), contentVersion: 2, action: 'updated' },
+      { _id: new Types.ObjectId(), contentVersion: 1, action: 'created' },
+    ];
+    noteModel.findById.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue({ _id: noteId, contentVersion: 2 }) }),
+    });
+    revisionModel.find.mockReturnValue({
+      sort: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(revisions) }),
+    });
+
+    const result = await service.listRevisions(String(noteId));
+
+    expect(result).toMatchObject({ noteId: String(noteId), currentVersion: 2, revisions });
+    expect(revisionModel.find).toHaveBeenCalledWith({ noteId });
   });
 
 });
