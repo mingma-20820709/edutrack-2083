@@ -623,6 +623,7 @@ export class GkService {
       createdBy: new Types.ObjectId(userId),
       verificationStatus: 'unverified',
       status: 'pending',
+      seedSource: dto.seedSource?.trim() || 'gk-content-batch',
     }));
     const inserted = documents.length ? await this.knowledgeModel.insertMany(documents, { ordered: true }) : [];
     return { mode, total: items.length, ready: readyItems.length, duplicates: items.length - readyItems.length, inserted: inserted.length, rows };
