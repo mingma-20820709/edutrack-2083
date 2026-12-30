@@ -165,3 +165,13 @@ Do not run bulk GK seed imports until the schema and migration review is complet
 - `gk_question_generation_jobs`: implemented generation history and audit status.
 
 Comparison-based MCQ generation is implemented behind the Platform Admin endpoint. The Platform Admin country/organization and comparison/generation workspaces are connected to the new APIs. A school-facing read-only country reference page now consumes only published profiles and relations. Broader question formats and specialized geographic/community profiles remain future work.
+
+
+## Published dependency revalidation
+
+- Published comparison snapshots are revalidated after canonical entity, relationship, knowledge-record, geographic-profile, community-profile and question review/update mutations.
+- Revalidation checks that ranked entities remain active, verified and published; source facts remain approved, verified, date-valid and traceable; and geographic profiles and their registered sources remain verified, published and active.
+- The stored measurement value, normalized value/unit and measurement context are compared with current source evidence. A still-approved fact whose measurement changed invalidates its snapshot.
+- An invalid snapshot is moved from `published/verified` to `draft/needs_review`; reviewer metadata is cleared. Dependent generated questions are moved to `rejected/needs_review`, using their explicit `comparisonSnapshotId` provenance and the legacy deterministic generation key fallback.
+- The audit is idempotent and guarded by the current published/verified state. It does not automatically republish changed data; Platform Admin must resolve the source and review the snapshot and questions again.
+- The mutation succeeds even if a background dependency audit fails; the failure is logged and the Platform Admin can rerun the dependency audit workflow when available.
