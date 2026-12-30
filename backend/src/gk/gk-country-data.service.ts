@@ -105,7 +105,7 @@ export class GkCountryDataService {
       PROVINCE: ['PROVINCE'],
       STATE: ['STATE'],
       REGIONAL: ['REGION', 'PROVINCE', 'STATE'],
-      LOCAL: ['DISTRICT', 'COUNTY', 'METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY', 'MUNICIPALITY', 'RURAL_MUNICIPALITY', 'WARD'],
+      LOCAL: ['METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY', 'MUNICIPALITY', 'RURAL_MUNICIPALITY', 'WARD'],
     };
     const allowed = allowedLevels[scopeLevel];
     if (allowed && !allowed.includes(administrativeLevel)) {
