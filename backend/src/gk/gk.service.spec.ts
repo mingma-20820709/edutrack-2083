@@ -219,6 +219,7 @@ describe('GkService', () => {
     const item = {
       knowledgeScope: 'NEPAL', categoryId, recordType: 'PLACE', title: 'Pokhara',
       sources: [{ name: 'Official source', url: 'https://example.org' }],
+      seedSource: 'nepal-facts-batch-01',
     };
     await expect(service.importKnowledgeRecords([item, { ...item, title: '  POKHARA  ' }] as any, 'preview', String(new Types.ObjectId())))
       .rejects.toThrow(/duplicate title\/type\/scope/);
@@ -283,7 +284,7 @@ describe('GkService', () => {
     const inserted = knowledgeModel.insertMany.mock.calls[0][0];
     expect(inserted[0]).toMatchObject({
       scope: 'global', recordType: 'PLACE', verificationStatus: 'unverified',
-      status: 'pending', createdBy: userId,
+      status: 'pending', createdBy: userId, seedSource: 'nepal-facts-batch-01',
     });
   });
 
