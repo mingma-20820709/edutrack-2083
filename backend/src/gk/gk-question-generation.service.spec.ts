@@ -77,7 +77,7 @@ describe('GkQuestionGenerationService', () => {
     expect(result.job.generatedCount).toBe(2);
 
     questionModel.find.mockReturnValue(selectChain(entityIds.slice(2, 4).map((entityId) => ({
-      generationKey: `comparison:${snapshotId}:template:${templateId}:category:${categoryId}:entity:${entityId}`,
+      generationKey: `comparison:${snapshotId}:template:${templateId}:category:${categoryId}:subcategory:none:topic:none:entity:${entityId}`,
     }))));
     await expect(service.generateFromComparison({
       snapshotId: String(snapshotId), templateId: String(templateId), categoryId: String(categoryId),
