@@ -30,7 +30,7 @@ All new knowledge records and questions use the same hierarchy:
 | aliases | Include verified alternate names/spellings; otherwise use an empty array. |
 | attributes | Typed factual claims. Every attribute must have exactly one value representation compatible with valueType. |
 | relationships | Include only when the relationship and target record are both established; otherwise use an empty array. |
-| sources | At least one traceable source name is required for import. Add a valid HTTP(S) URL, publication date and locator when available. |
+| sources | At least one source is required; at least one source in the record must include a valid HTTP(S) URL or a precise locator (article, table, page or section). Add publication date when available. |
 | validFrom / validUntil | Use only for facts with a meaningful validity window; end must not precede start. |
 | verificationStatus | Seed as unverified. Never seed verified. |
 | status | Seed as pending or draft. Never seed approved. |
@@ -95,7 +95,7 @@ A batch is eligible for apply only after preview confirms:
 1. Every category/subcategory/topic reference exists, is active and belongs to the declared scope.
 2. Required fields and all applicable conditional fields are present.
 3. Typed attribute values match their declared valueType and semanticType.
-4. All source names are meaningful; every supplied URL is a valid HTTP(S) URL.
+4. Every record has at least one traceable source URL or precise locator; every supplied URL is a valid HTTP(S) URL.
 5. Relationships and knowledge-record provenance point to existing records.
 6. English and Nepali duplicate checks are clean after Unicode normalization.
 7. Question option counts, correct answers and explanations are internally consistent.
