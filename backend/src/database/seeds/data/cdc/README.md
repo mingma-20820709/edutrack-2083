@@ -261,3 +261,19 @@ For the 33 official Grade 4–5 Social Studies projects (15 Grade 4, 18 Grade 5)
 ### Outcome-linked formative assessment prompts (EduTrack draft)
 
 The 42 verified Grade 4–5 Social Studies learning outcomes now each have two linked formative prompts: an oral/reflection question and an authentic local-evidence task (**84 `ASSESSMENT_PROMPT` records**). Each record references the exact `learningOutcomeCode`, the relevant grade-level 2083 guidance framework and four-level scale, and includes teacher look-fors plus recording fields for evidence, rating, feedback and follow-up support. The prompt wording is intentionally adaptable to the learner's family, school and community context. These are EduTrack-authored suggestions, not verbatim CDC questions, and remain `draft` pending subject-teacher review.
+
+
+## Dataset audit and import readiness
+
+Run `npm run audit:cdc:master` from `backend` before considering any dataset for import. This command is a read-only filesystem audit: it does not connect to MongoDB and does not write data.
+
+The report deliberately separates:
+
+- **Structural/reference validity:** required codes, source references, parent links, and curriculum-version-aware links. A reference to a record from a different curriculum version is rejected unless the target is a global record.
+- **Record verification:** `verified`, `catalog_verified`, `needs_review` and `draft` counts are reported separately. `catalog_verified` means catalogue metadata has been checked; it does not mean curriculum content has been checked.
+- **Importer eligibility:** a dataset is eligible only when its dataset status is `verified`, every record is `verified`, its source records have codes, and structural/reference validation passes. This mirrors the current seed importer's gates; it does not automatically apply anything.
+- **Source evidence:** source-register statuses are reported separately so catalogue verification is never silently promoted to content verification.
+
+The empty `master.dataset.json` is a starter template, not a consolidated copy of the individual datasets. The audit scans the individual `*.dataset.json` files and reports readiness per file. The importer still accepts one explicit dataset path at a time; it does not batch-import all audited datasets.
+
+A passing audit is not a human content review and is not permission to import. Inspect the report, verify the official source pages and edition, then run a dataset-specific dry run. Only use `--apply` after explicit review and approval. Never promote `catalog_verified`, `needs_review` or `draft` records to `verified` merely to make an import pass.
