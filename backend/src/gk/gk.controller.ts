@@ -163,6 +163,12 @@ export class GkController {
     return this.comparisons.calculateSnapshot(dto);
   }
 
+  @Post('comparisons/audit-dependencies')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  auditComparisonDependencies() {
+    return this.comparisons.auditPublishedDependencies();
+  }
+
   @Get('comparisons/snapshots')
   @Roles(...gkReaderRoles)
   comparisonSnapshots(@Query() query: QueryGkComparisonSnapshotsDto, @CurrentUser('role') role: UserRole) {
