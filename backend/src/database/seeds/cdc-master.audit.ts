@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
+import { getImportReadiness, hasVersionAwareReference } from './cdc-master.audit-utils.js';
 
 type Row = {
   code?: string;
@@ -44,16 +45,6 @@ const requiredReferences: Record<string, string[]> = {
 
 function addCount(target: Record<string, number>, key: string, count = 1) {
   target[key] = (target[key] ?? 0) + count;
-}
-
-function hasReference(rows: Row[] | undefined, code: unknown, source: Row) {
-  if (typeof code !== 'string' || !rows) return false;
-  return rows.some((candidate) => {
-    if (candidate.code !== code) return false;
-    const sourceVersion = source.curriculumVersionCode;
-    const targetVersion = candidate.curriculumVersionCode;
-    return !sourceVersion || !targetVersion || sourceVersion === targetVersion;
-  });
 }
 
 async function main() {
@@ -124,7 +115,7 @@ async function main() {
 
     for (const [child, parent] of Object.entries(parentRequired)) {
       for (const row of collections[child] ?? []) {
-        if (!row.parentCode || !hasReference(collections[parent], row.parentCode, row)) {
+        if (!row.parentCode || !hasVersionAwareReference(collections[parent], row.parentCode, row)) {
           errors.push(`${name}/${child}/${row.code}: parentCode must reference ${parent} in the same curriculum version (or a global record).`);
         }
       }
@@ -134,7 +125,7 @@ async function main() {
         for (const [field, target] of Object.entries(fields)) {
           const value = row[field];
           if (value === undefined || value === null || value === '') continue;
-          if (!hasReference(collections[target], value, row)) {
+          if (!hasVersionAwareReference(collections[target], value, row)) {
             errors.push(`${name}/${collection}/${row.code}: ${field} must reference ${target} in the same curriculum version (or a global record).`);
           }
         }
@@ -144,11 +135,11 @@ async function main() {
             errors.push(`${name}/cdc_content_nodes/${row.code}: no curriculum-subject or textbook link.`);
           }
           for (const link of links) {
-            if (!hasReference(collections.cdc_curriculum_subjects, link, row)) {
+            if (!hasVersionAwareReference(collections.cdc_curriculum_subjects, link, row)) {
               errors.push(`${name}/cdc_content_nodes/${row.code}: invalid curriculumSubjectCodes link for this curriculum version.`);
             }
           }
-          if (row.parentCode && !hasReference(collections.cdc_content_nodes, row.parentCode, row)) {
+          if (row.parentCode && !hasVersionAwareReference(collections.cdc_content_nodes, row.parentCode, row)) {
             errors.push(`${name}/cdc_content_nodes/${row.code}: parentCode is not a content node in the same curriculum version.`);
           }
         }
@@ -163,15 +154,13 @@ async function main() {
       }
     }
 
-    const datasetRecords = Object.values(recordStatuses).reduce((sum, count) => sum + count, 0);
-    const allRecordsVerified = datasetRecords > 0 && recordStatuses.verified === datasetRecords;
-    const sourceRefsExist = [...(dataset.sources ?? [])].every((source) => Boolean(source.code));
-    const blockedReasons: string[] = [];
-    if (dataset.status !== 'verified') blockedReasons.push('dataset status is not verified');
-    if (!allRecordsVerified) blockedReasons.push('one or more records are not verified (catalog_verified is not content verification)');
-    if (!sourceRefsExist) blockedReasons.push('one or more source records lack a code');
-    if (errors.length > beforeErrors) blockedReasons.push('structural or reference validation errors exist');
-    const importerEligible = blockedReasons.length === 0;
+    const readiness = getImportReadiness({
+      datasetStatus: dataset.status,
+      recordVerificationStatus: recordStatuses,
+      sourceRecordsHaveCodes: [...(dataset.sources ?? [])].every((source) => Boolean(source.code)),
+      hasValidationErrors: errors.length > beforeErrors,
+    });
+    const { importerEligible, blockedReasons } = readiness;
     const unregisteredSourceCodes = [...sourceCodes].filter((code) => !registeredSources.has(code));
     const nonVerifiedRegisteredSources = [...sourceCodes].filter((code) => {
       const status = registeredSources.get(code)?.verificationStatus;
