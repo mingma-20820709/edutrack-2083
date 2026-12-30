@@ -1,0 +1,238 @@
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
+import { GkEntity } from './schemas/gk-entity.schema.js';
+import { GkSource } from './schemas/gk-source.schema.js';
+import { GkCountryProfile } from './schemas/gk-country-profile.schema.js';
+import { GkCountryLanguageRelation } from './schemas/gk-country-language.schema.js';
+import { GkCountryCurrencyRelation } from './schemas/gk-country-currency.schema.js';
+import { GkOrganizationMembership } from './schemas/gk-organization-membership.schema.js';
+import {
+  CreateGkCountryProfileDto, CreateGkCountryLanguageRelationDto,
+  CreateGkCountryCurrencyRelationDto, CreateGkOrganizationMembershipDto,
+} from './dto/gk-country-data.dto.js';
+import { ReviewGkMasterRecordDto } from './dto/gk-master-data.dto.js';
+
+@Injectable()
+export class GkCountryDataService {
+  constructor(
+    @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
+    @InjectModel(GkSource.name) private readonly sourceModel: Model<GkSource>,
+    @InjectModel(GkCountryProfile.name) private readonly profileModel: Model<GkCountryProfile>,
+    @InjectModel(GkCountryLanguageRelation.name) private readonly languageModel: Model<GkCountryLanguageRelation>,
+    @InjectModel(GkCountryCurrencyRelation.name) private readonly currencyModel: Model<GkCountryCurrencyRelation>,
+    @InjectModel(GkOrganizationMembership.name) private readonly membershipModel: Model<GkOrganizationMembership>,
+  ) {}
+
+  async listCountryProfiles(includeUnpublished = false, countryEntityId?: string) {
+    const filter: Record<string, unknown> = {};
+    if (countryEntityId) filter.countryEntityId = new Types.ObjectId(countryEntityId);
+    if (!includeUnpublished) Object.assign(filter, { verificationStatus: 'verified', publicationStatus: 'published' });
+    return this.profileModel.find(filter).sort({ iso3166Alpha2: 1 }).lean();
+  }
+
+  async createCountryProfile(dto: CreateGkCountryProfileDto, userId: string) {
+    await this.assertEntityType(dto.countryEntityId, 'COUNTRY');
+    const sourceIds = this.uniqueIds(dto.sourceIds || []);
+    await this.assertSources(sourceIds);
+    return new this.profileModel({
+      ...dto,
+      countryEntityId: new Types.ObjectId(dto.countryEntityId),
+      iso3166Alpha2: dto.iso3166Alpha2?.trim().toUpperCase(),
+      iso3166Alpha3: dto.iso3166Alpha3?.trim().toUpperCase(),
+      iso3166NumericCode: dto.iso3166NumericCode?.trim(),
+      sourceIds,
+      verificationStatus: 'unverified',
+      publicationStatus: 'pending',
+      createdBy: new Types.ObjectId(userId),
+    }).save();
+  }
+
+  async reviewCountryProfile(id: string, dto: ReviewGkMasterRecordDto, reviewerId: string) {
+    const profile = await this.profileModel.findById(id);
+    if (!profile) throw new NotFoundException('GK country profile not found');
+    if (dto.status === 'approved') {
+      await this.assertEntityType(String(profile.countryEntityId), 'COUNTRY');
+      if (!profile.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a country profile');
+      await this.assertSources(profile.sourceIds.map(String));
+      profile.verificationStatus = 'verified';
+      profile.publicationStatus = 'published';
+    } else {
+      profile.verificationStatus = 'needs_review';
+      profile.publicationStatus = 'rejected';
+    }
+    profile.reviewedBy = new Types.ObjectId(reviewerId);
+    profile.reviewedAt = new Date();
+    return profile.save();
+  }
+
+  async listCountryLanguageRelations(includeUnpublished = false, countryEntityId?: string) {
+    const filter: Record<string, unknown> = {};
+    if (countryEntityId) filter.countryEntityId = new Types.ObjectId(countryEntityId);
+    if (!includeUnpublished) Object.assign(filter, { verificationStatus: 'verified', publicationStatus: 'published' });
+    return this.languageModel.find(filter).sort({ countryEntityId: 1, languageEntityId: 1, validFrom: -1 }).lean();
+  }
+
+  async createCountryLanguageRelation(dto: CreateGkCountryLanguageRelationDto, userId: string) {
+    await this.assertEntityType(dto.countryEntityId, 'COUNTRY');
+    await this.assertEntityType(dto.languageEntityId, 'LANGUAGE');
+    this.assertDateWindow(dto.validFrom, dto.validUntil);
+    if (dto.administrativeAreaEntityId) {
+      if (dto.scopeLevel === 'NATIONAL') throw new BadRequestException('A national language relation cannot target a specific administrative area');
+      await this.assertEntityType(dto.administrativeAreaEntityId, 'ADMINISTRATIVE_AREA');
+    }
+    const sourceIds = this.uniqueIds(dto.sourceIds || []);
+    await this.assertSources(sourceIds);
+    return new this.languageModel({
+      ...dto,
+      countryEntityId: new Types.ObjectId(dto.countryEntityId),
+      languageEntityId: new Types.ObjectId(dto.languageEntityId),
+      ...(dto.administrativeAreaEntityId ? { administrativeAreaEntityId: new Types.ObjectId(dto.administrativeAreaEntityId) } : {}),
+      scopeLevel: dto.scopeLevel || 'NATIONAL',
+      sourceIds,
+      verificationStatus: 'unverified',
+      publicationStatus: 'pending',
+      createdBy: new Types.ObjectId(userId),
+    }).save();
+  }
+
+  async reviewCountryLanguageRelation(id: string, dto: ReviewGkMasterRecordDto, reviewerId: string) {
+    const relation = await this.languageModel.findById(id);
+    if (!relation) throw new NotFoundException('GK country-language relation not found');
+    if (dto.status === 'approved') {
+      await Promise.all([
+        this.assertEntityType(String(relation.countryEntityId), 'COUNTRY'),
+        this.assertEntityType(String(relation.languageEntityId), 'LANGUAGE'),
+        ...(relation.administrativeAreaEntityId ? [this.assertEntityType(String(relation.administrativeAreaEntityId), 'ADMINISTRATIVE_AREA')] : []),
+      ]);
+      if (!relation.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a language relation');
+      await this.assertSources(relation.sourceIds.map(String));
+      this.assertDateWindow(relation.validFrom, relation.validUntil);
+      relation.verificationStatus = 'verified';
+      relation.publicationStatus = 'published';
+    } else {
+      relation.verificationStatus = 'needs_review';
+      relation.publicationStatus = 'rejected';
+    }
+    relation.reviewedBy = new Types.ObjectId(reviewerId);
+    relation.reviewedAt = new Date();
+    return relation.save();
+  }
+
+  async listCountryCurrencyRelations(includeUnpublished = false, countryEntityId?: string) {
+    const filter: Record<string, unknown> = {};
+    if (countryEntityId) filter.countryEntityId = new Types.ObjectId(countryEntityId);
+    if (!includeUnpublished) Object.assign(filter, { verificationStatus: 'verified', publicationStatus: 'published' });
+    return this.currencyModel.find(filter).sort({ countryEntityId: 1, validFrom: -1 }).lean();
+  }
+
+  async createCountryCurrencyRelation(dto: CreateGkCountryCurrencyRelationDto, userId: string) {
+    await this.assertEntityType(dto.countryEntityId, 'COUNTRY');
+    await this.assertEntityType(dto.currencyEntityId, 'CURRENCY');
+    this.assertDateWindow(dto.validFrom, dto.validUntil);
+    const sourceIds = this.uniqueIds(dto.sourceIds || []);
+    await this.assertSources(sourceIds);
+    return new this.currencyModel({
+      ...dto,
+      countryEntityId: new Types.ObjectId(dto.countryEntityId),
+      currencyEntityId: new Types.ObjectId(dto.currencyEntityId),
+      sourceIds,
+      verificationStatus: 'unverified',
+      publicationStatus: 'pending',
+      createdBy: new Types.ObjectId(userId),
+    }).save();
+  }
+
+  async reviewCountryCurrencyRelation(id: string, dto: ReviewGkMasterRecordDto, reviewerId: string) {
+    const relation = await this.currencyModel.findById(id);
+    if (!relation) throw new NotFoundException('GK country-currency relation not found');
+    if (dto.status === 'approved') {
+      await Promise.all([
+        this.assertEntityType(String(relation.countryEntityId), 'COUNTRY'),
+        this.assertEntityType(String(relation.currencyEntityId), 'CURRENCY'),
+      ]);
+      if (!relation.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a currency relation');
+      await this.assertSources(relation.sourceIds.map(String));
+      this.assertDateWindow(relation.validFrom, relation.validUntil);
+      relation.verificationStatus = 'verified';
+      relation.publicationStatus = 'published';
+    } else {
+      relation.verificationStatus = 'needs_review';
+      relation.publicationStatus = 'rejected';
+    }
+    relation.reviewedBy = new Types.ObjectId(reviewerId);
+    relation.reviewedAt = new Date();
+    return relation.save();
+  }
+
+  async listOrganizationMemberships(includeUnpublished = false, organizationEntityId?: string) {
+    const filter: Record<string, unknown> = {};
+    if (organizationEntityId) filter.organizationEntityId = new Types.ObjectId(organizationEntityId);
+    if (!includeUnpublished) Object.assign(filter, { verificationStatus: 'verified', publicationStatus: 'published' });
+    return this.membershipModel.find(filter).sort({ organizationEntityId: 1, validFrom: -1 }).lean();
+  }
+
+  async createOrganizationMembership(dto: CreateGkOrganizationMembershipDto, userId: string) {
+    await this.assertEntityType(dto.organizationEntityId, 'ORGANIZATION');
+    await this.assertEntityType(dto.memberEntityId, 'COUNTRY');
+    this.assertDateWindow(dto.validFrom, dto.validUntil);
+    const sourceIds = this.uniqueIds(dto.sourceIds || []);
+    await this.assertSources(sourceIds);
+    return new this.membershipModel({
+      ...dto,
+      organizationEntityId: new Types.ObjectId(dto.organizationEntityId),
+      memberEntityId: new Types.ObjectId(dto.memberEntityId),
+      sourceIds,
+      verificationStatus: 'unverified',
+      publicationStatus: 'pending',
+      createdBy: new Types.ObjectId(userId),
+    }).save();
+  }
+
+  async reviewOrganizationMembership(id: string, dto: ReviewGkMasterRecordDto, reviewerId: string) {
+    const membership = await this.membershipModel.findById(id);
+    if (!membership) throw new NotFoundException('GK organization membership not found');
+    if (dto.status === 'approved') {
+      await Promise.all([
+        this.assertEntityType(String(membership.organizationEntityId), 'ORGANIZATION'),
+        this.assertEntityType(String(membership.memberEntityId), 'COUNTRY'),
+      ]);
+      if (!membership.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving an organization membership');
+      await this.assertSources(membership.sourceIds.map(String));
+      this.assertDateWindow(membership.validFrom, membership.validUntil);
+      membership.verificationStatus = 'verified';
+      membership.publicationStatus = 'published';
+    } else {
+      membership.verificationStatus = 'needs_review';
+      membership.publicationStatus = 'rejected';
+    }
+    membership.reviewedBy = new Types.ObjectId(reviewerId);
+    membership.reviewedAt = new Date();
+    return membership.save();
+  }
+
+  private async assertEntityType(id: string, entityType: string) {
+    const entity = await this.entityModel.findOne({
+      _id: new Types.ObjectId(id), entityType, lifecycleStatus: 'active',
+    }).select('_id').lean();
+    if (!entity) throw new BadRequestException(`Expected an active ${entityType.toLowerCase()} entity`);
+  }
+
+  private async assertSources(sourceIds: Array<string | Types.ObjectId>) {
+    if (!sourceIds.length) return;
+    const sources = await this.sourceModel.find({ _id: { $in: sourceIds } }).select('_id').lean();
+    if (sources.length !== sourceIds.length) throw new BadRequestException('One or more GK source references do not exist');
+  }
+
+  private uniqueIds(values: string[]) {
+    const unique = [...new Set(values)];
+    if (unique.length !== values.length) throw new BadRequestException('Duplicate GK source references are not allowed');
+    return unique.map((value) => new Types.ObjectId(value));
+  }
+
+  private assertDateWindow(validFrom?: Date, validUntil?: Date) {
+    if (validFrom && validUntil && new Date(validUntil).getTime() < new Date(validFrom).getTime()) {
+      throw new BadRequestException('validUntil must be on or after validFrom');
+    }
+  }
+}
