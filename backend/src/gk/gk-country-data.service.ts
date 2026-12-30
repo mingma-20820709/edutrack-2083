@@ -151,7 +151,7 @@ export class GkCountryDataService {
     if (!relation) throw new NotFoundException('GK country-currency relation not found');
     if (dto.status === 'approved') {
       await Promise.all([
-        this.assertEntityType(String(relation.countryEntityId), 'COUNTRY'),
+        this.assertEntityType(String(relation.countryEntityId), 'COUNTRY', true),
         this.assertEntityType(String(relation.currencyEntityId), 'CURRENCY', true),
       ]);
       if (!relation.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a currency relation');
