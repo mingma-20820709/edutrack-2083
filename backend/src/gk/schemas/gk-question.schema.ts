@@ -143,6 +143,9 @@ export class GkQuestion {
   seedSource?: string;
 
   // Deterministic key prevents the same comparison/template/entity combination being generated twice.
+  @Prop({ type: Types.ObjectId, ref: 'GkComparisonSnapshot', index: true })
+  comparisonSnapshotId?: Types.ObjectId;
+
   @Prop({ trim: true, maxlength: 240 })
   generationKey?: string;
 
