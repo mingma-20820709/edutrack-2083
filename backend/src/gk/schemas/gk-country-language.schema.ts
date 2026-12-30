@@ -35,7 +35,7 @@ export class GkCountryLanguageRelation {
 export const GkCountryLanguageRelationSchema = SchemaFactory.createForClass(GkCountryLanguageRelation);
 skipSchoolTenant(GkCountryLanguageRelationSchema);
 GkCountryLanguageRelationSchema.index(
-  { countryEntityId: 1, languageEntityId: 1, recognitionStatus: 1, scopeLevel: 1, validFrom: 1 },
+  { countryEntityId: 1, languageEntityId: 1, recognitionStatus: 1, scopeLevel: 1, administrativeAreaEntityId: 1, validFrom: 1 },
   { unique: true },
 );
 GkCountryLanguageRelationSchema.index({ languageEntityId: 1, publicationStatus: 1, validUntil: 1 });
