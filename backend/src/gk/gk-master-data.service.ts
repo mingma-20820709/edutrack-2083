@@ -110,8 +110,11 @@ export class GkMasterDataService {
     }
     const ids = [dto.fromEntityId, dto.toEntityId].map((id) => new Types.ObjectId(id));
     const entities = await this.entityModel.find({ _id: { $in: ids }, lifecycleStatus: 'active' })
-      .select('_id').lean();
+      .select('_id entityType').lean();
     if (entities.length !== 2) throw new BadRequestException('Both relationship entities must exist and be active');
+    const fromEntity: any = entities.find((entity: any) => String(entity._id) === dto.fromEntityId);
+    const toEntity: any = entities.find((entity: any) => String(entity._id) === dto.toEntityId);
+    this.assertRelationshipEntityTypes(dto.relationshipType, fromEntity.entityType, toEntity.entityType);
     const sourceIds = this.uniqueObjectIds(dto.sourceIds || [], 'sourceIds');
     await this.assertSourcesExist(sourceIds);
     const relationship = new this.relationshipModel({
@@ -157,6 +160,36 @@ export class GkMasterDataService {
     }
     relationship.reviewedBy = new Types.ObjectId(reviewerId);
     return relationship.save();
+  }
+
+  private assertRelationshipEntityTypes(relationshipType: string, fromType: string, toType: string) {
+    const rules: Record<string, { from: string[]; to: string[] }> = {
+      HAS_CAPITAL: { from: ['COUNTRY'], to: ['CITY'] },
+      USES_CURRENCY: { from: ['COUNTRY'], to: ['CURRENCY'] },
+      SPOKEN_IN: { from: ['LANGUAGE'], to: ['COUNTRY'] },
+      MEMBER_OF: { from: ['COUNTRY'], to: ['ORGANIZATION'] },
+      HAS_MOON: { from: ['PLANET'], to: ['MOON'] },
+      ORBITS: { from: ['PLANET', 'MOON'], to: ['STAR'] },
+      HAS_NATIONAL_FLAG: { from: ['COUNTRY'], to: ['NATIONAL_SYMBOL'] },
+      HAS_NATIONAL_ANTHEM: { from: ['COUNTRY'], to: ['SONG'] },
+      HAS_NATIONAL_ANIMAL: { from: ['COUNTRY'], to: ['SPECIES'] },
+      HAS_NATIONAL_BIRD: { from: ['COUNTRY'], to: ['SPECIES'] },
+      HAS_NATIONAL_FLOWER: { from: ['COUNTRY'], to: ['SPECIES'] },
+      HAS_NATIONAL_TREE: { from: ['COUNTRY'], to: ['SPECIES'] },
+      HAS_NATIONAL_SPORT: { from: ['COUNTRY'], to: ['SPORT'] },
+      HAS_NATIONAL_DISH: { from: ['COUNTRY'], to: ['FOOD'] },
+      HAS_NATIONAL_DAY: { from: ['COUNTRY'], to: ['HISTORICAL_EVENT'] },
+      HAS_NATIONAL_SYMBOL: { from: ['COUNTRY'], to: ['NATIONAL_SYMBOL'] },
+      FLOWS_THROUGH: { from: ['RIVER'], to: ['COUNTRY', 'ADMINISTRATIVE_AREA'] },
+      ORIGINATES_IN: { from: ['RIVER'], to: ['COUNTRY', 'ADMINISTRATIVE_AREA'] },
+      FLOWS_INTO: { from: ['RIVER'], to: ['RIVER', 'LAKE', 'SEA', 'OCEAN'] },
+    };
+    const rule = rules[relationshipType];
+    if (rule && (!rule.from.includes(fromType) || !rule.to.includes(toType))) {
+      throw new BadRequestException(
+        `${relationshipType} requires ${rule.from.join('/')} → ${rule.to.join('/')}, received ${fromType} → ${toType}`,
+      );
+    }
   }
 
   private async assertSourcesExist(sourceIds: Array<string | Types.ObjectId>) {
