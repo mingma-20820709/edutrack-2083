@@ -21,6 +21,8 @@ import { GkCountryCurrencyRelation, GkCountryCurrencyRelationSchema } from './sc
 import { GkOrganizationMembership, GkOrganizationMembershipSchema } from './schemas/gk-organization-membership.schema.js';
 import { GkCountryDataService } from './gk-country-data.service.js';
 import { GkAdministrativeAreaProfile, GkAdministrativeAreaProfileSchema } from './schemas/gk-administrative-area-profile.schema.js';
+import { GkGeographicProfile, GkGeographicProfileSchema } from './schemas/gk-geographic-profile.schema.js';
+import { GkGeographicDataService } from './gk-geographic-data.service.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -40,9 +42,10 @@ import { GkAdministrativeAreaProfile, GkAdministrativeAreaProfileSchema } from '
     { name: GkCountryCurrencyRelation.name, schema: GkCountryCurrencyRelationSchema },
     { name: GkOrganizationMembership.name, schema: GkOrganizationMembershipSchema },
     { name: GkAdministrativeAreaProfile.name, schema: GkAdministrativeAreaProfileSchema },
+    { name: GkGeographicProfile.name, schema: GkGeographicProfileSchema },
   ])],
   controllers: [GkController],
-  providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService, GkCountryDataService],
+  providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService, GkCountryDataService, GkGeographicDataService],
   exports: [GkService],
 })
 export class GkModule {}
