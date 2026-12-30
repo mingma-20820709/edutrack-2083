@@ -82,6 +82,9 @@ export class GkRankedEntity {
   @Prop({ trim: true, maxlength: 40 })
   normalizedUnit?: string;
 
+  @Prop({ trim: true, maxlength: 240 })
+  measurementContext?: string;
+
   @Prop({ type: Number, required: true, min: 1 })
   rank: number;
 
