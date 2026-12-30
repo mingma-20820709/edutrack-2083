@@ -56,6 +56,15 @@ Connects canonical entities using typed relationships such as `PART_OF`, `LOCATE
 - Platform Admin creates and reviews profiles with source references. Publication revalidates all linked entities, country/area profiles and sources; school readers only receive verified and published profiles.
 - APIs: `GET/POST /api/gk/geographic-profiles` and `PATCH /api/gk/geographic-profiles/:id/review`.
 
+## Community profiles
+
+- `gk_community_profiles` links a canonical community entity to countries, administrative areas and associated language entities.
+- Classification claims are recorded with the issuing classification system, the exact reported label, optional geographic scope, validity dates and their own source references. A label from one census or legal framework is not treated as a universal or exclusive identity.
+- Population claims require an integer count, reference date, explicit population basis/methodology, geographic scope and source references. Figures with different census definitions or geographic scopes must not be compared as if they were equivalent.
+- No hierarchy, ranking or inferred classification of communities is stored. Caste/social-group labels, when needed for factual GK, must be represented as source-attributed claims with the exact source system and scope, not as universal classifications.
+- Profiles and all referenced entities/sources are revalidated before publication. Schools receive only verified and published profiles.
+- APIs: `GET/POST /api/gk/community-profiles` and `PATCH /api/gk/community-profiles/:id/review`.
+
 ## Country and organization data
 
 - `gk_administrative_area_profiles` stores the hierarchy of provinces, states, regions, districts, municipalities, rural municipalities, metropolitan areas and wards, with country, parent-area, administrative-center and official-code references. Parent profiles must belong to the same country and be published before a child profile can be approved.
@@ -109,7 +118,7 @@ The original typed attributes and embedded sources remain supported for backward
 
 ## Next architecture stages
 
-1. Extend specialized country, administrative-area, language, currency, organization, geographic and celestial profiles with dedicated screens and richer validation.
+1. Extend specialized country, administrative-area, language, currency, organization, geographic, community and celestial profiles with richer validation and source review.
 2. Measurement catalog and unit normalization registry.
 3. Complete edit/review modals, geographic measurement normalization and source comparison, and school-facing published data pages.
 4. Controlled source-backed seed batches with preview/dry-run before apply.
