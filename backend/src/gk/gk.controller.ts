@@ -22,6 +22,8 @@ import { CreateGkGeographicProfileDto, QueryGkGeographicProfilesDto } from './dt
 import { GkCommunityDataService } from './gk-community-data.service.js';
 import { CreateGkCommunityProfileDto, QueryGkCommunityProfilesDto } from './dto/gk-community-profile.dto.js';
 import { CreateGkCountryProfileDto, CreateGkCountryLanguageRelationDto, CreateGkCountryCurrencyRelationDto, CreateGkOrganizationMembershipDto, CreateGkAdministrativeAreaProfileDto } from './dto/gk-country-data.dto.js';
+import { GkNotesService } from './gk-notes.service.js';
+import { CreateGkNoteDto, QueryGkNotesDto, ReviewGkNoteDto } from './dto/gk-note.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -35,7 +37,25 @@ const gkReaderRoles = [
 @Controller('gk')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class GkController {
-  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService, private readonly questionGeneration: GkQuestionGenerationService, private readonly countryData: GkCountryDataService, private readonly geographicData: GkGeographicDataService, private readonly communityData: GkCommunityDataService) {}
+  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService, private readonly questionGeneration: GkQuestionGenerationService, private readonly countryData: GkCountryDataService, private readonly geographicData: GkGeographicDataService, private readonly communityData: GkCommunityDataService, private readonly notes: GkNotesService) {}
+
+  @Get('notes')
+  @Roles(...gkReaderRoles)
+  notesList(@Query() query: QueryGkNotesDto, @CurrentUser('role') role: UserRole) {
+    return this.notes.list(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Post('notes')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createNote(@Body() dto: CreateGkNoteDto, @CurrentUser('userId') userId: string) {
+    return this.notes.create(dto, userId);
+  }
+
+  @Patch('notes/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewNote(@Param('id') id: string, @Body() dto: ReviewGkNoteDto, @CurrentUser('userId') reviewerId: string) {
+    return this.notes.review(id, dto, reviewerId);
+  }
 
   @Get('categories')
   @Roles(...gkReaderRoles)
