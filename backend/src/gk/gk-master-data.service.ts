@@ -133,6 +133,7 @@ export class GkMasterDataService {
     const entity = await this.entityModel.findById(id);
     if (!entity) throw new NotFoundException('GK entity not found');
     if (dto.status === 'approved') {
+      if (entity.lifecycleStatus !== 'active') throw new BadRequestException('Only active GK entities can be approved');
       if (!entity.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a GK entity');
       await this.assertSourcesExist(entity.sourceIds.map(String));
       entity.verificationStatus = 'verified';
