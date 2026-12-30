@@ -4,6 +4,7 @@ import { Model, Types } from 'mongoose';
 import { GkEntity } from './schemas/gk-entity.schema.js';
 import { GkEntityRelationship } from './schemas/gk-entity-relationship.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
+import { GkGeographicProfile } from './schemas/gk-geographic-profile.schema.js';
 import { GkComparisonDefinition, GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
 import { CreateGkComparisonDefinitionDto, CalculateGkComparisonDto, QueryGkComparisonSnapshotsDto, ReviewGkComparisonSnapshotDto } from './dto/gk-comparison.dto.js';
 
@@ -15,6 +16,7 @@ export class GkComparisonService {
     @InjectModel(GkKnowledgeRecord.name) private readonly knowledgeModel: Model<GkKnowledgeRecord>,
     @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
     @InjectModel(GkEntityRelationship.name) private readonly relationshipModel: Model<GkEntityRelationship>,
+    @InjectModel(GkGeographicProfile.name) private readonly geographicProfileModel: Model<GkGeographicProfile>,
   ) {}
 
   async listDefinitions() {
@@ -116,11 +118,39 @@ export class GkComparisonService {
       .select('_id subjectEntityId measurement sources')
       .lean();
 
+    const profileFilter: Record<string, unknown> = {
+      featureType: definition.applicableEntityTypes[0] === 'RIVER' || definition.applicableEntityTypes[0] === 'LAKE'
+        ? definition.applicableEntityTypes[0] : { $exists: true },
+      featureEntityId: { $in: eligibleEntityIds },
+      verificationStatus: 'verified',
+      publicationStatus: 'published',
+      'measurements.metric': definition.metric,
+      sourceIds: { $exists: true, $not: { $size: 0 } },
+    };
+    if (dto.scope === 'COUNTRY') profileFilter.countryEntityIds = scopeEntity._id;
+    if (dto.scope === 'ADMINISTRATIVE_AREA') profileFilter.administrativeAreaEntityIds = scopeEntity._id;
+    const geographicProfiles = await this.geographicProfileModel.find(profileFilter)
+      .select('_id featureEntityId measurements sourceIds')
+      .lean();
+    const profileFacts = geographicProfiles.flatMap((profile: any) =>
+      (profile.measurements || [])
+        .filter((measurement: any) => measurement.metric === definition.metric &&
+          Number.isFinite(measurement.normalizedValue ?? measurement.value) &&
+          (!measurement.measuredAt || new Date(measurement.measuredAt) <= referenceDate))
+        .map((measurement: any) => ({
+          _id: profile._id,
+          subjectEntityId: profile.featureEntityId,
+          measurement,
+          geographicProfileIds: [profile._id],
+          sourceIds: profile.sourceIds || [],
+        })),
+    );
+
     const validRecords = records.filter((record: any) =>
       record.measurement && Number.isFinite(record.measurement.normalizedValue ?? record.measurement.value),
     );
     const recordsByEntity = new Map<string, any[]>();
-    for (const record of validRecords) {
+    for (const record of [...validRecords, ...profileFacts]) {
       const key = String(record.subjectEntityId);
       recordsByEntity.set(key, [...(recordsByEntity.get(key) || []), record]);
     }
@@ -135,7 +165,9 @@ export class GkComparisonService {
       if (distinctMeasurements.size === 1) {
         comparable.push({
           ...entityRecords[0],
-          knowledgeRecordIds: entityRecords.map((record: any) => record._id),
+          knowledgeRecordIds: entityRecords.filter((record: any) => !record.geographicProfileIds).map((record: any) => record._id),
+          geographicProfileIds: entityRecords.flatMap((record: any) => record.geographicProfileIds || []),
+          sourceIds: entityRecords.flatMap((record: any) => record.sourceIds || []),
         });
         continue;
       }
@@ -155,7 +187,9 @@ export class GkComparisonService {
       }
       comparable.push({
         ...latestRecords[0],
-        knowledgeRecordIds: latestRecords.map((record: any) => record._id),
+        knowledgeRecordIds: latestRecords.filter((record: any) => !record.geographicProfileIds).map((record: any) => record._id),
+        geographicProfileIds: latestRecords.flatMap((record: any) => record.geographicProfileIds || []),
+        sourceIds: latestRecords.flatMap((record: any) => record.sourceIds || []),
       });
     }
     if (comparable.length < definition.minimumComparableEntities) {
@@ -202,8 +236,9 @@ export class GkComparisonService {
         normalizedValue: measurement.normalizedValue,
         normalizedUnit: measurement.normalizedUnit,
         rank,
-        sourceIds: [],
-        knowledgeRecordIds: record.knowledgeRecordIds || [record._id],
+        sourceIds: record.sourceIds || [],
+        knowledgeRecordIds: record.knowledgeRecordIds || (record.geographicProfileIds ? [] : [record._id]),
+        geographicProfileIds: record.geographicProfileIds || [],
       });
     }
 
