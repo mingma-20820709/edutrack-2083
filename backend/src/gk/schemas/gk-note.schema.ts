@@ -21,7 +21,7 @@ export class GkNoteSection {
 }
 export const GkNoteSectionSchema = SchemaFactory.createForClass(GkNoteSection);
 
-@Schema({ timestamps: true, collection: 'gk_notes' })
+@Schema({ timestamps: true, collection: 'gk_notes', optimisticConcurrency: true })
 export class GkNote {
   @Prop({ required: true, trim: true, maxlength: 180, index: true })
   title: string;
