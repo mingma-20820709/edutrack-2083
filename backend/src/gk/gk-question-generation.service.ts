@@ -4,6 +4,7 @@ import { Model, Types } from 'mongoose';
 import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
+import { GkGeographicProfile } from './schemas/gk-geographic-profile.schema.js';
 import { GkEntity } from './schemas/gk-entity.schema.js';
 import { GkComparisonDefinition, GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
 import { GkQuestionTemplate } from './schemas/gk-question-template.schema.js';
@@ -22,6 +23,7 @@ export class GkQuestionGenerationService {
     @InjectModel(GkKnowledgeRecord.name) private readonly knowledgeModel: Model<GkKnowledgeRecord>,
     @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
     @InjectModel(GkCategory.name) private readonly categoryModel: Model<GkCategory>,
+    @InjectModel(GkGeographicProfile.name) private readonly geographicProfileModel: Model<GkGeographicProfile>,
   ) {}
 
   async listTemplates(knowledgeScope?: string, entityType?: string) {
@@ -128,23 +130,41 @@ export class GkQuestionGenerationService {
     if (recordIds.length !== ranked.reduce((sum: number, item: any) => sum + (item.knowledgeRecordIds || []).length, 0)) {
       throw new BadRequestException('Comparison snapshot contains duplicate source fact references');
     }
-    if (ranked.some((item: any) => !item.knowledgeRecordIds?.length)) {
-      throw new BadRequestException('Every ranked entity must reference at least one source knowledge record');
+    if (ranked.some((item: any) => !item.knowledgeRecordIds?.length && !item.geographicProfileIds?.length)) {
+      throw new BadRequestException('Every ranked entity must reference a source knowledge record or geographic profile');
     }
     if (!/\{(?:rank|value)\}/.test(template.questionPattern.english)) {
       throw new BadRequestException('The English question pattern must include a {rank} or {value} placeholder to distinguish generated questions');
     }
-    const records = await this.knowledgeModel.find({
-      _id: { $in: recordIds }, scope: 'global', status: 'approved', verificationStatus: 'verified',
-      'measurement.metric': snapshot.metric,
-      $and: [
-        { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: snapshot.referenceDate } }] },
-        { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: snapshot.referenceDate } }] },
-        { $or: [{ 'measurement.measuredAt': { $exists: false } }, { 'measurement.measuredAt': null }, { 'measurement.measuredAt': { $lte: snapshot.referenceDate } }] },
-      ],
-    }).select('_id sources').lean();
-    if (records.length !== recordIds.length) {
-      throw new BadRequestException('Every ranked result must still have a valid approved and verified source fact for the snapshot date');
+    const profileIds = [...new Set(ranked.flatMap((item: any) => (item.geographicProfileIds || []).map(String)))];
+    const [records, profiles] = await Promise.all([
+      recordIds.length ? this.knowledgeModel.find({
+        _id: { $in: recordIds }, scope: 'global', status: 'approved', verificationStatus: 'verified',
+        'measurement.metric': snapshot.metric,
+        $and: [
+          { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: snapshot.referenceDate } }] },
+          { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: snapshot.referenceDate } }] },
+          { $or: [{ 'measurement.measuredAt': { $exists: false } }, { 'measurement.measuredAt': null }, { 'measurement.measuredAt': { $lte: snapshot.referenceDate } }] },
+        ],
+      }).select('_id sources').lean() : Promise.resolve([]),
+      profileIds.length ? this.geographicProfileModel.find({
+        _id: { $in: profileIds }, verificationStatus: 'verified', publicationStatus: 'published',
+        'measurements.metric': snapshot.metric, sourceIds: { $exists: true, $not: { $size: 0 } },
+      }).select('_id featureEntityId measurements sourceIds').lean() : Promise.resolve([]),
+    ]);
+    if (records.length !== recordIds.length || profiles.length !== profileIds.length) {
+      throw new BadRequestException('Every ranked result must still have valid, published and verified source evidence');
+    }
+    for (const item of ranked) {
+      for (const profileId of item.geographicProfileIds || []) {
+        const profile: any = profiles.find((candidate: any) => String(candidate._id) === String(profileId));
+        if (!profile || String(profile.featureEntityId) !== String(item.entityId) ||
+            !profile.measurements?.some((measurement: any) => measurement.metric === snapshot.metric &&
+              Number.isFinite(measurement.normalizedValue ?? measurement.value) &&
+              (!measurement.measuredAt || new Date(measurement.measuredAt) <= new Date(snapshot.referenceDate)))) {
+          throw new BadRequestException('A geographic profile no longer supports its ranked entity and metric');
+        }
+      }
     }
     if (records.some((record: any) => !record.sources?.some((source: any) =>
       (source.url && /^https?:\/\//i.test(source.url)) || source.locator?.trim(),
@@ -229,13 +249,14 @@ export class GkQuestionGenerationService {
           for (const [token, value] of Object.entries(replacements)) questionTextNepali = questionTextNepali.split(token).join(value);
         }
         const options = [
-          { text: targetName, ...(targetNameNepali ? { textNepali: targetNameNepali } : {}), knowledgeRecordId: target.knowledgeRecordIds[0], isCorrect: true },
+          { text: targetName, ...(targetNameNepali ? { textNepali: targetNameNepali } : {}), ...(target.knowledgeRecordIds?.[0] ? { knowledgeRecordId: target.knowledgeRecordIds[0] } : {}), ...(target.geographicProfileIds?.[0] ? { geographicProfileId: target.geographicProfileIds[0] } : {}), isCorrect: true },
           ...distractorRows.map((item: any) => {
             const entity: any = entityById.get(String(item.entityId));
             return {
               text: entity.names.english || entity.names.primary,
               ...(entity.names.nepali ? { textNepali: entity.names.nepali } : {}),
-              knowledgeRecordId: item.knowledgeRecordIds[0],
+              ...(item.knowledgeRecordIds?.[0] ? { knowledgeRecordId: item.knowledgeRecordIds[0] } : {}),
+              ...(item.geographicProfileIds?.[0] ? { geographicProfileId: item.geographicProfileIds[0] } : {}),
               isCorrect: false,
             };
           }),
@@ -249,6 +270,7 @@ export class GkQuestionGenerationService {
           scope: 'global', text: questionText,
           ...(questionTextNepali ? { textNepali: questionTextNepali } : {}),
           type: 'mcq', options, knowledgeRecordIds: sourceIds,
+          geographicProfileIds: profileIds.map((id) => new Types.ObjectId(id)),
           correctAnswer: targetName, ...(targetNameNepali ? { correctAnswerNepali: targetNameNepali } : {}),
           explanation: `Based on the verified ${snapshot.metric.toLowerCase().replace(/_/g, ' ')} comparison snapshot dated ${new Date(snapshot.referenceDate).toISOString().slice(0, 10)}.`,
           categoryId: category._id,
