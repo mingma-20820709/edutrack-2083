@@ -62,7 +62,7 @@ export class GkMasterDataService {
   async listSources(page = 1, limit = 20) {
     const safePage = Math.max(1, Number(page) || 1);
     const safeLimit = Math.min(100, Math.max(1, Number(limit) || 20));
-    const filter = { status: 'active' };
+    const filter = { status: 'active' as const };
     const [items, total] = await Promise.all([
       this.sourceModel.find(filter).sort({ publisher: 1, title: 1 })
         .skip((safePage - 1) * safeLimit).limit(safeLimit).lean(),
