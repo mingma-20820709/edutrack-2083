@@ -128,7 +128,7 @@ Review the candidate count and sample question/category references before consid
 
 - Knowledge records: Platform Admin `POST /api/gk/knowledge-records/import` with `{ mode: 'preview' | 'apply', items: [...] }`.
 - Questions: Platform Admin `POST /api/gk/questions/import` with `{ mode: 'preview' | 'apply', items: [...] }`.
-- Both imports are limited to 100 rows per batch, detect normalized duplicates, validate taxonomy/provenance and support a no-write preview.
+- Both imports are limited to 100 rows per batch, detect normalized duplicates, validate taxonomy/provenance and support a no-write preview. Both persist a `seedSource` batch identifier for traceability.
 - Question imports require explicit difficulty, language, questionFormat and presentationType, plus an evidence-based explanation. Nepali/bilingual rows must include reviewed Nepali question, answer, explanation and every displayed option.
 - Question imports are always persisted as pending and unverified. Knowledge-record imports are also persisted as pending and unverified.
 
