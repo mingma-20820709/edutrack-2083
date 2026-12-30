@@ -35,8 +35,31 @@ export class GkKnowledgeSourceDto {
   @IsOptional() @Type(() => Date) @IsDate() publishedAt?: Date;
   @IsOptional() @IsString() @MaxLength(1000) locator?: string;
 }
+export class GkKnowledgeMeasurementDto {
+  @IsString() @IsNotEmpty() @MaxLength(80) metric: string;
+  @Type(() => Number) @IsNumber() value: number;
+  @IsString() @IsNotEmpty() @MaxLength(40) unit: string;
+  @IsOptional() @Type(() => Number) @IsNumber() normalizedValue?: number;
+  @IsOptional() @IsString() @MaxLength(40) normalizedUnit?: string;
+  @IsOptional() @IsString() @MaxLength(500) measurementMethod?: string;
+  @IsOptional() @IsString() @MaxLength(1000) measurementContext?: string;
+  @IsOptional() @Type(() => Date) @IsDate() referenceDate?: Date;
+}
+
+export class GkKnowledgeGeographicScopeDto {
+  @IsOptional() @IsMongoId() continentEntityId?: string;
+  @IsOptional() @IsMongoId() countryEntityId?: string;
+  @IsOptional() @IsMongoId() administrativeAreaEntityId?: string;
+  @IsOptional() @IsMongoId() locationEntityId?: string;
+}
+
 export class CreateGkKnowledgeRecordDto {
   @IsEnum(GK_KNOWLEDGE_SCOPES) knowledgeScope: typeof GK_KNOWLEDGE_SCOPES[number];
+  @IsOptional() @IsMongoId() subjectEntityId?: string;
+  @IsOptional() @IsString() @MaxLength(100) predicate?: string;
+  @IsOptional() @IsMongoId() objectEntityId?: string;
+  @IsOptional() @ValidateNested() @Type(() => GkKnowledgeMeasurementDto) measurement?: GkKnowledgeMeasurementDto;
+  @IsOptional() @ValidateNested() @Type(() => GkKnowledgeGeographicScopeDto) geographicScope?: GkKnowledgeGeographicScopeDto;
   @IsMongoId() categoryId: string;
   @IsOptional() @IsMongoId() subcategoryId?: string;
   @IsOptional() @IsMongoId() topicId?: string;
