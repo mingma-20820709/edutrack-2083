@@ -9,6 +9,7 @@ import { GkQuestionReport, GkQuestionReportSchema } from './schemas/gk-question-
 import { GkEntity, GkEntitySchema } from './schemas/gk-entity.schema.js';
 import { GkSource, GkSourceSchema } from './schemas/gk-source.schema.js';
 import { GkEntityRelationship, GkEntityRelationshipSchema } from './schemas/gk-entity-relationship.schema.js';
+import { GkMasterDataService } from './gk-master-data.service.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -21,7 +22,7 @@ import { GkEntityRelationship, GkEntityRelationshipSchema } from './schemas/gk-e
     { name: GkEntityRelationship.name, schema: GkEntityRelationshipSchema },
   ])],
   controllers: [GkController],
-  providers: [GkService],
+  providers: [GkService, GkMasterDataService],
   exports: [GkService],
 })
 export class GkModule {}
