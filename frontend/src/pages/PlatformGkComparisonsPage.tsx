@@ -46,6 +46,10 @@ export function PlatformGkComparisonsPage() {
   const [generationOpened, setGenerationOpened] = useState(false);
   const [selectedSnapshot, setSelectedSnapshot] = useState<Snapshot | null>(null);
   const [snapshotDetailOpened, setSnapshotDetailOpened] = useState(false);
+  const [linkedNotesOpened, setLinkedNotesOpened] = useState(false);
+  const [linkedNotesLoading, setLinkedNotesLoading] = useState(false);
+  const [linkedSnapshotTitle, setLinkedSnapshotTitle] = useState('');
+  const [linkedNotes, setLinkedNotes] = useState<Array<{ _id: string; title: string; titleNepali?: string; summary?: string; summaryNepali?: string }>>([]);
 
   const [definitionForm, setDefinitionForm] = useState({
     comparisonCode: '', name: '', nameNepali: '', comparisonFamily: 'SIZE', metric: 'AREA',
@@ -97,6 +101,23 @@ export function PlatformGkComparisonsPage() {
   }, []);
 
   useEffect(() => { void load(); }, [load]);
+
+  const openLinkedNotes = async (snapshot: Snapshot) => {
+    setLinkedSnapshotTitle(snapshot.comparisonCode + ' · ' + snapshot.metric + ' · ' + (snapshot.referenceDate?.slice(0, 10) || ''));
+    setLinkedNotesOpened(true);
+    setLinkedNotesLoading(true);
+    setLinkedNotes([]);
+    try {
+      const response = await api.get<{ items: Array<{ _id: string; title: string; titleNepali?: string; summary?: string; summaryNepali?: string }> }>('/gk/notes', {
+        params: { comparisonSnapshotId: snapshot._id, page: 1, limit: 100 },
+      });
+      setLinkedNotes(response.data.items || []);
+    } catch {
+      notifications.show({ title: 'Linked notes unavailable', message: 'Could not retrieve GK Notes for this comparison.', color: 'red' });
+    } finally {
+      setLinkedNotesLoading(false);
+    }
+  };
 
   const auditDependencies = async () => {
     setAuditing(true);
@@ -281,6 +302,7 @@ export function PlatformGkComparisonsPage() {
             <Table.ScrollContainer minWidth={1050}><Table striped highlightOnHover><Table.Thead><Table.Tr><Table.Th>Comparison</Table.Th><Table.Th>Scope</Table.Th><Table.Th>Metric</Table.Th><Table.Th>Reference date</Table.Th><Table.Th>Ranked rows</Table.Th><Table.Th>Review</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead><Table.Tbody>
               {snapshots.map((item) => <Table.Tr key={item._id}><Table.Td><Text fw={600}>{item.comparisonCode}</Text><Text size="xs" c="dimmed">{item.entityType}</Text></Table.Td><Table.Td>{item.scope}</Table.Td><Table.Td>{item.metric} · {item.direction}</Table.Td><Table.Td>{item.referenceDate?.slice(0, 10)}</Table.Td><Table.Td>{item.rankedEntities?.length || 0}</Table.Td><Table.Td>{statusBadge(item.publicationStatus)}</Table.Td><Table.Td><Group gap={5} wrap="nowrap">
                 {<Button size="compact-xs" variant="default" onClick={() => void openSnapshotDetail(item)}>View ranking</Button>}
+                <Button size="compact-xs" variant="subtle" onClick={() => void openLinkedNotes(item)}>Linked notes</Button>
                 {item.publicationStatus !== 'published' && <><Button size="compact-xs" color="teal" variant="light" leftSection={<IconCheck size={12} />} onClick={() => void reviewSnapshot(item, 'approved')}>Approve</Button><Button size="compact-xs" color="red" variant="subtle" leftSection={<IconX size={12} />} onClick={() => void reviewSnapshot(item, 'rejected')}>Reject</Button></>}
                 {item.publicationStatus === 'published' && <Button size="compact-xs" leftSection={<IconSparkles size={12} />} onClick={() => openGenerate(item)}>Generate</Button>}
               </Group></Table.Td></Table.Tr>)}
@@ -298,6 +320,19 @@ export function PlatformGkComparisonsPage() {
             </Table.Tbody></Table></Table.ScrollContainer></Card>}
         </>}
       </Tabs>
+
+      <Modal opened={linkedNotesOpened} onClose={() => setLinkedNotesOpened(false)} title={'GK Notes · ' + linkedSnapshotTitle} size="lg" centered>
+        <Stack gap="sm">
+          {linkedNotesLoading ? <Text size="sm" c="dimmed">Loading linked notes…</Text> : linkedNotes.length ? linkedNotes.map((note) => (
+            <Card key={note._id} withBorder radius="md" p="sm">
+              <Text fw={600}>{note.title}</Text>
+              {note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>}
+              {note.summary && <Text size="sm" mt={5}>{note.summary}</Text>}
+              {note.summaryNepali && <Text size="sm" c="dimmed">{note.summaryNepali}</Text>}
+            </Card>
+          )) : <Text size="sm" c="dimmed">No published GK Notes currently reference this comparison snapshot.</Text>}
+        </Stack>
+      </Modal>
 
       <Modal opened={snapshotDetailOpened} onClose={() => setSnapshotDetailOpened(false)} title={`Ranking details · ${selectedSnapshot?.comparisonCode || ''}`} size="xl" centered>
         {selectedSnapshot && <Stack gap="sm">
