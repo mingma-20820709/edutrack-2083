@@ -26,6 +26,10 @@ describe('GkController access policy', () => {
     'generateFromKnowledge',
     'generateFromComparison',
     'createQuestionTemplate',
+    'createCountryProfile', 'reviewCountryProfile',
+    'createCountryLanguageRelation', 'reviewCountryLanguageRelation',
+    'createCountryCurrencyRelation', 'reviewCountryCurrencyRelation',
+    'createOrganizationMembership', 'reviewOrganizationMembership',
     'importQuestions',
     'create',
     'update',
@@ -35,7 +39,7 @@ describe('GkController access policy', () => {
   ] as const;
 
   it('allows authorized school roles to read the published global GK bank', () => {
-    for (const method of ['categories', 'findAll', 'knowledgeRecords', 'questionTemplates'] as const) {
+    for (const method of ['categories', 'findAll', 'knowledgeRecords', 'questionTemplates', 'countryProfiles', 'countryLanguageRelations', 'countryCurrencyRelations', 'organizationMemberships'] as const) {
       const roles = rolesFor(method);
       expect(roles).toContain(UserRole.PLATFORM_ADMIN);
       expect(roles).toContain(UserRole.ADMIN);
@@ -60,6 +64,10 @@ describe('GkController access policy', () => {
       'generateFromKnowledge',
       'generateFromComparison',
       'createQuestionTemplate',
+      'createCountryProfile', 'reviewCountryProfile',
+      'createCountryLanguageRelation', 'reviewCountryLanguageRelation',
+      'createCountryCurrencyRelation', 'reviewCountryCurrencyRelation',
+      'createOrganizationMembership', 'reviewOrganizationMembership',
       'importQuestions',
       'create',
       'update',
