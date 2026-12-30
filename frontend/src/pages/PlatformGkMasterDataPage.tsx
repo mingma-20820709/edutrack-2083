@@ -30,6 +30,15 @@ const splitList = (value: string | string[]) => typeof value === 'string'
   ? value.split(',').map((item) => item.trim()).filter(Boolean)
   : [];
 
+async function fetchAllPages<T>(url: string, params: Record<string, string | number> = {}) {
+  const first = await api.get<{ items: T[]; pages: number }>(url, { params: { ...params, page: 1, limit: 100 } });
+  const later = await Promise.all(Array.from(
+    { length: Math.max(0, first.data.pages - 1) },
+    (_, index) => api.get<{ items: T[] }>(url, { params: { ...params, page: index + 2, limit: 100 } }),
+  ));
+  return [...(first.data.items || []), ...later.flatMap((response) => response.data.items || [])];
+}
+
 export function PlatformGkMasterDataPage() {
   const [activeTab, setActiveTab] = useState<TabKey>('profiles');
   const [entities, setEntities] = useState<Record<string, Entity[]>>({});
@@ -58,9 +67,9 @@ export function PlatformGkMasterDataPage() {
     setError('');
     try {
       const entityTypes = ['COUNTRY', 'LANGUAGE', 'CURRENCY', 'ORGANIZATION', 'ADMINISTRATIVE_AREA', 'CITY'];
-      const [entityResponses, sourceResponse, profileResponse, areaResponse, languageResponse, currencyResponse, membershipResponse] = await Promise.all([
-        Promise.all(entityTypes.map((entityType) => api.get<{ items: Entity[] }>('/gk/entities', { params: { entityType, page: 1, limit: 100 } }))),
-        api.get<{ items: Source[] }>('/gk/sources', { params: { page: 1, limit: 100 } }),
+      const [entityResponses, sourceList, profileResponse, areaResponse, languageResponse, currencyResponse, membershipResponse] = await Promise.all([
+        Promise.all(entityTypes.map((entityType) => fetchAllPages<Entity>('/gk/entities', { entityType }))),
+        fetchAllPages<Source>('/gk/sources'),
         api.get<RecordRow[]>('/gk/country-profiles'),
         api.get<RecordRow[]>('/gk/administrative-area-profiles'),
         api.get<RecordRow[]>('/gk/country-language-relations'),
@@ -68,9 +77,9 @@ export function PlatformGkMasterDataPage() {
         api.get<RecordRow[]>('/gk/organization-memberships'),
       ]);
       const nextEntities: Record<string, Entity[]> = {};
-      entityTypes.forEach((type, index) => { nextEntities[type] = entityResponses[index].data.items || []; });
+      entityTypes.forEach((type, index) => { nextEntities[type] = entityResponses[index]; });
       setEntities(nextEntities);
-      setSources(sourceResponse.data.items || []);
+      setSources(sourceList);
       setRows({
         profiles: profileResponse.data || [],
         areas: areaResponse.data || [],
