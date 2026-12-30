@@ -4,6 +4,7 @@ import { GkQuestionGenerationService } from './gk-question-generation.service.js
 
 describe('GkQuestionGenerationService', () => {
   const snapshotModel: any = { findById: vi.fn() };
+  const definitionModel: any = { exists: vi.fn() };
   const templateModel: any = { findOne: vi.fn() };
   const categoryModel: any = { findOne: vi.fn() };
   const entityModel: any = { find: vi.fn() };
@@ -21,7 +22,7 @@ describe('GkQuestionGenerationService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     service = new GkQuestionGenerationService(
-      snapshotModel, templateModel, jobModel, questionModel, knowledgeModel, entityModel, categoryModel,
+      snapshotModel, definitionModel, templateModel, jobModel, questionModel, knowledgeModel, entityModel, categoryModel,
     );
   });
 
