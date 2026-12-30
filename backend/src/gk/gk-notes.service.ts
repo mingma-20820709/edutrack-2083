@@ -117,7 +117,7 @@ export class GkNotesService {
     ];
     for (const { model, ids } of checks) {
       if (!ids.length) continue;
-      const count = await model.countDocuments({ _id: { $in: ids } });
+      const count = await (model as any).countDocuments({ _id: { $in: ids } });
       if (count !== ids.length) throw new BadRequestException('One or more linked GK knowledge references do not exist');
     }
   }
@@ -156,7 +156,7 @@ export class GkNotesService {
     ];
     for (const { model, ids, state } of checks) {
       if (!ids.length) continue;
-      const count = await model.countDocuments({ _id: { $in: ids }, ...state });
+      const count = await (model as any).countDocuments({ _id: { $in: ids }, ...state });
       if (count !== ids.length) throw new BadRequestException('Every linked GK item must be published/verified (or approved) before the note can be published');
     }
   }
