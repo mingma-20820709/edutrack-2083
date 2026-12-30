@@ -7,9 +7,10 @@ import { GkCountryProfile } from './schemas/gk-country-profile.schema.js';
 import { GkCountryLanguageRelation } from './schemas/gk-country-language.schema.js';
 import { GkCountryCurrencyRelation } from './schemas/gk-country-currency.schema.js';
 import { GkOrganizationMembership } from './schemas/gk-organization-membership.schema.js';
+import { GkAdministrativeAreaProfile } from './schemas/gk-administrative-area-profile.schema.js';
 import {
   CreateGkCountryProfileDto, CreateGkCountryLanguageRelationDto,
-  CreateGkCountryCurrencyRelationDto, CreateGkOrganizationMembershipDto,
+  CreateGkCountryCurrencyRelationDto, CreateGkOrganizationMembershipDto, CreateGkAdministrativeAreaProfileDto,
 } from './dto/gk-country-data.dto.js';
 import { ReviewGkMasterRecordDto } from './dto/gk-master-data.dto.js';
 
@@ -22,7 +23,98 @@ export class GkCountryDataService {
     @InjectModel(GkCountryLanguageRelation.name) private readonly languageModel: Model<GkCountryLanguageRelation>,
     @InjectModel(GkCountryCurrencyRelation.name) private readonly currencyModel: Model<GkCountryCurrencyRelation>,
     @InjectModel(GkOrganizationMembership.name) private readonly membershipModel: Model<GkOrganizationMembership>,
+    @InjectModel(GkAdministrativeAreaProfile.name) private readonly administrativeAreaModel: Model<GkAdministrativeAreaProfile>,
   ) {}
+
+  async listAdministrativeAreaProfiles(includeUnpublished = false, countryEntityId?: string, administrativeLevel?: string) {
+    const filter: Record<string, unknown> = {};
+    if (countryEntityId) filter.countryEntityId = new Types.ObjectId(countryEntityId);
+    if (administrativeLevel) filter.administrativeLevel = administrativeLevel;
+    if (!includeUnpublished) Object.assign(filter, { verificationStatus: 'verified', publicationStatus: 'published' });
+    return this.administrativeAreaModel.find(filter)
+      .sort({ administrativeLevel: 1, officialCode: 1 }).lean();
+  }
+
+  async createAdministrativeAreaProfile(dto: CreateGkAdministrativeAreaProfileDto, userId: string) {
+    await Promise.all([
+      this.assertEntityType(dto.administrativeAreaEntityId, 'ADMINISTRATIVE_AREA'),
+      this.assertEntityType(dto.countryEntityId, 'COUNTRY'),
+      ...(dto.parentAreaEntityId ? [this.assertEntityType(dto.parentAreaEntityId, 'ADMINISTRATIVE_AREA')] : []),
+      ...(dto.administrativeCenterEntityId ? [this.assertEntityType(dto.administrativeCenterEntityId, 'CITY')] : []),
+    ]);
+    if (dto.administrativeAreaEntityId === dto.parentAreaEntityId) {
+      throw new BadRequestException('An administrative area cannot be its own parent');
+    }
+    if (dto.parentAreaEntityId) {
+      const parent = await this.administrativeAreaModel.findOne({
+        administrativeAreaEntityId: new Types.ObjectId(dto.parentAreaEntityId),
+        countryEntityId: new Types.ObjectId(dto.countryEntityId),
+      }).select('_id').lean();
+      if (!parent) throw new BadRequestException('The parent administrative area must have a profile in the same country');
+    }
+    const sourceIds = this.uniqueIds(dto.sourceIds || []);
+    await this.assertSources(sourceIds);
+    return new this.administrativeAreaModel({
+      ...dto,
+      administrativeAreaEntityId: new Types.ObjectId(dto.administrativeAreaEntityId),
+      countryEntityId: new Types.ObjectId(dto.countryEntityId),
+      ...(dto.parentAreaEntityId ? { parentAreaEntityId: new Types.ObjectId(dto.parentAreaEntityId) } : {}),
+      ...(dto.administrativeCenterEntityId ? { administrativeCenterEntityId: new Types.ObjectId(dto.administrativeCenterEntityId) } : {}),
+      sourceIds,
+      verificationStatus: 'unverified',
+      publicationStatus: 'pending',
+      createdBy: new Types.ObjectId(userId),
+    }).save();
+  }
+
+  async reviewAdministrativeAreaProfile(id: string, dto: ReviewGkMasterRecordDto, reviewerId: string) {
+    const profile = await this.administrativeAreaModel.findById(id);
+    if (!profile) throw new NotFoundException('GK administrative area profile not found');
+    if (dto.status === 'approved') {
+      await Promise.all([
+        this.assertEntityType(String(profile.administrativeAreaEntityId), 'ADMINISTRATIVE_AREA', true),
+        this.assertEntityType(String(profile.countryEntityId), 'COUNTRY', true),
+        ...(profile.parentAreaEntityId ? [this.assertEntityType(String(profile.parentAreaEntityId), 'ADMINISTRATIVE_AREA', true)] : []),
+        ...(profile.administrativeCenterEntityId ? [this.assertEntityType(String(profile.administrativeCenterEntityId), 'CITY', true)] : []),
+      ]);
+      if (profile.parentAreaEntityId) {
+        const parent = await this.administrativeAreaModel.findOne({
+          administrativeAreaEntityId: profile.parentAreaEntityId,
+          countryEntityId: profile.countryEntityId,
+          verificationStatus: 'verified',
+          publicationStatus: 'published',
+        }).select('administrativeLevel').lean();
+        if (!parent) throw new BadRequestException('The parent administrative area must be published in the same country first');
+        this.assertAdministrativeHierarchy(profile.administrativeLevel, parent.administrativeLevel);
+      }
+      if (!profile.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving an administrative area profile');
+      await this.assertSources(profile.sourceIds.map(String));
+      profile.verificationStatus = 'verified';
+      profile.publicationStatus = 'published';
+    } else {
+      profile.verificationStatus = 'needs_review';
+      profile.publicationStatus = 'rejected';
+    }
+    profile.reviewedBy = new Types.ObjectId(reviewerId);
+    profile.reviewedAt = new Date();
+    return profile.save();
+  }
+
+  private assertAdministrativeHierarchy(childLevel: string, parentLevel: string) {
+    const allowedParents: Record<string, string[]> = {
+      DISTRICT: ['PROVINCE', 'STATE', 'REGION'],
+      COUNTY: ['STATE', 'REGION', 'PROVINCE'],
+      MUNICIPALITY: ['DISTRICT', 'COUNTY'],
+      RURAL_MUNICIPALITY: ['DISTRICT', 'COUNTY'],
+      METROPOLITAN_CITY: ['DISTRICT', 'COUNTY'],
+      SUB_METROPOLITAN_CITY: ['DISTRICT', 'COUNTY'],
+      WARD: ['MUNICIPALITY', 'RURAL_MUNICIPALITY', 'METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY'],
+    };
+    const expected = allowedParents[childLevel];
+    if (expected && !expected.includes(parentLevel)) {
+      throw new BadRequestException(`${childLevel} must be nested under ${expected.join(' or ')}, not ${parentLevel}`);
+    }
+  }
 
   async listCountryProfiles(includeUnpublished = false, countryEntityId?: string) {
     const filter: Record<string, unknown> = {};
