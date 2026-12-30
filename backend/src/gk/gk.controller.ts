@@ -16,6 +16,8 @@ import { CalculateGkComparisonDto, CreateGkComparisonDefinitionDto, QueryGkCompa
 import { GkQuestionGenerationService } from './gk-question-generation.service.js';
 import { GenerateQuestionsFromComparisonDto } from './dto/gk-question-generation.dto.js';
 import { CreateGkQuestionTemplateDto } from './dto/gk-question-template.dto.js';
+import { GkCountryDataService } from './gk-country-data.service.js';
+import { CreateGkCountryProfileDto, CreateGkCountryLanguageRelationDto, CreateGkCountryCurrencyRelationDto, CreateGkOrganizationMembershipDto } from './dto/gk-country-data.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -29,7 +31,7 @@ const gkReaderRoles = [
 @Controller('gk')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class GkController {
-  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService, private readonly questionGeneration: GkQuestionGenerationService) {}
+  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService, private readonly questionGeneration: GkQuestionGenerationService, private readonly countryData: GkCountryDataService) {}
 
   @Get('categories')
   @Roles(...gkReaderRoles)
@@ -107,6 +109,78 @@ export class GkController {
   @Roles(...gkReaderRoles)
   comparisonSnapshots(@Query() query: QueryGkComparisonSnapshotsDto, @CurrentUser('role') role: UserRole) {
     return this.comparisons.listSnapshots(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Get('country-profiles')
+  @Roles(...gkReaderRoles)
+  countryProfiles(@Query('countryEntityId') countryEntityId: string, @CurrentUser('role') role: UserRole) {
+    return this.countryData.listCountryProfiles(role === UserRole.PLATFORM_ADMIN, countryEntityId);
+  }
+
+  @Post('country-profiles')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createCountryProfile(@Body() dto: CreateGkCountryProfileDto, @CurrentUser('userId') userId: string) {
+    return this.countryData.createCountryProfile(dto, userId);
+  }
+
+  @Patch('country-profiles/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewCountryProfile(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
+    return this.countryData.reviewCountryProfile(id, dto, reviewerId);
+  }
+
+  @Get('country-language-relations')
+  @Roles(...gkReaderRoles)
+  countryLanguageRelations(@Query('countryEntityId') countryEntityId: string, @CurrentUser('role') role: UserRole) {
+    return this.countryData.listCountryLanguageRelations(role === UserRole.PLATFORM_ADMIN, countryEntityId);
+  }
+
+  @Post('country-language-relations')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createCountryLanguageRelation(@Body() dto: CreateGkCountryLanguageRelationDto, @CurrentUser('userId') userId: string) {
+    return this.countryData.createCountryLanguageRelation(dto, userId);
+  }
+
+  @Patch('country-language-relations/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewCountryLanguageRelation(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
+    return this.countryData.reviewCountryLanguageRelation(id, dto, reviewerId);
+  }
+
+  @Get('country-currency-relations')
+  @Roles(...gkReaderRoles)
+  countryCurrencyRelations(@Query('countryEntityId') countryEntityId: string, @CurrentUser('role') role: UserRole) {
+    return this.countryData.listCountryCurrencyRelations(role === UserRole.PLATFORM_ADMIN, countryEntityId);
+  }
+
+  @Post('country-currency-relations')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createCountryCurrencyRelation(@Body() dto: CreateGkCountryCurrencyRelationDto, @CurrentUser('userId') userId: string) {
+    return this.countryData.createCountryCurrencyRelation(dto, userId);
+  }
+
+  @Patch('country-currency-relations/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewCountryCurrencyRelation(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
+    return this.countryData.reviewCountryCurrencyRelation(id, dto, reviewerId);
+  }
+
+  @Get('organization-memberships')
+  @Roles(...gkReaderRoles)
+  organizationMemberships(@Query('organizationEntityId') organizationEntityId: string, @CurrentUser('role') role: UserRole) {
+    return this.countryData.listOrganizationMemberships(role === UserRole.PLATFORM_ADMIN, organizationEntityId);
+  }
+
+  @Post('organization-memberships')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createOrganizationMembership(@Body() dto: CreateGkOrganizationMembershipDto, @CurrentUser('userId') userId: string) {
+    return this.countryData.createOrganizationMembership(dto, userId);
+  }
+
+  @Patch('organization-memberships/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewOrganizationMembership(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
+    return this.countryData.reviewOrganizationMembership(id, dto, reviewerId);
   }
 
   @Get('question-templates')
