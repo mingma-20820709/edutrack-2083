@@ -294,6 +294,7 @@ export class GkQuestionGenerationService {
           sourceName: firstSource?.name || 'Verified GK comparison sources',
           sourceUrl: firstSource?.url, sourcePublishedAt: firstSource?.publishedAt,
           createdBy: new Types.ObjectId(userId), seedSource: `comparison:${snapshot.comparisonCode}`,
+          comparisonSnapshotId: snapshot._id,
           generationKey: `comparison:${snapshot._id}:template:${template._id}:category:${category._id}:subcategory:${dto.subcategoryId || 'none'}:topic:${dto.topicId || 'none'}:entity:${target.entityId}`,
           tags: ['comparison', snapshot.comparisonCode.toLowerCase(), snapshot.scope.toLowerCase()],
         });
