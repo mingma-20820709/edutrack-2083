@@ -181,6 +181,6 @@ Comparison-based MCQ generation is implemented behind the Platform Admin endpoin
 
 - `gk_notes` remains the current published/draft note document. Each successful create or content update also writes a separate immutable `gk_note_revisions` record.
 - A revision stores the note ID, monotonically increasing content version, action (`created` or `updated`), editor ID, timestamp and a snapshot of bilingual note content, ordered sections, scope and all linked reference IDs.
-- A unique `(noteId, contentVersion)` index prevents duplicate versions. Revision fields and the snapshot are immutable; there is no update/delete API for revision records.
+- A unique `(noteId, contentVersion)` index prevents duplicate versions. Revision fields and the snapshot are immutable; there is no update/delete API for revision records. The current note schema also enables optimistic concurrency so simultaneous edits cannot silently overwrite one another.
 - `GET /api/gk/notes/:id/revisions` is Platform Admin only. The reader returns newest versions first and reports the current note version. School readers only receive the current published and verified note.
 - Content edits still reset the current note to `draft/needs_review`; publishing/rejection state changes do not rewrite the content snapshot.
