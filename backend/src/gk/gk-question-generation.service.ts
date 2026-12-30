@@ -5,7 +5,7 @@ import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
 import { GkEntity } from './schemas/gk-entity.schema.js';
-import { GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
+import { GkComparisonDefinition, GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
 import { GkQuestionTemplate } from './schemas/gk-question-template.schema.js';
 import { GkQuestionGenerationJob } from './schemas/gk-question-generation-job.schema.js';
 import { GenerateQuestionsFromComparisonDto } from './dto/gk-question-generation.dto.js';
@@ -15,6 +15,7 @@ import { CreateGkQuestionTemplateDto } from './dto/gk-question-template.dto.js';
 export class GkQuestionGenerationService {
   constructor(
     @InjectModel(GkComparisonSnapshot.name) private readonly snapshotModel: Model<GkComparisonSnapshot>,
+    @InjectModel(GkComparisonDefinition.name) private readonly definitionModel: Model<GkComparisonDefinition>,
     @InjectModel(GkQuestionTemplate.name) private readonly templateModel: Model<GkQuestionTemplate>,
     @InjectModel(GkQuestionGenerationJob.name) private readonly jobModel: Model<GkQuestionGenerationJob>,
     @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
@@ -38,8 +39,7 @@ export class GkQuestionGenerationService {
       throw new BadRequestException('A template needs at least one scope, entity type and difficulty');
     }
     if (dto.comparisonDefinitionId) {
-      const definitionExists = await this.snapshotModel.db.model('GkComparisonDefinition')
-        .exists({ _id: new Types.ObjectId(dto.comparisonDefinitionId), isActive: true });
+      const definitionExists = await this.definitionModel.exists({ _id: new Types.ObjectId(dto.comparisonDefinitionId), isActive: true });
       if (!definitionExists) throw new NotFoundException('Active comparison definition not found');
     }
     return new this.templateModel({
