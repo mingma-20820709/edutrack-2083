@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getImportReadiness, hasVersionAwareReference, withInheritedCurriculumVersion } from './cdc-master.audit-utils.js';
+import { getImportReadiness, getSourceProvenanceReadiness, hasVersionAwareReference, withInheritedCurriculumVersion } from './cdc-master.audit-utils.js';
 
 describe('CDC master audit utilities', () => {
   describe('hasVersionAwareReference', () => {
@@ -114,4 +114,49 @@ describe('CDC master audit utilities', () => {
       ).toBe(false);
     });
   });
+  describe('getSourceProvenanceReadiness', () => {
+    it('accepts dataset and record sources only when all are registered and verified', () => {
+      expect(getSourceProvenanceReadiness({
+        datasetSourceCodes: ['CDC-PDF-1'],
+        referencedSourceCodes: ['CDC-PDF-1'],
+        registeredSources: [{ code: 'CDC-PDF-1', verificationStatus: 'verified' }],
+      })).toEqual({
+        provenanceEligible: true,
+        missingFromRegister: [],
+        nonVerifiedRegisteredSources: [],
+      });
+    });
+
+    it('blocks unregistered source codes', () => {
+      const result = getSourceProvenanceReadiness({
+        datasetSourceCodes: ['CDC-PDF-1'],
+        referencedSourceCodes: ['CDC-PDF-1', 'CDC-UNKNOWN'],
+        registeredSources: [{ code: 'CDC-PDF-1', verificationStatus: 'verified' }],
+      });
+      expect(result.provenanceEligible).toBe(false);
+      expect(result.missingFromRegister).toEqual(['CDC-UNKNOWN']);
+    });
+
+    it('blocks catalogue-only and review-needed source metadata', () => {
+      const result = getSourceProvenanceReadiness({
+        datasetSourceCodes: ['CDC-CATALOG', 'CDC-REVIEW'],
+        referencedSourceCodes: ['CDC-CATALOG', 'CDC-REVIEW'],
+        registeredSources: [
+          { code: 'CDC-CATALOG', verificationStatus: 'catalog_verified' },
+          { code: 'CDC-REVIEW', verificationStatus: 'needs_review' },
+        ],
+      });
+      expect(result.provenanceEligible).toBe(false);
+      expect(result.nonVerifiedRegisteredSources).toEqual(['CDC-CATALOG', 'CDC-REVIEW']);
+    });
+
+    it('requires at least one source code', () => {
+      expect(getSourceProvenanceReadiness({
+        datasetSourceCodes: [],
+        referencedSourceCodes: [],
+        registeredSources: [],
+      }).provenanceEligible).toBe(false);
+    });
+  });
+
 });
