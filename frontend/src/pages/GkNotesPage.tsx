@@ -6,7 +6,7 @@ import api from '../lib/api';
 import { useAuth } from '../lib/useAuth';
 
 type Note = {
-  _id: string; title: string; titleNepali?: string; slug: string; summary: string;
+  _id: string; title: string; titleNepali?: string; slug: string; summary: string; summaryNepali?: string;
   knowledgeScope: 'NEPAL' | 'WORLD' | 'IQ'; publicationStatus: string; verificationStatus: string;
   categoryIds: string[]; entityIds: string[]; knowledgeRecordIds: string[];
 };
@@ -72,18 +72,24 @@ export function GkNotesPage() {
     }
     setSaving(true);
     try {
-      await api.post('/gk/notes', {
+      const payload = {
         ...form, title: form.title.trim(), slug: form.slug.trim().toLowerCase().replace(/\s+/g, '-'),
         summary: form.summary.trim(), sections: [],
-      });
-      notifications.show({ title: 'GK Note created', message: 'It is saved as a draft and needs Platform Admin review.', color: 'green' });
+      };
+      if (editingId) {
+        await api.patch(`/gk/notes/${editingId}`, payload);
+        notifications.show({ title: 'GK Note updated', message: 'The note returned to draft and needs review again.', color: 'green' });
+      } else {
+        await api.post('/gk/notes', payload);
+        notifications.show({ title: 'GK Note created', message: 'It is saved as a draft and needs Platform Admin review.', color: 'green' });
+      }
       setOpened(false);
       setEditingId(null);
       setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [] });
       await load();
     } catch (error: any) {
       const message = error?.response?.data?.message;
-      notifications.show({ title: 'Could not create GK Note', message: Array.isArray(message) ? message.join(', ') : message || 'Check the linked references.', color: 'red' });
+      notifications.show({ title: editingId ? 'Could not update GK Note' : 'Could not create GK Note', message: Array.isArray(message) ? message.join(', ') : message || 'Check the linked references.', color: 'red' });
     } finally {
       setSaving(false);
     }
@@ -137,7 +143,7 @@ export function GkNotesPage() {
                       setEditingId(note._id);
                       setForm({
                         title: note.title, titleNepali: note.titleNepali || '', slug: note.slug,
-                        summary: note.summary, summaryNepali: '', knowledgeScope: note.knowledgeScope,
+                        summary: note.summary, summaryNepali: note.summaryNepali || '', knowledgeScope: note.knowledgeScope,
                         categoryIds: note.categoryIds || [], entityIds: note.entityIds || [],
                         knowledgeRecordIds: note.knowledgeRecordIds || [],
                       });
