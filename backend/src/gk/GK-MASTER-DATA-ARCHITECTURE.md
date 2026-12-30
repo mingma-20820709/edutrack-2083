@@ -184,3 +184,11 @@ Comparison-based MCQ generation is implemented behind the Platform Admin endpoin
 - A unique `(noteId, contentVersion)` index prevents duplicate versions. Revision fields and the snapshot are immutable; there is no update/delete API for revision records. The current note schema also enables optimistic concurrency so simultaneous edits cannot silently overwrite one another.
 - `GET /api/gk/notes/:id/revisions` is Platform Admin only. The reader returns newest versions first and reports the current note version. School readers only receive the current published and verified note.
 - Content edits still reset the current note to `draft/needs_review`; publishing/rejection state changes do not rewrite the content snapshot.
+
+
+## GK Notes bidirectional discovery
+
+- GK Notes keeps direct links to taxonomy categories, canonical entities, knowledge records, source registry records, geographic/community profiles, comparison snapshots and GK questions.
+- `GET /api/gk/notes` supports backlink filters for each linked resource ID. Platform Admin can inspect all editorial states; school readers only receive published and verified notes.
+- The GK question bank exposes related notes from each question. The comparison workspace exposes related notes from each ranking snapshot. Knowledge-record and master-reference workspaces also expose related notes from their linked records.
+- The country reference page exposes related notes for the selected country. These entry points use the same backlink API rather than maintaining duplicate relationship collections.
