@@ -77,6 +77,58 @@ describe('GkComparisonService', () => {
     expect(snapshot.rankedEntities.every((item: any) => item.knowledgeRecordIds.length === 1)).toBe(true);
   });
 
+  it('deduplicates corroborating measurements for the same entity while retaining all fact references', async () => {
+    const firstEntity = new Types.ObjectId();
+    const secondEntity = new Types.ObjectId();
+    const definitionId = new Types.ObjectId();
+    definitionModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue({
+      _id: definitionId, isActive: true, allowedScopes: ['WORLD'], knowledgeScopes: ['WORLD'],
+      applicableEntityTypes: ['COUNTRY'], minimumComparableEntities: 2, metric: 'AREA',
+      direction: 'DESCENDING', requireSameMeasurementContext: true,
+    }) });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([{ _id: firstEntity }, { _id: secondEntity }]) }),
+    });
+    const firstRecord = new Types.ObjectId();
+    const corroboratingRecord = new Types.ObjectId();
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([
+        { _id: firstRecord, subjectEntityId: firstEntity, measurement: { value: 100, unit: 'km2', measurementContext: 'land area' }, sources: [{ url: 'https://example.org/1' }] },
+        { _id: corroboratingRecord, subjectEntityId: firstEntity, measurement: { value: 100, unit: 'km2', measurementContext: 'land area' }, sources: [{ url: 'https://example.org/2' }] },
+        { _id: new Types.ObjectId(), subjectEntityId: secondEntity, measurement: { value: 50, unit: 'km2', measurementContext: 'land area' }, sources: [{ url: 'https://example.org/3' }] },
+      ]) }),
+    });
+
+    const snapshot = await service.calculateSnapshot({ comparisonDefinitionId: String(definitionId), scope: 'WORLD' });
+
+    expect(snapshot.rankedEntities).toHaveLength(2);
+    expect(snapshot.rankedEntities[0].knowledgeRecordIds).toHaveLength(2);
+  });
+
+  it('rejects conflicting measurements for one entity when measuredAt cannot resolve them', async () => {
+    const firstEntity = new Types.ObjectId();
+    const secondEntity = new Types.ObjectId();
+    const definitionId = new Types.ObjectId();
+    definitionModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue({
+      _id: definitionId, isActive: true, allowedScopes: ['WORLD'], knowledgeScopes: ['WORLD'],
+      applicableEntityTypes: ['COUNTRY'], minimumComparableEntities: 2, metric: 'AREA',
+      direction: 'DESCENDING', requireSameMeasurementContext: true,
+    }) });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([{ _id: firstEntity }, { _id: secondEntity }]) }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([
+        { _id: new Types.ObjectId(), subjectEntityId: firstEntity, measurement: { value: 100, unit: 'km2', measurementContext: 'land area' }, sources: [{ url: 'https://example.org/1' }] },
+        { _id: new Types.ObjectId(), subjectEntityId: firstEntity, measurement: { value: 90, unit: 'km2', measurementContext: 'land area' }, sources: [{ url: 'https://example.org/2' }] },
+        { _id: new Types.ObjectId(), subjectEntityId: secondEntity, measurement: { value: 50, unit: 'km2', measurementContext: 'land area' }, sources: [{ url: 'https://example.org/3' }] },
+      ]) }),
+    });
+
+    await expect(service.calculateSnapshot({ comparisonDefinitionId: String(definitionId), scope: 'WORLD' }))
+      .rejects.toThrow(/need measuredAt dates/);
+  });
+
   it('refuses to publish a snapshot when any ranked entity is no longer verified and published', async () => {
     const entityId = new Types.ObjectId();
     const recordId = new Types.ObjectId();
