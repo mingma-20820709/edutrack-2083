@@ -17,7 +17,7 @@ import { GkQuestionGenerationService } from './gk-question-generation.service.js
 import { GenerateQuestionsFromComparisonDto } from './dto/gk-question-generation.dto.js';
 import { CreateGkQuestionTemplateDto } from './dto/gk-question-template.dto.js';
 import { GkCountryDataService } from './gk-country-data.service.js';
-import { CreateGkCountryProfileDto, CreateGkCountryLanguageRelationDto, CreateGkCountryCurrencyRelationDto, CreateGkOrganizationMembershipDto } from './dto/gk-country-data.dto.js';
+import { CreateGkCountryProfileDto, CreateGkCountryLanguageRelationDto, CreateGkCountryCurrencyRelationDto, CreateGkOrganizationMembershipDto, CreateGkAdministrativeAreaProfileDto } from './dto/gk-country-data.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -109,6 +109,28 @@ export class GkController {
   @Roles(...gkReaderRoles)
   comparisonSnapshots(@Query() query: QueryGkComparisonSnapshotsDto, @CurrentUser('role') role: UserRole) {
     return this.comparisons.listSnapshots(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Get('administrative-area-profiles')
+  @Roles(...gkReaderRoles)
+  administrativeAreaProfiles(
+    @Query('countryEntityId') countryEntityId: string,
+    @Query('administrativeLevel') administrativeLevel: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.countryData.listAdministrativeAreaProfiles(role === UserRole.PLATFORM_ADMIN, countryEntityId, administrativeLevel);
+  }
+
+  @Post('administrative-area-profiles')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createAdministrativeAreaProfile(@Body() dto: CreateGkAdministrativeAreaProfileDto, @CurrentUser('userId') userId: string) {
+    return this.countryData.createAdministrativeAreaProfile(dto, userId);
+  }
+
+  @Patch('administrative-area-profiles/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewAdministrativeAreaProfile(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
+    return this.countryData.reviewAdministrativeAreaProfile(id, dto, reviewerId);
   }
 
   @Get('country-profiles')
