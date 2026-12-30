@@ -1,0 +1,211 @@
+import mongoose, { Types } from 'mongoose';
+
+type Scope = 'NEPAL';
+type Attribute = {
+  key: string;
+  valueType: 'TEXT' | 'NUMBER' | 'DATE' | 'YEAR';
+  semanticType?: 'TEXT' | 'NUMBER' | 'DATE' | 'YEAR' | 'PROVINCE';
+  textValue?: string;
+  numberValue?: number;
+  dateValue?: Date;
+};
+type Fact = {
+  knowledgeScope: Scope;
+  categorySlug: string;
+  subcategorySlug: string;
+  recordType: string;
+  title: string;
+  description: string;
+  attributes: Attribute[];
+  source: { name: string; url: string; publishedAt?: Date; locator: string };
+  tags: string[];
+};
+
+// First curated Nepal batch. These are candidate facts only: every record is
+// deliberately inserted as pending/unverified for Platform Admin review.
+const BATCH = 'nepal-facts-batch-01';
+const facts: Fact[] = [
+  {
+    knowledgeScope: 'NEPAL', categorySlug: 'nepal-governance', subcategorySlug: 'constitution',
+    recordType: 'CONSTITUTIONAL_PROVISION',
+    title: 'Constitution of Nepal: three levels of government (Article 56(1))',
+    description: 'Article 56(1) describes the state structure of Nepal as the Federation, State and Local level.',
+    attributes: [
+      { key: 'GOVERNMENT_LEVELS', valueType: 'TEXT', semanticType: 'TEXT', textValue: 'Federation, State and Local level' },
+      { key: 'NUMBER_OF_LEVELS', valueType: 'NUMBER', semanticType: 'NUMBER', numberValue: 3 },
+    ],
+    source: { name: 'Nepal Law Commission — Constitution of Nepal', url: 'https://lawcommission.gov.np/content/13437/nepal-s-constitution/', locator: 'Article 56(1)' },
+    tags: ['constitution', 'federalism', 'government-structure'],
+  },
+  {
+    knowledgeScope: 'NEPAL', categorySlug: 'nepal-geography', subcategorySlug: 'provinces-districts',
+    recordType: 'CENSUS_STATISTIC',
+    title: 'Nepal population in the 2021 National Population and Housing Census',
+    description: 'The National Statistics Office reports a total population of 29,164,578 on the census day in 2021.',
+    attributes: [
+      { key: 'POPULATION', valueType: 'NUMBER', semanticType: 'NUMBER', numberValue: 29164578 },
+      { key: 'CENSUS_DAY', valueType: 'DATE', semanticType: 'DATE', dateValue: new Date('2021-11-25T00:00:00.000Z') },
+    ],
+    source: { name: 'National Statistics Office — National Population and Housing Census 2021, National Report', url: 'https://censusnepal.cbs.gov.np/results/files/national/census_National_Report%20_final.pdf', locator: 'National Report; national population total; census day 25 November 2021' },
+    tags: ['census', 'population', '2021'],
+  },
+  ...[
+    ['Koshi', 4961412],
+    ['Madhesh', 6114600],
+    ['Bagmati', 6116866],
+    ['Gandaki', 2466427],
+    ['Lumbini', 5122078],
+    ['Karnali', 1688412],
+    ['Sudurpaschim', 2694783],
+  ].map(([province, population]) => ({
+    knowledgeScope: 'NEPAL' as const,
+    categorySlug: 'nepal-geography',
+    subcategorySlug: 'provinces-districts',
+    recordType: 'PROVINCE_CENSUS_STATISTIC',
+    title: `${province} Province population (2021 census)`,
+    description: `Population of ${province} Province reported in the 2021 National Population and Housing Census.`,
+    attributes: [
+      { key: 'PROVINCE', valueType: 'TEXT' as const, semanticType: 'PROVINCE' as const, textValue: province as string },
+      { key: 'POPULATION', valueType: 'NUMBER' as const, semanticType: 'NUMBER' as const, numberValue: population as number },
+      { key: 'CENSUS_DAY', valueType: 'DATE' as const, semanticType: 'DATE' as const, dateValue: new Date('2021-11-25T00:00:00.000Z') },
+    ],
+    source: {
+      name: 'National Statistics Office — Population Composition of Nepal',
+      url: 'https://censusnepal.cbs.gov.np/results/files/result-folder/Final_Population_compostion_12_2.pdf',
+      publishedAt: new Date('2024-01-01T00:00:00.000Z'),
+      locator: 'Table 3.3, provincial population, 2021 census',
+    },
+    tags: ['census', 'population', 'province', '2021'],
+  })),
+  {
+    knowledgeScope: 'NEPAL', categorySlug: 'nepal-geography', subcategorySlug: 'national-parks-conservation',
+    recordType: 'NATIONAL_PARK',
+    title: 'Sagarmatha National Park establishment date',
+    description: 'The Sagarmatha National Park Office records the park establishment date as 19 July 1976.',
+    attributes: [
+      { key: 'ESTABLISHED_DATE', valueType: 'DATE', semanticType: 'DATE', dateValue: new Date('1976-07-19T00:00:00.000Z') },
+    ],
+    source: { name: 'Sagarmatha National Park Office — Establishment', url: 'https://www.snp.gov.np/establishment', locator: 'Establishment date stated on the official park page' },
+    tags: ['national-park', 'sagarmatha', 'establishment'],
+  },
+  {
+    knowledgeScope: 'NEPAL', categorySlug: 'nepal-culture-heritage', subcategorySlug: 'unesco-heritage-nepal',
+    recordType: 'WORLD_HERITAGE_PROPERTY',
+    title: 'Sagarmatha National Park UNESCO inscription year',
+    description: 'UNESCO lists Sagarmatha National Park as inscribed on the World Heritage List in 1979.',
+    attributes: [
+      { key: 'INSCRIPTION_YEAR', valueType: 'YEAR', semanticType: 'YEAR', numberValue: 1979 },
+    ],
+    source: { name: 'UNESCO World Heritage Centre — Sagarmatha National Park', url: 'https://whc.unesco.org/en/list/120/', locator: 'World Heritage List entry; date of inscription' },
+    tags: ['unesco', 'world-heritage', 'sagarmatha'],
+  },
+];
+
+function parseMode(): '--dry-run' | '--apply' {
+  const args = process.argv.slice(2);
+  if (args.length !== 1 || !['--dry-run', '--apply'].includes(args[0])) {
+    throw new Error('Usage: npm run seed:gk-nepal-facts -- --dry-run | --apply');
+  }
+  return args[0] as '--dry-run' | '--apply';
+}
+
+function normalize(value: string): string {
+  return value.normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+}
+
+async function main() {
+  const mode = parseMode();
+  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
+  await mongoose.connect(process.env.MONGODB_URI);
+  const db = mongoose.connection.db;
+  if (!db) throw new Error('Database connection was not established.');
+
+  const categories = db.collection('gk_categories');
+  const records = db.collection('gk_knowledge_records');
+  const requiredSlugs = [...new Set(facts.flatMap((fact) => [fact.categorySlug, fact.subcategorySlug]))];
+  const taxonomyRows = await categories.find({
+    scope: 'global',
+    slug: { $in: requiredSlugs },
+    isActive: true,
+  }, { projection: { _id: 1, slug: 1, parentId: 1, knowledgeScope: 1 } }).toArray();
+  const taxonomyBySlug = new Map(taxonomyRows.map((row) => [row.slug, row]));
+  const unresolved: string[] = [];
+  for (const fact of facts) {
+    const category = taxonomyBySlug.get(fact.categorySlug);
+    const subcategory = taxonomyBySlug.get(fact.subcategorySlug);
+    if (!category || category.parentId !== null || category.knowledgeScope !== fact.knowledgeScope) {
+      unresolved.push(`root:${fact.categorySlug}`);
+    }
+    if (!subcategory || !category || String(subcategory.parentId) !== String(category._id) ||
+        subcategory.knowledgeScope !== fact.knowledgeScope) {
+      unresolved.push(`subcategory:${fact.subcategorySlug} (parent must be ${fact.categorySlug})`);
+    }
+  }
+  if (unresolved.length) {
+    throw new Error(`Taxonomy resolution failed; run/review the taxonomy seed first: ${[...new Set(unresolved)].join(', ')}`);
+  }
+
+  const categoryIds = [...new Set(facts.map((fact) => String(taxonomyBySlug.get(fact.categorySlug)!._id)))].map((id) => new Types.ObjectId(id));
+  const existing = await records.find({
+    scope: 'global',
+    categoryId: { $in: categoryIds },
+    knowledgeScope: 'NEPAL',
+    seedSource: BATCH,
+  }, { projection: { categoryId: 1, recordType: 1, title: 1, _id: 1 } }).toArray();
+  const existingKeys = new Set(existing.map((row) =>
+    [String(row.categoryId), String(row.recordType).toUpperCase(), normalize(String(row.title))].join('|')));
+
+  const planned = facts.map((fact) => {
+    const category = taxonomyBySlug.get(fact.categorySlug)!;
+    const subcategory = taxonomyBySlug.get(fact.subcategorySlug)!;
+    const key = [String(category._id), fact.recordType, normalize(fact.title)].join('|');
+    return { fact, category, subcategory, duplicate: existingKeys.has(key) };
+  });
+  const ready = planned.filter((item) => !item.duplicate);
+  const now = new Date();
+  console.log(JSON.stringify({
+    mode: mode === '--apply' ? 'apply' : 'dry-run',
+    batch: BATCH,
+    taxonomy: { resolvedSlugs: requiredSlugs.length, unresolved: 0 },
+    totalFacts: facts.length,
+    readyToInsert: ready.length,
+    existingBatchDuplicates: planned.length - ready.length,
+    records: planned.map(({ fact, duplicate }) => ({ title: fact.title, category: fact.categorySlug, subcategory: fact.subcategorySlug, outcome: duplicate ? 'skip-existing-batch-record' : 'ready' })),
+    safety: 'No existing records are updated or deleted. All inserted records are pending and unverified. No questions are generated.',
+  }, null, 2));
+
+  if (mode === '--apply' && ready.length) {
+    const documents = ready.map(({ fact, category, subcategory }) => ({
+      scope: 'global',
+      knowledgeScope: fact.knowledgeScope,
+      categoryId: category._id,
+      subcategoryId: subcategory._id,
+      recordType: fact.recordType,
+      title: fact.title,
+      description: fact.description,
+      aliases: [],
+      attributes: fact.attributes,
+      relationships: [],
+      sources: [fact.source],
+      verificationStatus: 'unverified',
+      status: 'pending',
+      tags: fact.tags,
+      seedSource: BATCH,
+      createdAt: now,
+      updatedAt: now,
+    }));
+    const result = await records.insertMany(documents, { ordered: true });
+    console.log(`Inserted ${result.insertedCount} pending/unverified Nepal knowledge records.`);
+  } else if (mode === '--apply') {
+    console.log('No new records to insert; batch is already present.');
+  } else {
+    console.log('Dry-run only. No database writes were made.');
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error('GK Nepal facts seed failed:', error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+}).finally(async () => {
+  await mongoose.disconnect();
+});
