@@ -107,6 +107,10 @@ export function PlatformGkComparisonsPage() {
   const eligibleGenerationCategories = rootCategories.filter((item) => selectedTemplate?.knowledgeScopes.includes(item.knowledgeScope || ''));
   const eligibleGenerationSubcategories = subcategories.filter((item) => selectedTemplate?.knowledgeScopes.includes(item.knowledgeScope || ''));
   const scopeEntityType: Record<string, string> = { CONTINENT: 'CONTINENT', COUNTRY: 'COUNTRY', ADMINISTRATIVE_AREA: 'ADMINISTRATIVE_AREA', SOLAR_SYSTEM: 'STAR' };
+  const selectedDefinition = definitions.find((item) => item._id === snapshotForm.comparisonDefinitionId);
+  const eligibleSnapshotScopes = selectedDefinition
+    ? scopes.filter((scope) => selectedDefinition.allowedScopes.includes(scope))
+    : scopes;
   const scopeEntityOptions = entityOptions(scopeEntityType[snapshotForm.scope] || '');
 
   const createDefinition = async () => {
@@ -308,8 +312,11 @@ export function PlatformGkComparisonsPage() {
 
       <Modal opened={snapshotOpened} onClose={() => setSnapshotOpened(false)} title="Calculate ranking snapshot" centered>
         <Stack gap="sm">
-          <Select label="Comparison definition" searchable data={definitions.map((item) => ({ value: item._id, label: `${item.comparisonCode} · ${item.name}` }))} value={snapshotForm.comparisonDefinitionId} onChange={(v) => setSnapshotForm((x) => ({ ...x, comparisonDefinitionId: v || '' }))} required />
-          <Select label="Scope" data={scopes} value={snapshotForm.scope} onChange={(v) => setSnapshotForm((x) => ({ ...x, scope: v || 'WORLD', scopeEntityId: '' }))} />
+          <Select label="Comparison definition" searchable data={definitions.map((item) => ({ value: item._id, label: `${item.comparisonCode} · ${item.name}` }))} value={snapshotForm.comparisonDefinitionId} onChange={(v) => {
+            const nextDefinition = definitions.find((item) => item._id === v);
+            setSnapshotForm((x) => ({ ...x, comparisonDefinitionId: v || '', scope: nextDefinition?.allowedScopes[0] || 'WORLD', scopeEntityId: '' }));
+          }} required />
+          <Select label="Scope" data={eligibleSnapshotScopes} value={snapshotForm.scope} onChange={(v) => setSnapshotForm((x) => ({ ...x, scope: v || 'WORLD', scopeEntityId: '' }))} />
           {scopeEntityType[snapshotForm.scope] && <Select label="Scope entity" searchable data={scopeEntityOptions} value={snapshotForm.scopeEntityId} onChange={(v) => setSnapshotForm((x) => ({ ...x, scopeEntityId: v || '' }))} required />}
           <TextInput type="date" label="Reference date" value={snapshotForm.referenceDate} onChange={(e) => setSnapshotForm((x) => ({ ...x, referenceDate: e.currentTarget.value }))} />
           <Text size="xs" c="dimmed">Calculation only uses approved, verified, source-backed and date-valid facts. The resulting snapshot remains pending until reviewed.</Text>
