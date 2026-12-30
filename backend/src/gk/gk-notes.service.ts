@@ -55,6 +55,7 @@ export class GkNotesService {
   async create(dto: CreateGkNoteDto, userId: string) {
     const refs = this.normalizeReferences(dto);
     await this.assertReferencesExist(refs);
+    await this.assertTaxonomyAndFactScope(refs, dto.knowledgeScope);
     const note = new this.noteModel({
       ...dto,
       slug: dto.slug.trim().toLowerCase().replace(/\s+/g, '-'),
@@ -78,6 +79,7 @@ export class GkNotesService {
     } else {
       const refs = this.normalizeReferences(note as any);
       await this.assertReferencesExist(refs);
+      await this.assertTaxonomyAndFactScope(refs, note.knowledgeScope);
       await this.assertPublishableReferences(refs);
       if (!note.summary?.trim() || (!note.sections?.length && !note.summary?.trim())) {
         throw new BadRequestException('A GK Note needs educational content before publication');
@@ -117,6 +119,28 @@ export class GkNotesService {
       if (!ids.length) continue;
       const count = await model.countDocuments({ _id: { $in: ids } });
       if (count !== ids.length) throw new BadRequestException('One or more linked GK knowledge references do not exist');
+    }
+  }
+
+  private async assertTaxonomyAndFactScope(
+    refs: Record<string, Types.ObjectId[]>,
+    knowledgeScope: 'NEPAL' | 'WORLD' | 'IQ',
+  ) {
+    if (refs.categoryIds.length) {
+      const categories = await this.categoryModel.find({
+        _id: { $in: refs.categoryIds }, scope: 'global', knowledgeScope, isActive: true,
+      }).select('_id').lean();
+      if (categories.length !== refs.categoryIds.length) {
+        throw new BadRequestException('Every linked taxonomy category must be active and belong to the note knowledge scope');
+      }
+    }
+    if (refs.knowledgeRecordIds.length) {
+      const records = await this.knowledgeModel.find({
+        _id: { $in: refs.knowledgeRecordIds }, scope: 'global', knowledgeScope,
+      }).select('_id').lean();
+      if (records.length !== refs.knowledgeRecordIds.length) {
+        throw new BadRequestException('Every linked knowledge record must belong to the note knowledge scope');
+      }
     }
   }
 
