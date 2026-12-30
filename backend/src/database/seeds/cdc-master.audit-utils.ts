@@ -9,6 +9,7 @@ export type ImportReadinessInput = {
   recordVerificationStatus: Record<string, number>;
   sourceRecordsHaveCodes: boolean;
   hasValidationErrors: boolean;
+  hasSourceProvenanceErrors?: boolean;
 };
 
 export type ImportReadiness = {
@@ -50,6 +51,43 @@ export function getImportReadiness(input: ImportReadinessInput): ImportReadiness
   if (!allRecordsVerified) blockedReasons.push('one or more records are not verified (catalog_verified is not content verification)');
   if (!input.sourceRecordsHaveCodes) blockedReasons.push('one or more source records lack a code');
   if (input.hasValidationErrors) blockedReasons.push('structural or reference validation errors exist');
+  if (input.hasSourceProvenanceErrors) blockedReasons.push('one or more source records are missing from the verified source register');
 
   return { importerEligible: blockedReasons.length === 0, blockedReasons };
+}
+
+export type RegisteredSource = { code?: string; verificationStatus?: string };
+
+export type SourceProvenanceReadiness = {
+  provenanceEligible: boolean;
+  missingFromRegister: string[];
+  nonVerifiedRegisteredSources: string[];
+};
+
+/**
+ * Import requires every dataset-level and record-level source reference to exist
+ * in the central register and to have document-level verification status verified.
+ * Catalogue metadata alone is not sufficient evidence for curriculum content.
+ */
+export function getSourceProvenanceReadiness(input: {
+  datasetSourceCodes: string[];
+  referencedSourceCodes: string[];
+  registeredSources: RegisteredSource[];
+}): SourceProvenanceReadiness {
+  const register = new Map<string, string | undefined>();
+  for (const source of input.registeredSources) {
+    if (source.code && !register.has(source.code)) register.set(source.code, source.verificationStatus);
+  }
+
+  const allCodes = new Set([...input.datasetSourceCodes, ...input.referencedSourceCodes]);
+  const missingFromRegister = [...allCodes].filter((code) => !register.has(code)).sort();
+  const nonVerifiedRegisteredSources = [...allCodes]
+    .filter((code) => register.has(code) && register.get(code) !== 'verified')
+    .sort();
+
+  return {
+    provenanceEligible: allCodes.size > 0 && missingFromRegister.length === 0 && nonVerifiedRegisteredSources.length === 0,
+    missingFromRegister,
+    nonVerifiedRegisteredSources,
+  };
 }
