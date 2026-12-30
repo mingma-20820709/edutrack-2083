@@ -9,6 +9,7 @@ type Note = {
   _id: string; title: string; titleNepali?: string; slug: string; summary: string; summaryNepali?: string;
   knowledgeScope: 'NEPAL' | 'WORLD' | 'IQ'; publicationStatus: string; verificationStatus: string;
   categoryIds: string[]; entityIds: string[]; knowledgeRecordIds: string[];
+  sections?: Array<{ heading: string; headingNepali?: string; body: string; bodyNepali?: string; order?: number }>;
 };
 type Category = { _id: string; name: string; knowledgeScope?: string; parentId?: string | null };
 type Entity = { _id: string; entityType: string; names: { primary: string; english?: string } };
@@ -44,6 +45,7 @@ export function GkNotesPage() {
     categoryIds: [] as string[], entityIds: [] as string[], knowledgeRecordIds: [] as string[],
     sourceIds: [] as string[], geographicProfileIds: [] as string[], communityProfileIds: [] as string[],
     comparisonSnapshotIds: [] as string[], questionIds: [] as string[],
+    sections: [] as Array<{ heading: string; headingNepali?: string; body: string; bodyNepali?: string; order?: number }>,
   });
 
   const load = useCallback(async () => {
@@ -110,7 +112,8 @@ export function GkNotesPage() {
     try {
       const payload = {
         ...form, title: form.title.trim(), slug: form.slug.trim().toLowerCase().replace(/\s+/g, '-'),
-        summary: form.summary.trim(), sections: [],
+        summary: form.summary.trim(),
+        sections: (form.sections || []).map((section, index) => ({ ...section, order: index })),
       };
       if (editingId) {
         await api.patch(`/gk/notes/${editingId}`, payload);
@@ -121,7 +124,7 @@ export function GkNotesPage() {
       }
       setOpened(false);
       setEditingId(null);
-      setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [], sourceIds: [], geographicProfileIds: [], communityProfileIds: [], comparisonSnapshotIds: [], questionIds: [] });
+      setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [], sourceIds: [], geographicProfileIds: [], communityProfileIds: [], comparisonSnapshotIds: [], questionIds: [], sections: [] });
       await load();
     } catch (error: any) {
       const message = error?.response?.data?.message;
@@ -175,7 +178,7 @@ export function GkNotesPage() {
         <Group>
           <Button variant="light" leftSection={<IconRefresh size={16} />} onClick={() => void load()} loading={loading}>Refresh</Button>
           {isPlatformAdmin && <Button variant="light" color="orange" onClick={() => void auditDependencies()} loading={auditing}>Audit linked data</Button>}
-          {isPlatformAdmin && <Button leftSection={<IconPlus size={16} />} onClick={() => { setEditingId(null); setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [], sourceIds: [], geographicProfileIds: [], communityProfileIds: [], comparisonSnapshotIds: [], questionIds: [] }); setOpened(true); }}>Create note</Button>}
+          {isPlatformAdmin && <Button leftSection={<IconPlus size={16} />} onClick={() => { setEditingId(null); setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [], sourceIds: [], geographicProfileIds: [], communityProfileIds: [], comparisonSnapshotIds: [], questionIds: [], sections: [] }); setOpened(true); }}>Create note</Button>}
         </Group>
       </Group>
       <Group align="end">
@@ -191,6 +194,7 @@ export function GkNotesPage() {
                   <Text fw={600}>{note.title}</Text>
                   {note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>}
                   <Text size="sm">{note.summary}</Text>
+                  {(note as any).sections?.length > 0 && <Text size="xs" c="dimmed">{(note as any).sections.length} learning sections</Text>}
                   <Group gap="xs">
                     <Badge variant="light">{note.knowledgeScope}</Badge>
                     <Badge color={note.publicationStatus === 'published' ? 'green' : note.publicationStatus === 'rejected' ? 'red' : 'yellow'}>{note.publicationStatus}</Badge>
@@ -209,6 +213,7 @@ export function GkNotesPage() {
                         sourceIds: (note as any).sourceIds || [], geographicProfileIds: (note as any).geographicProfileIds || [],
                         communityProfileIds: (note as any).communityProfileIds || [], comparisonSnapshotIds: (note as any).comparisonSnapshotIds || [],
                         questionIds: (note as any).questionIds || [],
+                        sections: (note as any).sections || [],
                       });
                       setOpened(true);
                     }}>Edit</Button>
@@ -233,6 +238,8 @@ export function GkNotesPage() {
           <TextInput label="Slug" value={form.slug} onChange={(event) => setForm((current) => ({ ...current, slug: event.currentTarget.value }))} required />
           <Textarea label="Summary / note content" minRows={5} value={form.summary} onChange={(event) => setForm((current) => ({ ...current, summary: event.currentTarget.value }))} required />
           <Textarea label="Nepali summary" minRows={3} value={form.summaryNepali} onChange={(event) => setForm((current) => ({ ...current, summaryNepali: event.currentTarget.value }))} />
+          <Group justify="space-between" align="center"><Text fw={600}>Learning content sections</Text><Button size="xs" variant="light" onClick={() => setForm((current) => ({ ...current, sections: [...(current.sections || []), { heading: '', headingNepali: '', body: '', bodyNepali: '', order: current.sections?.length || 0 }] }))}>Add section</Button></Group>
+          {(form.sections || []).map((section, index) => <Card key={index} withBorder padding="sm"><Stack gap="xs"><Group justify="space-between"><Text fw={500} size="sm">Section {index + 1}</Text><Button size="xs" color="red" variant="subtle" onClick={() => setForm((current) => ({ ...current, sections: (current.sections || []).filter((_, itemIndex) => itemIndex !== index) }))}>Remove</Button></Group><TextInput label="Heading" value={section.heading} onChange={(event) => setForm((current) => ({ ...current, sections: (current.sections || []).map((item, itemIndex) => itemIndex === index ? { ...item, heading: event.currentTarget.value } : item) }))} /><TextInput label="शीर्षक (नेपाली)" value={section.headingNepali || ''} onChange={(event) => setForm((current) => ({ ...current, sections: (current.sections || []).map((item, itemIndex) => itemIndex === index ? { ...item, headingNepali: event.currentTarget.value } : item) }))} /><Textarea label="Section content" minRows={3} value={section.body} onChange={(event) => setForm((current) => ({ ...current, sections: (current.sections || []).map((item, itemIndex) => itemIndex === index ? { ...item, body: event.currentTarget.value } : item) }))} /><Textarea label="विवरण (नेपाली)" minRows={3} value={section.bodyNepali || ''} onChange={(event) => setForm((current) => ({ ...current, sections: (current.sections || []).map((item, itemIndex) => itemIndex === index ? { ...item, bodyNepali: event.currentTarget.value } : item) }))} /></Stack></Card>)}
           <MultiSelect label="Taxonomy categories" searchable data={categoryOptions} value={form.categoryIds} onChange={(value) => setForm((current) => ({ ...current, categoryIds: value }))} />
           <MultiSelect label="Canonical entities" searchable data={entityOptions} value={form.entityIds} onChange={(value) => setForm((current) => ({ ...current, entityIds: value }))} />
           <MultiSelect label="Knowledge records / facts" searchable data={factOptions} value={form.knowledgeRecordIds} onChange={(value) => setForm((current) => ({ ...current, knowledgeRecordIds: value }))} />
