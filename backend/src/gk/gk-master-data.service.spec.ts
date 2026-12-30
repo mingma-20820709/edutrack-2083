@@ -3,7 +3,7 @@ import { Types } from 'mongoose';
 import { GkMasterDataService } from './gk-master-data.service.js';
 
 describe('GkMasterDataService', () => {
-  const entityModel: any = { find: vi.fn(), countDocuments: vi.fn(), findById: vi.fn() };
+  const entityModel: any = { find: vi.fn(), findOne: vi.fn(), countDocuments: vi.fn(), findById: vi.fn() };
   const sourceModel: any = { find: vi.fn(), countDocuments: vi.fn() };
   const relationshipModel: any = { find: vi.fn(), countDocuments: vi.fn(), findById: vi.fn() };
   let service: GkMasterDataService;
@@ -93,6 +93,7 @@ describe('GkMasterDataService', () => {
   it('does not approve entities without traceable source references', async () => {
     const entity: any = {
       sourceIds: [],
+      lifecycleStatus: 'active',
       save: vi.fn(),
     };
     entityModel.findById.mockResolvedValue(entity);
