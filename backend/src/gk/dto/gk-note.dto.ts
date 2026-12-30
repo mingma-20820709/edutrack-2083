@@ -31,6 +31,11 @@ export class QueryGkNotesDto {
   @IsOptional() @IsMongoId() categoryId?: string;
   @IsOptional() @IsMongoId() entityId?: string;
   @IsOptional() @IsMongoId() knowledgeRecordId?: string;
+  @IsOptional() @IsMongoId() sourceId?: string;
+  @IsOptional() @IsMongoId() geographicProfileId?: string;
+  @IsOptional() @IsMongoId() communityProfileId?: string;
+  @IsOptional() @IsMongoId() comparisonSnapshotId?: string;
+  @IsOptional() @IsMongoId() questionId?: string;
   @IsOptional() @IsString() search?: string;
   @IsOptional() @Type(() => Number) page = 1;
   @IsOptional() @Type(() => Number) limit = 20;
