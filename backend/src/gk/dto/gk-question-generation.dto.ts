@@ -6,6 +6,8 @@ export class GenerateQuestionsFromComparisonDto {
   @IsMongoId() snapshotId: string;
   @IsMongoId() templateId: string;
   @IsMongoId() categoryId: string;
+  @IsOptional() @IsMongoId() subcategoryId?: string;
+  @IsOptional() @IsMongoId() topicId?: string;
   @IsOptional() @IsEnum(GK_DIFFICULTIES) difficulty?: GkDifficulty;
   @Type(() => Number) @IsInt() @Min(1) @Max(100) requestedCount: number;
 }
