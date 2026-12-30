@@ -20,6 +20,9 @@ describe('GkComparisonService', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    geographicProfileModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
     service = new GkComparisonService(definitionModel, snapshotModel, knowledgeModel, entityModel, relationshipModel, geographicProfileModel, sourceModel);
   });
 
