@@ -53,6 +53,13 @@ describe('GkCountryDataService', () => {
     expect(profile.publicationStatus).toBe('pending');
   });
 
+  it('matches language recognition scope to administrative level', () => {
+    const validate = (service as any).assertLanguageScopeArea.bind(service);
+    expect(() => validate('PROVINCE', 'PROVINCE')).not.toThrow();
+    expect(() => validate('LOCAL', 'RURAL_MUNICIPALITY')).not.toThrow();
+    expect(() => validate('PROVINCE', 'DISTRICT')).toThrow(/appropriate administrative area level/);
+  });
+
   it('enforces valid parent levels in the administrative hierarchy', () => {
     const validate = (service as any).assertAdministrativeHierarchy.bind(service);
     expect(() => validate('DISTRICT', 'PROVINCE')).not.toThrow();
