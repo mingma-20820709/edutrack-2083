@@ -7,11 +7,13 @@ import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
 import { GkQuestionReport } from './schemas/gk-question-report.schema.js';
+import { GkEntity } from './schemas/gk-entity.schema.js';
 
 describe('GkService', () => {
   const categoryModel = { findOne: vi.fn(), find: vi.fn() };
   const questionModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), insertMany: vi.fn() };
   const knowledgeModel = { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), exists: vi.fn(), insertMany: vi.fn() };
+  const entityModel = { find: vi.fn() };
   const questionReportModel: any = Object.assign(
     vi.fn().mockImplementation(function (this: Record<string, any>, data: Record<string, any>) { Object.assign(this, data); this.save = vi.fn().mockResolvedValue(this); }),
     { findOne: vi.fn(), find: vi.fn(), countDocuments: vi.fn(), findById: vi.fn() },
@@ -25,6 +27,7 @@ describe('GkService', () => {
       questionModel as unknown as Model<GkQuestion>,
       knowledgeModel as unknown as Model<GkKnowledgeRecord>,
       questionReportModel as unknown as Model<GkQuestionReport>,
+      entityModel as unknown as Model<GkEntity>,
     );
   });
 
