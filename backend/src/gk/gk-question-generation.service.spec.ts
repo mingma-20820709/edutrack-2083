@@ -69,7 +69,7 @@ describe('GkQuestionGenerationService', () => {
     expect(questionModel.insertMany.mock.calls[0][0]).toHaveLength(2);
     expect(questionModel.insertMany.mock.calls[0][0][0]).toEqual(expect.objectContaining({
       status: 'pending', verificationStatus: 'needs_review', difficulty: 'medium',
-      knowledgeRecordIds: recordIds, categoryId, generationKey: expect.stringContaining('comparison:'),
+      knowledgeRecordIds: [...recordIds].sort((a, b) => String(a).localeCompare(String(b))), categoryId, generationKey: expect.stringContaining('comparison:'),
     }));
     expect(questionModel.insertMany.mock.calls[0][0][0].text).toContain('ranks 3');
     expect(questionModel.insertMany.mock.calls[0][0][0].correctAnswer).toBe('Caspia');
