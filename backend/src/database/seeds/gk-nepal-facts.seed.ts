@@ -113,7 +113,31 @@ function normalize(value: string): string {
   return value.normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
 }
 
+function validateFactBatch() {
+  const identities = new Set<string>();
+  for (const fact of facts) {
+    const identity = [fact.knowledgeScope, fact.categorySlug, fact.recordType, normalize(fact.title)].join('|');
+    if (identities.has(identity)) throw new Error(`Duplicate fact identity in seed definition: ${fact.title}`);
+    identities.add(identity);
+    if (!fact.source.name.trim() || !fact.source.url.startsWith('https://') || !fact.source.locator.trim()) {
+      throw new Error(`Fact is missing traceable source provenance: ${fact.title}`);
+    }
+    if (!fact.attributes.length) throw new Error(`Fact has no typed attributes: ${fact.title}`);
+  }
+
+  const national = facts.find((fact) => fact.recordType === 'CENSUS_STATISTIC');
+  const provincial = facts.filter((fact) => fact.recordType === 'PROVINCE_CENSUS_STATISTIC');
+  const nationalPopulation = national?.attributes.find((item) => item.key === 'POPULATION')?.numberValue;
+  const provincialPopulation = provincial.reduce((sum, fact) =>
+    sum + (fact.attributes.find((item) => item.key === 'POPULATION')?.numberValue ?? 0), 0);
+  if (provincial.length !== 7 || nationalPopulation !== 29164578 || provincialPopulation !== nationalPopulation) {
+    throw new Error(`Census integrity check failed: provinces=${provincial.length}, national=${nationalPopulation}, provincial sum=${provincialPopulation}`);
+  }
+  return { uniqueFacts: identities.size, traceableSources: true, provinceCount: provincial.length, provincialPopulationMatchesNational: true };
+}
+
 async function main() {
+  const batchAudit = validateFactBatch();
   const mode = parseMode();
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
   await mongoose.connect(process.env.MONGODB_URI);
@@ -166,6 +190,7 @@ async function main() {
   console.log(JSON.stringify({
     mode: mode === '--apply' ? 'apply' : 'dry-run',
     batch: BATCH,
+    batchAudit,
     taxonomy: { resolvedSlugs: requiredSlugs.length, unresolved: 0 },
     totalFacts: facts.length,
     readyToInsert: ready.length,
