@@ -5,6 +5,7 @@ import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
 import { GkGeographicProfile } from './schemas/gk-geographic-profile.schema.js';
+import { GkSource } from './schemas/gk-source.schema.js';
 import { GkEntity } from './schemas/gk-entity.schema.js';
 import { GkComparisonDefinition, GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
 import { GkQuestionTemplate } from './schemas/gk-question-template.schema.js';
@@ -24,6 +25,7 @@ export class GkQuestionGenerationService {
     @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
     @InjectModel(GkCategory.name) private readonly categoryModel: Model<GkCategory>,
     @InjectModel(GkGeographicProfile.name) private readonly geographicProfileModel: Model<GkGeographicProfile>,
+    @InjectModel(GkSource.name) private readonly sourceModel: Model<GkSource>,
   ) {}
 
   async listTemplates(knowledgeScope?: string, entityType?: string) {
@@ -154,6 +156,14 @@ export class GkQuestionGenerationService {
     ]);
     if (records.length !== recordIds.length || profiles.length !== profileIds.length) {
       throw new BadRequestException('Every ranked result must still have valid, published and verified source evidence');
+    }
+    const profileSourceIds = [...new Set(profiles.flatMap((profile: any) => (profile.sourceIds || []).map(String)))];
+    const activeProfileSources = profileSourceIds.length ? await this.sourceModel.find({
+      _id: { $in: profileSourceIds }, status: 'active', url: { $regex: '^https?://' },
+    }).select('_id').lean() : [];
+    const activeProfileSourceSet = new Set(activeProfileSources.map((source: any) => String(source._id)));
+    if (profiles.some((profile: any) => !profile.sourceIds?.length || profile.sourceIds.some((sourceId: any) => !activeProfileSourceSet.has(String(sourceId))))) {
+      throw new BadRequestException('Every geographic profile must retain active, traceable source records before question generation');
     }
     for (const item of ranked) {
       for (const profileId of item.geographicProfileIds || []) {
