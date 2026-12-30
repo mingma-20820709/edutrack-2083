@@ -24,6 +24,20 @@ This is a source-selection register, not imported content. Each fact still needs
 - Population Composition of Nepal, Table 3.3 (printed page 24), reports 2021 provincial populations: Koshi 4,961,412; Madhesh 6,114,600; Bagmati 6,116,866; Gandaki 2,466,427; Lumbini 5,122,078; Karnali 1,688,412; Sudurpaschim 2,694,783. The values sum to the national total 29,164,578.
 - UNESCO lists Sagarmatha National Park as inscribed in 1979 with a World Heritage property area of 124,400 ha. The Sagarmatha National Park Office describes the park as 1,148 km² (114,800 ha). These may describe different mapped scopes or reflect source differences. Do not create a single generic "park area" fact until the boundary/scope is reconciled; if both are later retained, label the semantic scope explicitly (World Heritage property vs national park administrative area) and cite each source separately.
 
+## Initial taxonomy mapping for batch 01
+
+Use the existing taxonomy slugs below when authoring records. These are intended mappings; resolve the actual category ObjectIds from the seeded taxonomy at import/seed time rather than hard-coding IDs.
+
+| Fact group | Category slug | Subcategory slug |
+|---|---|---|
+| Constitution and state structure | `nepal-governance` | `constitution` |
+| National census population | `nepal-geography` | `provinces-districts` |
+| Provincial census population | `nepal-geography` | `provinces-districts` |
+| Sagarmatha National Park | `nepal-geography` | `national-parks-conservation` |
+| UNESCO World Heritage inscription | `nepal-culture-heritage` | `unesco-heritage-nepal` |
+
+The taxonomy currently permits a subcategory without a topic. Do not invent topic nodes solely to satisfy a question-bank hierarchy; add a topic only when it represents a real, useful content grouping.
+
 ## Initial candidate knowledge records
 
 These are candidates for source-backed authoring, not ready-to-import rows:
