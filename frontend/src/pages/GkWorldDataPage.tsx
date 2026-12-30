@@ -19,6 +19,7 @@ type AreaProfile = { administrativeAreaEntityId: string; administrativeLevel: st
 type MembershipRelation = { organizationEntityId: string; membershipStatus: string; validFrom?: string; validUntil?: string };
 type EntityRelationship = { _id: string; fromEntityId: string; toEntityId: string; relationshipType: string; validFrom?: string; validUntil?: string };
 type GeographicProfile = { featureEntityId: string; featureType: string; measurements: Array<{ metric: string; value: number; unit: string; normalizedValue?: number; normalizedUnit?: string; measurementContext?: string }>; locationPoints?: Array<{ label: string; latitude: number; longitude: number }>; flowDirection?: string; elevationReference?: string };
+type CommunityProfile = { communityEntityId: string; countryEntityIds: string[]; languageEntityIds: string[]; classificationClaims: Array<{ classificationSystem: string; classificationLabel: string; geographicScopeEntityId?: string; validFrom?: string; validUntil?: string }>; populationClaims: Array<{ population: number; referenceDate: string; populationBasis: string; geographicScopeEntityId: string }> };
 
 async function fetchAllPages<T>(url: string, params: Record<string, string | number> = {}) {
   const first = await api.get<{ items: T[]; pages: number }>(url, { params: { ...params, page: 1, limit: 100 } });
@@ -46,6 +47,7 @@ export function GkWorldDataPage() {
   const [membershipRelations, setMembershipRelations] = useState<MembershipRelation[]>([]);
   const [entityRelationships, setEntityRelationships] = useState<EntityRelationship[]>([]);
   const [geographicProfiles, setGeographicProfiles] = useState<GeographicProfile[]>([]);
+  const [communityProfiles, setCommunityProfiles] = useState<CommunityProfile[]>([]);
   const [search, setSearch] = useState('');
   const [loadingCountries, setLoadingCountries] = useState(true);
   const [loadingDetails, setLoadingDetails] = useState(false);
@@ -62,7 +64,7 @@ export function GkWorldDataPage() {
         fetchAllPages<Entity>('/gk/entities', { entityType: 'CURRENCY' }),
         fetchAllPages<Entity>('/gk/entities', { entityType: 'ADMINISTRATIVE_AREA' }),
         fetchAllPages<Entity>('/gk/entities', { entityType: 'ORGANIZATION' }),
-        Promise.all(['NATIONAL_SYMBOL', 'SONG', 'SPECIES', 'SPORT', 'FOOD', 'HISTORICAL_EVENT'].map((entityType) => fetchAllPages<Entity>('/gk/entities', { entityType }))).then((lists) => lists.flat()),
+        Promise.all(['NATIONAL_SYMBOL', 'SONG', 'SPECIES', 'SPORT', 'FOOD', 'HISTORICAL_EVENT', 'COMMUNITY'].map((entityType) => fetchAllPages<Entity>('/gk/entities', { entityType }))).then((lists) => lists.flat()),
         fetchAllPages<Entity>('/gk/entities', { entityType: 'CITY' }),
         Promise.all(geographicTypes.map((entityType) => fetchAllPages<Entity>('/gk/entities', { entityType }))).then((lists) => lists.flat()),
       ]);
@@ -93,11 +95,12 @@ export function GkWorldDataPage() {
       setMembershipRelations([]);
       setEntityRelationships([]);
       setGeographicProfiles([]);
+      setCommunityProfiles([]);
       return;
     }
     setLoadingDetails(true);
     try {
-      const [profileResponse, languageResponse, currencyResponse, areaResponse, membershipResponse, relationshipResponse, geographicResponse] = await Promise.all([
+      const [profileResponse, languageResponse, currencyResponse, areaResponse, membershipResponse, relationshipResponse, geographicResponse, communityResponse] = await Promise.all([
         api.get<CountryProfile[]>('/gk/country-profiles', { params: { countryEntityId: selectedCountryId } }),
         api.get<LanguageRelation[]>('/gk/country-language-relations', { params: { countryEntityId: selectedCountryId } }),
         api.get<CurrencyRelation[]>('/gk/country-currency-relations', { params: { countryEntityId: selectedCountryId } }),
@@ -105,6 +108,7 @@ export function GkWorldDataPage() {
         api.get<MembershipRelation[]>('/gk/organization-memberships', { params: { memberEntityId: selectedCountryId } }),
         fetchAllPages<EntityRelationship>('/gk/entity-relationships', { fromEntityId: selectedCountryId }),
         api.get<GeographicProfile[]>('/gk/geographic-profiles', { params: { countryEntityId: selectedCountryId } }),
+        api.get<CommunityProfile[]>('/gk/community-profiles', { params: { countryEntityId: selectedCountryId } }),
       ]);
       setProfile(profileResponse.data[0] || null);
       setLanguageRelations(languageResponse.data || []);
@@ -113,6 +117,7 @@ export function GkWorldDataPage() {
       setMembershipRelations(membershipResponse.data || []);
       setEntityRelationships(relationshipResponse);
       setGeographicProfiles(geographicResponse.data || []);
+      setCommunityProfiles(communityResponse.data || []);
     } catch {
       setError('Could not load published country details. Please refresh and try again.');
     } finally {
@@ -174,6 +179,7 @@ export function GkWorldDataPage() {
               <Tabs.Tab value="organizations">Organizations ({membershipRelations.length})</Tabs.Tab>
               <Tabs.Tab value="symbols">National symbols ({entityRelationships.length})</Tabs.Tab>
               <Tabs.Tab value="geography">Geographic features ({geographicProfiles.length})</Tabs.Tab>
+              <Tabs.Tab value="communities">Communities ({communityProfiles.length})</Tabs.Tab>
             </Tabs.List>
 
             <Tabs.Panel value="overview">
@@ -302,6 +308,22 @@ export function GkWorldDataPage() {
                   {!geographicProfiles.length && <Table.Tr><Table.Td colSpan={5}><Text c="dimmed" ta="center" py="lg">No published geographic feature profiles.</Text></Table.Td></Table.Tr>}
                 </Table.Tbody>
               </Table></Table.ScrollContainer>
+            </Tabs.Panel>
+
+            <Tabs.Panel value="communities">
+              <Table.ScrollContainer minWidth={900}><Table striped highlightOnHover>
+                <Table.Thead><Table.Tr><Table.Th>Community</Table.Th><Table.Th>Languages</Table.Th><Table.Th>Source-attributed classifications</Table.Th><Table.Th>Population claims</Table.Th></Table.Tr></Table.Thead>
+                <Table.Tbody>
+                  {communityProfiles.map((item) => <Table.Tr key={item.communityEntityId}>
+                    <Table.Td>{entityName(item.communityEntityId)}</Table.Td>
+                    <Table.Td>{item.languageEntityIds.map((id) => entityName(id)).join(', ') || '—'}</Table.Td>
+                    <Table.Td>{item.classificationClaims.map((claim) => `${claim.classificationLabel} (${claim.classificationSystem})`).join('; ') || '—'}</Table.Td>
+                    <Table.Td>{item.populationClaims.map((claim) => `${claim.population.toLocaleString()} · ${claim.populationBasis} · ${claim.referenceDate.slice(0, 10)}`).join('; ') || '—'}</Table.Td>
+                  </Table.Tr>)}
+                  {!communityProfiles.length && <Table.Tr><Table.Td colSpan={4}><Text c="dimmed" ta="center" py="lg">No published community profiles.</Text></Table.Td></Table.Tr>}
+                </Table.Tbody>
+              </Table></Table.ScrollContainer>
+              <Text size="xs" c="dimmed" mt="sm">Classification labels are shown with their cited classification systems; they are not universal or exclusive classifications. Population figures must be interpreted using their stated basis, geographic scope and reference date.</Text>
             </Tabs.Panel>
           </Tabs>
         )}
