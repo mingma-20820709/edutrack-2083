@@ -294,9 +294,10 @@ export class GkCountryDataService {
     return relation.save();
   }
 
-  async listOrganizationMemberships(includeUnpublished = false, organizationEntityId?: string) {
+  async listOrganizationMemberships(includeUnpublished = false, organizationEntityId?: string, memberEntityId?: string) {
     const filter: Record<string, unknown> = {};
     if (organizationEntityId) filter.organizationEntityId = new Types.ObjectId(organizationEntityId);
+    if (memberEntityId) filter.memberEntityId = new Types.ObjectId(memberEntityId);
     if (!includeUnpublished) Object.assign(filter, { verificationStatus: 'verified', publicationStatus: 'published' });
     return this.membershipModel.find(filter).sort({ organizationEntityId: 1, validFrom: -1 }).lean();
   }
