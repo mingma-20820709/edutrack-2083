@@ -192,16 +192,17 @@
     },
     {
       "code": "CDC-NCF-2076",
-      "title": "National Curriculum Framework for School Education, 2076",
+      "title": "National Curriculum Framework for School Education, 2076 (विद्यालय शिक्षाको राष्ट्रिय पाठ्यक्रम प्रारूप, २०७६)",
       "publisher": "Government of Nepal, Ministry of Education, Science and Technology; Curriculum Development Centre",
-      "url": "https://lib.moecdc.gov.np/catalog/opac_css/index.php?lvl=notice_display&id=12287",
-      "sourceType": "official_framework_catalogue_record",
+      "url": "https://media.edusanjal.com/u/national-curriculum-format-of-school-education-2076_pNBcvUi.pdf",
+      "sourceType": "national_curriculum_framework_pdf",
       "coverage": [
         "School education framework"
       ],
-      "edition": "2076 BS",
-      "verificationStatus": "catalog_verified",
-      "notes": "Official CDC library catalogue record for the national curriculum framework referenced by the Secondary Education Curriculum 2078."
+      "edition": "2076 BS; approved 2076/05/20",
+      "verificationStatus": "verified",
+      "notes": "The complete 2076 framework PDF was inspected. Its title and imprint identify the Government of Nepal, Ministry of Education, Science and Technology, Curriculum Development Centre, Sanothimi, Bhaktapur; it states approval date 2076/05/20 and includes the CDC Director General's 2076 foreword. The PDF is hosted by an education-resource mirror, not the CDC domain; the official CDC site separately lists the framework and a second edition (2079) at https://moecdc.gov.np/content/11/the-national-course-of-school-education-makes/. Verification here applies to the original 2076 framework document, not the separate 2079 second edition.",
+      "sourcePages": "Publisher, ministry, CDC imprint, edition and approval date: PDF lines 0–27; Director General foreword/date: lines 44–55; table of contents and six-chapter framework structure: lines 57–121; framework purpose and scope: lines 126–140."
     },
     {
       "code": "CDC-G9-10-SOCIAL-CURRICULUM-2082",
