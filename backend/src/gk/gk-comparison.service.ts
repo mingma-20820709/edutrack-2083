@@ -5,6 +5,7 @@ import { GkEntity } from './schemas/gk-entity.schema.js';
 import { GkEntityRelationship } from './schemas/gk-entity-relationship.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
 import { GkGeographicProfile } from './schemas/gk-geographic-profile.schema.js';
+import { GkSource } from './schemas/gk-source.schema.js';
 import { GkComparisonDefinition, GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
 import { CreateGkComparisonDefinitionDto, CalculateGkComparisonDto, QueryGkComparisonSnapshotsDto, ReviewGkComparisonSnapshotDto } from './dto/gk-comparison.dto.js';
 
@@ -17,6 +18,7 @@ export class GkComparisonService {
     @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
     @InjectModel(GkEntityRelationship.name) private readonly relationshipModel: Model<GkEntityRelationship>,
     @InjectModel(GkGeographicProfile.name) private readonly geographicProfileModel: Model<GkGeographicProfile>,
+    @InjectModel(GkSource.name) private readonly sourceModel: Model<GkSource>,
   ) {}
 
   async listDefinitions() {
@@ -132,7 +134,15 @@ export class GkComparisonService {
     const geographicProfiles = await this.geographicProfileModel.find(profileFilter)
       .select('_id featureEntityId measurements sourceIds')
       .lean();
-    const profileFacts = geographicProfiles.flatMap((profile: any) =>
+    const profileSourceIds = [...new Set(geographicProfiles.flatMap((profile: any) => (profile.sourceIds || []).map(String)))];
+    const activeProfileSources = profileSourceIds.length ? await this.sourceModel.find({
+      _id: { $in: profileSourceIds }, status: 'active', url: { $regex: '^https?://' },
+    }).select('_id').lean() : [];
+    const activeProfileSourceSet = new Set(activeProfileSources.map((source: any) => String(source._id)));
+    const sourceVerifiedProfiles = geographicProfiles.filter((profile: any) =>
+      profile.sourceIds?.length && profile.sourceIds.every((id: any) => activeProfileSourceSet.has(String(id))),
+    );
+    const profileFacts = sourceVerifiedProfiles.flatMap((profile: any) =>
       (profile.measurements || [])
         .filter((measurement: any) => measurement.metric === definition.metric &&
           Number.isFinite(measurement.normalizedValue ?? measurement.value) &&
@@ -289,6 +299,7 @@ export class GkComparisonService {
       const recordIds = ranked.flatMap((item: any) => (item.knowledgeRecordIds || []).map(String));
       const profileIds = [...new Set(ranked.flatMap((item: any) => (item.geographicProfileIds || []).map(String)))];
       const rawProfileIds = ranked.flatMap((item: any) => (item.geographicProfileIds || []).map(String));
+      const rankedSourceIds = [...new Set(ranked.flatMap((item: any) => (item.sourceIds || []).map(String)))];
       if (profileIds.length !== rawProfileIds.length) {
         throw new BadRequestException('A geographic profile cannot be reused for multiple ranked entities');
       }
@@ -338,6 +349,14 @@ export class GkComparisonService {
       }
       if (verifiedProfiles.length !== profileIds.length) {
         throw new BadRequestException('Every geographic profile must still be verified, published and contain the comparison metric with source references');
+      }
+      const currentProfileSourceIds = [...new Set(verifiedProfiles.flatMap((profile: any) => (profile.sourceIds || []).map(String)))];
+      const activeSources = currentProfileSourceIds.length ? await this.sourceModel.find({
+        _id: { $in: currentProfileSourceIds }, status: 'active', url: { $regex: '^https?://' },
+      }).select('_id').lean() : [];
+      const activeSourceSet = new Set(activeSources.map((source: any) => String(source._id)));
+      if (verifiedProfiles.some((profile: any) => !profile.sourceIds?.length || profile.sourceIds.some((sourceId: any) => !activeSourceSet.has(String(sourceId))))) {
+        throw new BadRequestException('Every geographic profile must retain active, traceable source records before publication');
       }
       for (const item of ranked) {
         for (const profileId of item.geographicProfileIds || []) {
