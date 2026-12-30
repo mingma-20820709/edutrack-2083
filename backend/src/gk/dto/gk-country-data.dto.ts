@@ -1,7 +1,7 @@
 import { Type } from 'class-transformer';
 import {
-  ArrayMaxSize, ArrayUnique, IsArray, IsDate, IsEnum, IsInt, IsMongoId, IsNotEmpty,
-  IsOptional, IsString, Max, MaxLength, Min, ValidateNested,
+  ArrayMaxSize, ArrayUnique, IsArray, IsDate, IsEnum, IsMongoId,
+  IsOptional, IsString, MaxLength, ValidateNested,
 } from 'class-validator';
 
 export class GkCountryEmergencyNumbersDto {
