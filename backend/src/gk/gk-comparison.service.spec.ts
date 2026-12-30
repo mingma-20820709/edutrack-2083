@@ -342,7 +342,7 @@ describe('GkComparisonService', () => {
     );
     expect(questionModel.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({ $or: expect.arrayContaining([{ comparisonSnapshotId: snapshotId }]) }),
-      expect.objectContaining({ $set: { status: 'rejected', verificationStatus: 'needs_review' } }),
+      expect.objectContaining({ $set: { status: 'rejected', verificationStatus: 'needs_review' }, $unset: expect.objectContaining({ generationKey: 1 }) }),
     );
   });
 
