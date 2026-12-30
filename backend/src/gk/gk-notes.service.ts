@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { GkNote } from './schemas/gk-note.schema.js';
+import { GkNoteRevision } from './schemas/gk-note-revision.schema.js';
 import { GkCategory } from './schemas/gk-category.schema.js';
 import { GkEntity } from './schemas/gk-entity.schema.js';
 import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
@@ -24,6 +25,7 @@ export class GkNotesService {
     @InjectModel(GkCommunityProfile.name) private readonly communityModel: Model<GkCommunityProfile>,
     @InjectModel(GkComparisonSnapshot.name) private readonly comparisonModel: Model<GkComparisonSnapshot>,
     @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
+    @InjectModel(GkNoteRevision.name) private readonly revisionModel: Model<GkNoteRevision>,
   ) {}
 
   async list(query: QueryGkNotesDto, includeUnpublished = false) {
@@ -71,10 +73,12 @@ export class GkNotesService {
       reviewWarnings: [],
       createdBy: new Types.ObjectId(userId),
     });
-    return note.save();
+    const saved = await note.save();
+    await this.createRevision(saved, userId, 'created');
+    return saved;
   }
 
-  async update(id: string, dto: UpdateGkNoteDto) {
+  async update(id: string, dto: UpdateGkNoteDto, userId: string) {
     const note = await this.noteModel.findById(id);
     if (!note) throw new NotFoundException('GK Note not found');
     const candidate: any = { ...note.toObject(), ...dto };
@@ -88,7 +92,34 @@ export class GkNotesService {
     note.reviewWarnings = ['Content or linked references changed; editorial review is required again.'];
     note.reviewedBy = undefined;
     note.reviewedAt = undefined;
-    return note.save();
+    const saved = await note.save();
+    await this.createRevision(saved, userId, 'updated');
+    return saved;
+  }
+
+  async listRevisions(id: string) {
+    const note = await this.noteModel.findById(id).select('_id contentVersion title').lean();
+    if (!note) throw new NotFoundException('GK Note not found');
+    const revisions = await this.revisionModel.find({ noteId: new Types.ObjectId(id) })
+      .sort({ contentVersion: -1 }).lean();
+    return { noteId: id, currentVersion: note.contentVersion || 1, revisions };
+  }
+
+  private async createRevision(note: any, userId: string, action: 'created' | 'updated') {
+    const snapshot = {
+      title: note.title, titleNepali: note.titleNepali, slug: note.slug,
+      summary: note.summary, summaryNepali: note.summaryNepali,
+      sections: note.sections || [], knowledgeScope: note.knowledgeScope,
+      categoryIds: note.categoryIds || [], entityIds: note.entityIds || [],
+      knowledgeRecordIds: note.knowledgeRecordIds || [], sourceIds: note.sourceIds || [],
+      geographicProfileIds: note.geographicProfileIds || [], communityProfileIds: note.communityProfileIds || [],
+      comparisonSnapshotIds: note.comparisonSnapshotIds || [], questionIds: note.questionIds || [],
+      contentVersion: note.contentVersion || 1,
+    };
+    await this.revisionModel.create({
+      noteId: note._id, contentVersion: note.contentVersion || 1, action,
+      editedBy: new Types.ObjectId(userId), snapshot,
+    });
   }
 
   async review(id: string, dto: ReviewGkNoteDto, reviewerId: string) {
