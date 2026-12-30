@@ -1,0 +1,108 @@
+import { BadRequestException } from '@nestjs/common';
+import { Types } from 'mongoose';
+import { GkComparisonService } from './gk-comparison.service.js';
+
+describe('GkComparisonService', () => {
+  const definitionModel: any = { find: vi.fn(), findById: vi.fn() };
+  const snapshotModel: any = Object.assign(
+    vi.fn().mockImplementation(function (this: any, payload: any) {
+      Object.assign(this, payload);
+      this.save = vi.fn().mockResolvedValue(this);
+    }),
+    { find: vi.fn(), countDocuments: vi.fn(), findById: vi.fn() },
+  );
+  const knowledgeModel: any = { find: vi.fn() };
+  const entityModel: any = { find: vi.fn(), findOne: vi.fn() };
+  const relationshipModel: any = { find: vi.fn() };
+  let service: GkComparisonService;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    service = new GkComparisonService(definitionModel, snapshotModel, knowledgeModel, entityModel, relationshipModel);
+  });
+
+  it('requires a comparison definition to compare one entity type at a time', async () => {
+    await expect(service.createDefinition({
+      comparisonCode: 'LARGEST_BY_AREA',
+      name: 'Largest by area',
+      comparisonFamily: 'SIZE',
+      metric: 'AREA',
+      direction: 'DESCENDING',
+      applicableEntityTypes: ['COUNTRY', 'LAKE'],
+    } as any, String(new Types.ObjectId()))).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('creates a tie-aware ranking snapshot from approved, verified, source-backed facts', async () => {
+    const firstEntity = new Types.ObjectId();
+    const secondEntity = new Types.ObjectId();
+    const firstRecord = new Types.ObjectId();
+    const secondRecord = new Types.ObjectId();
+    const definitionId = new Types.ObjectId();
+    const definition = {
+      _id: definitionId,
+      isActive: true,
+      allowedScopes: ['WORLD'],
+      knowledgeScopes: ['WORLD'],
+      applicableEntityTypes: ['COUNTRY'],
+      minimumComparableEntities: 2,
+      metric: 'AREA',
+      direction: 'DESCENDING',
+      requireSameMeasurementContext: true,
+    };
+    definitionModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue(definition) });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue([{ _id: firstEntity }, { _id: secondEntity }]),
+      }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue([
+          { _id: firstRecord, subjectEntityId: firstEntity, measurement: { value: 100, unit: 'km2', metric: 'AREA', measurementContext: 'land area' }, sources: [{ url: 'https://example.org/a' }] },
+          { _id: secondRecord, subjectEntityId: secondEntity, measurement: { value: 100, unit: 'km2', metric: 'AREA', measurementContext: 'land area' }, sources: [{ url: 'https://example.org/b' }] },
+        ]),
+      }),
+    });
+
+    const snapshot = await service.calculateSnapshot({
+      comparisonDefinitionId: String(definitionId),
+      scope: 'WORLD',
+    });
+
+    expect(snapshot.status).toBeUndefined();
+    expect(snapshot.publicationStatus).toBe('pending');
+    expect(snapshot.verificationStatus).toBe('unverified');
+    expect(snapshot.rankedEntities).toHaveLength(2);
+    expect(snapshot.rankedEntities.map((item: any) => item.rank)).toEqual([1, 1]);
+    expect(snapshot.rankedEntities.every((item: any) => item.knowledgeRecordIds.length === 1)).toBe(true);
+  });
+
+  it('rejects mixed measurement units instead of comparing incompatible values', async () => {
+    const entityIds = [new Types.ObjectId(), new Types.ObjectId()];
+    const definitionId = new Types.ObjectId();
+    definitionModel.findById.mockReturnValue({
+      lean: vi.fn().mockResolvedValue({
+        _id: definitionId, isActive: true, allowedScopes: ['WORLD'], knowledgeScopes: ['WORLD'],
+        applicableEntityTypes: ['COUNTRY'], minimumComparableEntities: 2, metric: 'AREA',
+        direction: 'DESCENDING', requireSameMeasurementContext: true,
+      }),
+    });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(entityIds.map((_id) => ({ _id }))) }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue(entityIds.map((subjectEntityId, index) => ({
+          _id: new Types.ObjectId(), subjectEntityId,
+          measurement: { value: 100, unit: index ? 'm2' : 'km2', measurementContext: 'area' },
+          sources: [{ url: 'https://example.org/source' }],
+        }))),
+      }),
+    });
+
+    await expect(service.calculateSnapshot({
+      comparisonDefinitionId: String(definitionId),
+      scope: 'WORLD',
+    })).rejects.toThrow(/incompatible units/);
+  });
+});
