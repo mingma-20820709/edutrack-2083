@@ -1,0 +1,180 @@
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
+import { GkCategory } from './schemas/gk-category.schema.js';
+import { GkQuestion } from './schemas/gk-question.schema.js';
+import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
+import { GkEntity } from './schemas/gk-entity.schema.js';
+import { GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
+import { GkQuestionTemplate } from './schemas/gk-question-template.schema.js';
+import { GkQuestionGenerationJob } from './schemas/gk-question-generation-job.schema.js';
+import { GenerateQuestionsFromComparisonDto } from './dto/gk-question-generation.dto.js';
+
+@Injectable()
+export class GkQuestionGenerationService {
+  constructor(
+    @InjectModel(GkComparisonSnapshot.name) private readonly snapshotModel: Model<GkComparisonSnapshot>,
+    @InjectModel(GkQuestionTemplate.name) private readonly templateModel: Model<GkQuestionTemplate>,
+    @InjectModel(GkQuestionGenerationJob.name) private readonly jobModel: Model<GkQuestionGenerationJob>,
+    @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
+    @InjectModel(GkKnowledgeRecord.name) private readonly knowledgeModel: Model<GkKnowledgeRecord>,
+    @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
+    @InjectModel(GkCategory.name) private readonly categoryModel: Model<GkCategory>,
+  ) {}
+
+  async generateFromComparison(dto: GenerateQuestionsFromComparisonDto, userId: string) {
+    const [snapshot, template, category] = await Promise.all([
+      this.snapshotModel.findById(dto.snapshotId).lean(),
+      this.templateModel.findOne({ _id: new Types.ObjectId(dto.templateId), isActive: true }).lean(),
+      this.categoryModel.findOne({ _id: new Types.ObjectId(dto.categoryId), scope: 'global', isActive: true }).lean(),
+    ]);
+    if (!snapshot || snapshot.verificationStatus !== 'verified' || snapshot.publicationStatus !== 'published') {
+      throw new BadRequestException('Question generation requires a published and verified comparison snapshot');
+    }
+    if (!template) throw new NotFoundException('Active GK question template not found');
+    if (!category || category.parentId) throw new BadRequestException('Choose an active top-level global GK category');
+    if (!template.knowledgeScopes.includes(category.knowledgeScope as any)) {
+      throw new BadRequestException('The selected question template and GK category use different knowledge scopes');
+    }
+    if (template.questionType !== 'mcq' || template.answerPredicate !== 'ENTITY_NAME') {
+      throw new BadRequestException('Comparison generation currently supports single-answer MCQ templates with ENTITY_NAME answers');
+    }
+    if (!template.applicableEntityTypes.includes(snapshot.entityType as any)) {
+      throw new BadRequestException('The question template does not support this comparison entity type');
+    }
+    if (template.comparisonDefinitionId && String(template.comparisonDefinitionId) !== String(snapshot.comparisonDefinitionId)) {
+      throw new BadRequestException('The question template is linked to a different comparison definition');
+    }
+    if (!template.allowedDifficulties?.length) throw new BadRequestException('The question template has no enabled difficulty levels');
+
+    const ranked = [...(snapshot.rankedEntities || [])].sort((a: any, b: any) => a.rank - b.rank);
+    if (ranked.length < 4) throw new BadRequestException('At least four ranked entities are required to generate a four-option MCQ');
+    const entityIds = [...new Set(ranked.map((item: any) => String(item.entityId)))];
+    const entities = await this.entityModel.find({
+      _id: { $in: entityIds }, entityType: snapshot.entityType, lifecycleStatus: 'active',
+      verificationStatus: 'verified', publicationStatus: 'published',
+    }).select('_id names').lean();
+    if (entities.length !== entityIds.length) {
+      throw new BadRequestException('Every ranked entity must still be active, verified and published');
+    }
+    const entityById = new Map(entities.map((entity: any) => [String(entity._id), entity]));
+    const recordIds = [...new Set(ranked.flatMap((item: any) => (item.knowledgeRecordIds || []).map(String)))];
+    if (recordIds.length !== ranked.reduce((sum: number, item: any) => sum + (item.knowledgeRecordIds || []).length, 0)) {
+      throw new BadRequestException('Comparison snapshot contains duplicate source fact references');
+    }
+    const now = new Date();
+    const records = await this.knowledgeModel.find({
+      _id: { $in: recordIds }, scope: 'global', status: 'approved', verificationStatus: 'verified',
+      'measurement.metric': snapshot.metric,
+      $and: [
+        { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: snapshot.referenceDate } }] },
+        { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: snapshot.referenceDate } }] },
+      ],
+    }).select('_id sources').lean();
+    if (records.length !== recordIds.length) {
+      throw new BadRequestException('Every ranked result must still have a valid approved and verified source fact for the snapshot date');
+    }
+    if (records.some((record: any) => !record.sources?.some((source: any) =>
+      (source.url && /^https?:\/\//i.test(source.url)) || source.locator?.trim(),
+    ))) {
+      throw new BadRequestException('Every comparison fact must retain a traceable source before question generation');
+    }
+
+    const eligibleTargets = ranked.filter((item: any) => {
+      const name = entityById.get(String(item.entityId))?.names?.english || entityById.get(String(item.entityId))?.names?.primary;
+      return Boolean(name);
+    });
+    const count = Math.min(dto.requestedCount, eligibleTargets.length);
+    if (!count) throw new BadRequestException('No ranked entity has a usable display name');
+    const job = new this.jobModel({
+      jobCode: `GK-CMP-${Date.now()}-${new Types.ObjectId().toString().slice(-6)}`,
+      initiatedBy: new Types.ObjectId(userId),
+      knowledgeScope: category.knowledgeScope,
+      categoryIds: [category._id],
+      comparisonCodes: [snapshot.comparisonCode],
+      questionTypes: ['mcq'],
+      difficulties: [dto.difficulty || template.allowedDifficulties[0]],
+      requestedCount: count,
+      generatedCount: 0,
+      rejectedCount: dto.requestedCount - count,
+      status: 'running',
+    });
+    await job.save();
+
+    try {
+      const sourceIds = recordIds.map((id) => new Types.ObjectId(id));
+      const generated: any[] = [];
+      for (let index = 0; index < count; index += 1) {
+        const target = eligibleTargets[index];
+        const targetEntity: any = entityById.get(String(target.entityId));
+        const targetName = targetEntity.names.english || targetEntity.names.primary;
+        const targetNameNepali = targetEntity.names.nepali;
+        const difficulty = dto.difficulty || template.allowedDifficulties[index % template.allowedDifficulties.length];
+        const distractorRows = eligibleTargets.filter((item: any) => String(item.entityId) !== String(target.entityId))
+          .slice(0, 3);
+        if (distractorRows.length < 3) continue;
+        const replacements: Record<string, string> = {
+          '{rank}': String(target.rank),
+          '{metric}': snapshot.metric.toLowerCase().replace(/_/g, ' '),
+          '{scope}': snapshot.scope.toLowerCase().replace(/_/g, ' '),
+          '{entityType}': snapshot.entityType.toLowerCase().replace(/_/g, ' '),
+          '{value}': String(target.normalizedValue ?? target.measuredValue),
+          '{unit}': target.normalizedUnit || target.unit,
+        };
+        let questionText = template.questionPattern.english;
+        for (const [token, value] of Object.entries(replacements)) questionText = questionText.split(token).join(value);
+        if (!questionText.trim()) continue;
+        let questionTextNepali: string | undefined;
+        if (template.questionPattern.nepali?.trim()) {
+          questionTextNepali = template.questionPattern.nepali;
+          for (const [token, value] of Object.entries(replacements)) questionTextNepali = questionTextNepali.split(token).join(value);
+        }
+        const options = [
+          { text: targetName, ...(targetNameNepali ? { textNepali: targetNameNepali } : {}), knowledgeRecordId: target.knowledgeRecordIds[0], isCorrect: true },
+          ...distractorRows.map((item: any) => {
+            const entity: any = entityById.get(String(item.entityId));
+            return {
+              text: entity.names.english || entity.names.primary,
+              ...(entity.names.nepali ? { textNepali: entity.names.nepali } : {}),
+              knowledgeRecordId: item.knowledgeRecordIds[0],
+              isCorrect: false,
+            };
+          }),
+        ];
+        for (let optionIndex = options.length - 1; optionIndex > 0; optionIndex -= 1) {
+          const swap = Math.floor(Math.random() * (optionIndex + 1));
+          [options[optionIndex], options[swap]] = [options[swap], options[optionIndex]];
+        }
+        const firstSource = records.find((record: any) => String(record._id) === String(target.knowledgeRecordIds[0]))?.sources?.[0];
+        generated.push({
+          scope: 'global', text: questionText,
+          ...(questionTextNepali ? { textNepali: questionTextNepali } : {}),
+          type: 'mcq', options, knowledgeRecordIds: sourceIds,
+          correctAnswer: targetName, ...(targetNameNepali ? { correctAnswerNepali: targetNameNepali } : {}),
+          explanation: `Based on the verified ${snapshot.metric.toLowerCase().replace(/_/g, ' ')} comparison snapshot dated ${new Date(snapshot.referenceDate).toISOString().slice(0, 10)}.`,
+          categoryId: category._id, difficulty, language: questionTextNepali ? 'bilingual' : 'english',
+          presentationType: 'text', verificationStatus: 'needs_review', status: 'pending',
+          sourceName: firstSource?.name || 'Verified GK comparison sources',
+          sourceUrl: firstSource?.url, sourcePublishedAt: firstSource?.publishedAt,
+          createdBy: new Types.ObjectId(userId), seedSource: `comparison:${snapshot.comparisonCode}`,
+          tags: ['comparison', snapshot.comparisonCode.toLowerCase(), snapshot.scope.toLowerCase()],
+        });
+      }
+      if (!generated.length) throw new BadRequestException('No valid questions could be produced from this snapshot');
+      const inserted = await this.questionModel.insertMany(generated, { ordered: true });
+      job.generatedCount = inserted.length;
+      job.status = inserted.length + job.rejectedCount >= dto.requestedCount ? 'completed' : 'completed_with_warnings';
+      job.resultQuestionIds = inserted.map((item: any) => item._id);
+      if (job.status === 'completed_with_warnings') job.warnings = ['Some requested questions could not be generated from the available ranked entities.'];
+      job.completedAt = new Date();
+      await job.save();
+      return { job, questions: inserted };
+    } catch (error) {
+      job.status = 'failed';
+      job.warnings = [error instanceof Error ? error.message : 'Question generation failed'];
+      job.completedAt = new Date();
+      await job.save();
+      throw error;
+    }
+  }
+}
