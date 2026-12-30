@@ -7,13 +7,13 @@ import { IconCheck, IconPlus, IconRefresh, IconX } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 
-type TabKey = 'profiles' | 'areas' | 'languages' | 'currencies' | 'memberships';
-type Entity = { _id: string; entityType: string; names: { primary: string; english?: string; nepali?: string } };
+type TabKey = 'entities' | 'profiles' | 'areas' | 'languages' | 'currencies' | 'memberships';
+type Entity = RecordRow & { entityType: string; knowledgeScope: string; entityCode: string; slug: string; names: { primary: string; english?: string; nepali?: string; aliases?: string[] } };
 type Source = { _id: string; sourceCode: string; title: string; publisher: string; status: string };
 type RecordRow = Record<string, any> & { _id: string; verificationStatus: string; publicationStatus: string };
 
 const tabLabels: Record<TabKey, string> = {
-  profiles: 'Country profiles', areas: 'Administrative areas', languages: 'Languages',
+  entities: 'Canonical entities', profiles: 'Country profiles', areas: 'Administrative areas', languages: 'Languages',
   currencies: 'Currencies', memberships: 'Organization memberships',
 };
 const emptyForm: Record<string, string | string[]> = {
@@ -44,12 +44,16 @@ export function PlatformGkMasterDataPage() {
   const [entities, setEntities] = useState<Record<string, Entity[]>>({});
   const [sources, setSources] = useState<Source[]>([]);
   const [rows, setRows] = useState<Record<TabKey, RecordRow[]>>({
-    profiles: [], areas: [], languages: [], currencies: [], memberships: [],
+    entities: [], profiles: [], areas: [], languages: [], currencies: [], memberships: [],
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [opened, setOpened] = useState(false);
+  const [entityOpened, setEntityOpened] = useState(false);
+  const [sourceOpened, setSourceOpened] = useState(false);
   const [form, setForm] = useState({ ...emptyForm });
+  const [entityForm, setEntityForm] = useState({ entityCode: '', slug: '', entityType: 'COUNTRY', knowledgeScope: 'WORLD', primary: '', english: '', nepali: '', aliases: '', description: '', sourceIds: [] as string[] });
+  const [sourceForm, setSourceForm] = useState({ sourceCode: '', title: '', publisher: '', sourceType: 'GOVERNMENT_PUBLICATION', url: '', publicationDate: '', language: 'en', reliabilityLevel: 'PRIMARY', page: '', table: '', section: '', detail: '' });
   const [error, setError] = useState('');
 
   const entityOptions = useCallback((type: string) => (entities[type] || []).map((entity) => ({
@@ -67,8 +71,9 @@ export function PlatformGkMasterDataPage() {
     setError('');
     try {
       const entityTypes = ['COUNTRY', 'LANGUAGE', 'CURRENCY', 'ORGANIZATION', 'ADMINISTRATIVE_AREA', 'CITY'];
-      const [entityResponses, sourceList, profileResponse, areaResponse, languageResponse, currencyResponse, membershipResponse] = await Promise.all([
+      const [entityResponses, allEntities, sourceList, profileResponse, areaResponse, languageResponse, currencyResponse, membershipResponse] = await Promise.all([
         Promise.all(entityTypes.map((entityType) => fetchAllPages<Entity>('/gk/entities', { entityType }))),
+        fetchAllPages<Entity>('/gk/entities'),
         fetchAllPages<Source>('/gk/sources'),
         api.get<RecordRow[]>('/gk/country-profiles'),
         api.get<RecordRow[]>('/gk/administrative-area-profiles'),
@@ -81,6 +86,7 @@ export function PlatformGkMasterDataPage() {
       setEntities(nextEntities);
       setSources(sourceList);
       setRows({
+        entities: allEntities,
         profiles: profileResponse.data || [],
         areas: areaResponse.data || [],
         languages: languageResponse.data || [],
@@ -97,6 +103,11 @@ export function PlatformGkMasterDataPage() {
   useEffect(() => { void load(); }, [load]);
 
   const openCreate = () => {
+    if (activeTab === 'entities') {
+      setEntityForm({ entityCode: '', slug: '', entityType: 'COUNTRY', knowledgeScope: 'WORLD', primary: '', english: '', nepali: '', aliases: '', description: '', sourceIds: [] });
+      setEntityOpened(true);
+      return;
+    }
     setForm({ ...emptyForm, countryEntityId: entities.COUNTRY?.[0]?._id || '', memberEntityId: entities.COUNTRY?.[0]?._id || '' });
     setOpened(true);
   };
@@ -170,7 +181,7 @@ export function PlatformGkMasterDataPage() {
 
   const review = async (tab: TabKey, row: RecordRow, status: 'approved' | 'rejected') => {
     const endpoints: Record<TabKey, string> = {
-      profiles: 'country-profiles', areas: 'administrative-area-profiles',
+      entities: 'entities', profiles: 'country-profiles', areas: 'administrative-area-profiles',
       languages: 'country-language-relations', currencies: 'country-currency-relations',
       memberships: 'organization-memberships',
     };
@@ -201,7 +212,9 @@ export function PlatformGkMasterDataPage() {
 
   const renderTable = () => {
     const data = rows[activeTab];
-    const head = activeTab === 'profiles'
+    const head = activeTab === 'entities'
+      ? ['Entity', 'Type', 'Scope', 'Entity code', 'Slug', 'Review']
+      : activeTab === 'profiles'
       ? ['Country', 'ISO codes', 'Calling codes', 'Time zones', 'Review']
       : activeTab === 'areas'
         ? ['Area', 'Level', 'Country', 'Parent', 'Official code', 'Review']
@@ -216,7 +229,9 @@ export function PlatformGkMasterDataPage() {
           <Table.Thead><Table.Tr>{head.map((label) => <Table.Th key={label}>{label}</Table.Th>)}</Table.Tr></Table.Thead>
           <Table.Tbody>
             {data.map((row) => {
-              const cells = activeTab === 'profiles'
+              const cells = activeTab === 'entities'
+                ? [entityName(row._id), row.entityType, row.knowledgeScope, row.entityCode, row.slug]
+                : activeTab === 'profiles'
                 ? [entityName(row.countryEntityId), [row.iso3166Alpha2, row.iso3166Alpha3, row.iso3166NumericCode].filter(Boolean).join(' / ') || '—', (row.callingCodes || []).join(', ') || '—', (row.timeZones || []).join(', ') || '—']
                 : activeTab === 'areas'
                   ? [entityName(row.administrativeAreaEntityId), row.administrativeLevel, entityName(row.countryEntityId), entityName(row.parentAreaEntityId), row.officialCode || '—']
@@ -237,6 +252,7 @@ export function PlatformGkMasterDataPage() {
   const renderForm = () => {
     const countrySelect = <Select label="Country" searchable data={entityOptions('COUNTRY')} value={String(form.countryEntityId || '')} onChange={(v) => setField('countryEntityId', v)} required />;
     const sourcesSelect = <MultiSelect label="Source references" searchable data={sourceOptions} value={Array.isArray(form.sourceIds) ? form.sourceIds : []} onChange={(v) => setField('sourceIds', v)} required />;
+    if (activeTab === 'entities') return <></>;
     if (activeTab === 'profiles') return <>
       {countrySelect}
       <Group grow><TextInput label="ISO alpha-2" maxLength={2} value={String(form.iso3166Alpha2)} onChange={(e) => setField('iso3166Alpha2', e.currentTarget.value)} /><TextInput label="ISO alpha-3" maxLength={3} value={String(form.iso3166Alpha3)} onChange={(e) => setField('iso3166Alpha3', e.currentTarget.value)} /><TextInput label="ISO numeric" maxLength={3} value={String(form.iso3166NumericCode)} onChange={(e) => setField('iso3166NumericCode', e.currentTarget.value)} /></Group>
@@ -296,7 +312,8 @@ export function PlatformGkMasterDataPage() {
         </div>
         <Group>
           <Button variant="default" leftSection={<IconRefresh size={16} />} onClick={() => void load()}>Refresh</Button>
-          <Button leftSection={<IconPlus size={16} />} onClick={openCreate}>Add {tabLabels[activeTab].replace(/s$/, '')}</Button>
+          <Button variant="light" leftSection={<IconPlus size={16} />} onClick={() => setSourceOpened(true)}>Register source</Button>
+          <Button leftSection={<IconPlus size={16} />} onClick={openCreate}>Add {activeTab === 'entities' ? 'entity' : tabLabels[activeTab].replace(/s$/, '')}</Button>
         </Group>
       </Group>
 
