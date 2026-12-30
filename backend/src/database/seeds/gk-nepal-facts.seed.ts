@@ -46,7 +46,7 @@ const facts: Fact[] = [
       { key: 'POPULATION', valueType: 'NUMBER', semanticType: 'NUMBER', numberValue: 29164578 },
       { key: 'CENSUS_DAY', valueType: 'DATE', semanticType: 'DATE', dateValue: new Date('2021-11-25T00:00:00.000Z') },
     ],
-    source: { name: 'National Statistics Office — National Population and Housing Census 2021, National Report', url: 'https://censusnepal.cbs.gov.np/results/files/national/census_National_Report%20_final.pdf', locator: 'National Report; national population total; census day 25 November 2021' },
+    source: { name: 'National Statistics Office — National Population and Housing Census 2021, National Report', url: 'https://censusnepal.cbs.gov.np/results/files/result-folder/National%20Report_English.pdf', locator: 'National Report; national population total; census day 25 November 2021' },
     tags: ['census', 'population', '2021'],
   },
   ...[
