@@ -56,6 +56,50 @@ export class GkKnowledgeSource {
 }
 export const GkKnowledgeSourceSchema = SchemaFactory.createForClass(GkKnowledgeSource);
 
+@Schema({ _id: false })
+export class GkKnowledgeMeasurement {
+  @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 })
+  metric: string;
+
+  @Prop({ type: Number, required: true })
+  value: number;
+
+  @Prop({ required: true, trim: true, maxlength: 40 })
+  unit: string;
+
+  @Prop({ type: Number })
+  normalizedValue?: number;
+
+  @Prop({ trim: true, maxlength: 40 })
+  normalizedUnit?: string;
+
+  @Prop({ trim: true, maxlength: 500 })
+  measurementMethod?: string;
+
+  @Prop({ trim: true, maxlength: 1000 })
+  measurementContext?: string;
+
+  @Prop({ type: Date })
+  referenceDate?: Date;
+}
+export const GkKnowledgeMeasurementSchema = SchemaFactory.createForClass(GkKnowledgeMeasurement);
+
+@Schema({ _id: false })
+export class GkKnowledgeGeographicScope {
+  @Prop({ type: Types.ObjectId, ref: 'GkEntity' })
+  continentEntityId?: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'GkEntity' })
+  countryEntityId?: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'GkEntity' })
+  administrativeAreaEntityId?: Types.ObjectId;
+
+  @Prop({ type: Types.ObjectId, ref: 'GkEntity' })
+  locationEntityId?: Types.ObjectId;
+}
+export const GkKnowledgeGeographicScopeSchema = SchemaFactory.createForClass(GkKnowledgeGeographicScope);
+
 @Schema({ timestamps: true, collection: 'gk_knowledge_records' })
 export class GkKnowledgeRecord {
   @Prop({ type: String, enum: ['global'], default: 'global', required: true }) scope: 'global';
@@ -87,5 +131,7 @@ export const GkKnowledgeRecordSchema = SchemaFactory.createForClass(GkKnowledgeR
 skipSchoolTenant(GkKnowledgeRecordSchema);
 GkKnowledgeRecordSchema.index({ knowledgeScope: 1, categoryId: 1, subcategoryId: 1, topicId: 1, status: 1 });
 GkKnowledgeRecordSchema.index({ recordType: 1, title: 1 });
+GkKnowledgeRecordSchema.index({ subjectEntityId: 1, predicate: 1, status: 1, verificationStatus: 1 });
+GkKnowledgeRecordSchema.index({ objectEntityId: 1, predicate: 1, status: 1, verificationStatus: 1 });
 GkKnowledgeRecordSchema.index({ status: 1, verificationStatus: 1, updatedAt: -1 });
 GkKnowledgeRecordSchema.index({ title: 'text', titleNepali: 'text', description: 'text', aliases: 'text' });
