@@ -105,6 +105,19 @@ Access follows the underlying content lifecycle: Platform Admin controls canonic
 
 Implementation status: this branch currently contains the independent GK data foundation and question-generation pipeline; a dedicated GK Notes collection/workspace and its backlinks are not yet implemented. They should be added against these existing references rather than introducing duplicate entity, source, or fact collections.
 
+## GK Notes implementation
+
+The `gk_notes` collection stores authored learning notes without duplicating canonical factual records. A note has bilingual title/summary fields, ordered content sections, a single GK knowledge scope, editorial lifecycle and many-to-many references to taxonomy categories, canonical entities, knowledge records, registered sources, geographic profiles, community profiles, comparison snapshots and GK questions.
+
+- Platform Admin creates notes as `draft + needs_review`; creation never publishes or verifies a note.
+- Category and knowledge-record links must match the note's `NEPAL`, `WORLD` or `IQ` scope. All linked references must exist.
+- Publication rechecks linked entities, facts, sources, profiles, comparison snapshots and questions against their current approved/published state. If a linked item is no longer eligible, publication is blocked.
+- School readers, students and parents can list only `published + verified` notes. Platform Admin can inspect all editorial states.
+- Notes can be filtered by scope, taxonomy category, entity and knowledge record. These fields provide the first backlink lookup path from canonical GK data to explanatory notes.
+- APIs: `GET /api/gk/notes`, `POST /api/gk/notes`, `PATCH /api/gk/notes/:id/review`.
+
+This is the first backend slice. Note editing/version history, UI workspaces, and automatic stale-note notifications/backlink panels remain to be implemented. `contentVersion` is initialized on creation; it is not yet a full revision-history system.
+
 ## Publication rules
 
 - Create/import never accepts pre-verified or pre-approved facts.
