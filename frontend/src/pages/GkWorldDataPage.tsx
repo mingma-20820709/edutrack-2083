@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Accordion, Alert, Badge, Card, Group, Loader, Select, Stack, Table, Tabs,
+  Accordion, Alert, Badge, Card, Group, Loader, Modal, Select, Stack, Table, Tabs,
   Text, TextInput, Title,
 } from '@mantine/core';
 import { IconGlobe, IconSearch } from '@tabler/icons-react';
@@ -20,6 +20,7 @@ type MembershipRelation = { organizationEntityId: string; membershipStatus: stri
 type EntityRelationship = { _id: string; fromEntityId: string; toEntityId: string; relationshipType: string; validFrom?: string; validUntil?: string };
 type GeographicProfile = { featureEntityId: string; featureType: string; measurements: Array<{ metric: string; value: number; unit: string; normalizedValue?: number; normalizedUnit?: string; measurementContext?: string }>; locationPoints?: Array<{ label: string; latitude: number; longitude: number }>; flowDirection?: string; elevationReference?: string };
 type CommunityProfile = { communityEntityId: string; countryEntityIds: string[]; languageEntityIds: string[]; classificationClaims: Array<{ classificationSystem: string; classificationLabel: string; geographicScopeEntityId?: string; validFrom?: string; validUntil?: string }>; populationClaims: Array<{ population: number; referenceDate: string; populationBasis: string; geographicScopeEntityId: string }> };
+type LinkedNote = { _id: string; title: string; titleNepali?: string; summary?: string; summaryNepali?: string };
 
 async function fetchAllPages<T>(url: string, params: Record<string, string | number> = {}) {
   const first = await api.get<{ items: T[]; pages: number }>(url, { params: { ...params, page: 1, limit: 100 } });
@@ -52,6 +53,9 @@ export function GkWorldDataPage() {
   const [loadingCountries, setLoadingCountries] = useState(true);
   const [loadingDetails, setLoadingDetails] = useState(false);
   const [error, setError] = useState('');
+  const [linkedNotes, setLinkedNotes] = useState<LinkedNote[]>([]);
+  const [notesOpened, setNotesOpened] = useState(false);
+  const [notesLoading, setNotesLoading] = useState(false);
 
   const loadCountries = useCallback(async () => {
     setLoadingCountries(true);
@@ -127,6 +131,23 @@ export function GkWorldDataPage() {
 
   useEffect(() => { void loadCountryDetails(); }, [loadCountryDetails]);
 
+  const loadLinkedNotes = async () => {
+    if (!selectedCountryId) return;
+    setNotesOpened(true);
+    setNotesLoading(true);
+    setLinkedNotes([]);
+    try {
+      const response = await api.get<{ items: LinkedNote[] }>('/gk/notes', {
+        params: { entityId: selectedCountryId, page: 1, limit: 100 },
+      });
+      setLinkedNotes(response.data.items || []);
+    } catch {
+      setError('Could not load notes linked to this country.');
+    } finally {
+      setNotesLoading(false);
+    }
+  };
+
   const entityName = (id?: string) => {
     if (!id) return '—';
     const entity = [...countries, ...languages, ...currencies, ...areas, ...organizations, ...symbolEntities, ...cities, ...geographicEntities].find((item) => item._id === id);
@@ -161,6 +182,19 @@ export function GkWorldDataPage() {
         </Stack>
       </Card>
 
+      <Modal opened={notesOpened} onClose={() => setNotesOpened(false)} title={selectedCountry ? "GK Notes related to " + (selectedCountry.names.english || selectedCountry.names.primary) : "Related GK Notes"} size="lg">
+        <Stack>
+          {notesLoading ? <Group justify="center" py="md"><Loader size="sm" /></Group> : linkedNotes.length ? linkedNotes.map((note) => (
+            <Card key={note._id} withBorder radius="md" p="sm">
+              <Text fw={600}>{note.title}</Text>
+              {note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>}
+              {note.summary && <Text size="sm" mt={6}>{note.summary}</Text>}
+              {note.summaryNepali && <Text size="sm" c="dimmed">{note.summaryNepali}</Text>}
+            </Card>
+          )) : <Text size="sm" c="dimmed">No published GK Notes are currently linked to this country.</Text>}
+        </Stack>
+      </Modal>
+
       {selectedCountry && <Card withBorder radius="lg" p="md">
         <Group justify="space-between" mb="md">
           <div>
@@ -168,6 +202,7 @@ export function GkWorldDataPage() {
             {selectedCountry.names.nepali && <Text c="dimmed">{selectedCountry.names.nepali}</Text>}
           </div>
           <Badge variant="light">{selectedCountry.entityType}</Badge>
+          <Button size="sm" variant="light" onClick={() => void loadLinkedNotes()}>Related GK Notes</Button>
         </Group>
         {loadingDetails ? <Group justify="center" py="xl"><Loader size="sm" /></Group> : (
           <Tabs defaultValue="overview">
