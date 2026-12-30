@@ -6,6 +6,9 @@ import { GkCategory, GkCategorySchema } from './schemas/gk-category.schema.js';
 import { GkQuestion, GkQuestionSchema } from './schemas/gk-question.schema.js';
 import { GkKnowledgeRecord, GkKnowledgeRecordSchema } from './schemas/gk-knowledge-record.schema.js';
 import { GkQuestionReport, GkQuestionReportSchema } from './schemas/gk-question-report.schema.js';
+import { GkEntity, GkEntitySchema } from './schemas/gk-entity.schema.js';
+import { GkSource, GkSourceSchema } from './schemas/gk-source.schema.js';
+import { GkEntityRelationship, GkEntityRelationshipSchema } from './schemas/gk-entity-relationship.schema.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -13,6 +16,9 @@ import { GkQuestionReport, GkQuestionReportSchema } from './schemas/gk-question-
     { name: GkQuestion.name, schema: GkQuestionSchema },
     { name: GkKnowledgeRecord.name, schema: GkKnowledgeRecordSchema },
     { name: GkQuestionReport.name, schema: GkQuestionReportSchema },
+    { name: GkEntity.name, schema: GkEntitySchema },
+    { name: GkSource.name, schema: GkSourceSchema },
+    { name: GkEntityRelationship.name, schema: GkEntityRelationshipSchema },
   ])],
   controllers: [GkController],
   providers: [GkService],
