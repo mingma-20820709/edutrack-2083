@@ -1,6 +1,7 @@
 export type VersionedReferenceRow = {
   code?: string;
   curriculumVersionCode?: string;
+  parentCode?: string | null;
 };
 
 export type ImportReadinessInput = {
@@ -14,6 +15,17 @@ export type ImportReadiness = {
   importerEligible: boolean;
   blockedReasons: string[];
 };
+
+export function withInheritedCurriculumVersion<T extends VersionedReferenceRow>(
+  source: T,
+  parentRows: VersionedReferenceRow[] | undefined,
+): T {
+  if (source.curriculumVersionCode || !source.parentCode) return source;
+  const parent = parentRows?.find((candidate) => candidate.code === source.parentCode);
+  return parent?.curriculumVersionCode
+    ? { ...source, curriculumVersionCode: parent.curriculumVersionCode }
+    : source;
+}
 
 export function hasVersionAwareReference(
   rows: VersionedReferenceRow[] | undefined,
