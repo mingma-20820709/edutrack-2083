@@ -10,7 +10,7 @@ import api from '../lib/api';
 type TabKey = 'definitions' | 'snapshots' | 'templates' | 'jobs';
 type Entity = { _id: string; entityType: string; names: { primary: string; english?: string } };
 type Category = { _id: string; name: string; parentId?: string | null; knowledgeScope?: string };
-type Definition = { _id: string; comparisonCode: string; name: string; comparisonFamily: string; metric: string; direction: string; applicableEntityTypes: string[]; allowedScopes: string[]; minimumComparableEntities: number };
+type Definition = { _id: string; comparisonCode: string; name: string; comparisonFamily: string; metric: string; direction: string; applicableEntityTypes: string[]; allowedScopes: string[]; knowledgeScopes: string[]; minimumComparableEntities: number };
 type Snapshot = { _id: string; comparisonCode: string; scope: string; scopeEntityId?: string; entityType: string; metric: string; direction: string; referenceDate: string; rankedEntities: Array<{ entityId: string; rank: number; measuredValue: number; unit: string }>; verificationStatus: string; publicationStatus: string };
 type Template = { _id: string; templateCode: string; name: string; knowledgeScopes: string[]; questionPattern: { english: string; nepali?: string }; allowedDifficulties: string[]; applicableEntityTypes: string[] };
 type Job = { _id: string; jobCode: string; status: string; requestedCount: number; generatedCount: number; rejectedCount: number; comparisonCodes: string[]; createdAt?: string; warnings?: string[] };
@@ -198,7 +198,9 @@ export function PlatformGkComparisonsPage() {
 
   const openGenerate = (snapshot: Snapshot) => {
     setSelectedSnapshot(snapshot);
-    const compatible = templates.find((item) => item.applicableEntityTypes.includes(snapshot.entityType));
+    const definition = definitions.find((item) => item.comparisonCode === snapshot.comparisonCode);
+    const compatible = templates.find((item) => item.applicableEntityTypes.includes(snapshot.entityType)
+      && item.knowledgeScopes.some((scope) => definition?.knowledgeScopes.includes(scope)));
     const compatibleCategory = rootCategories.find((item) => compatible?.knowledgeScopes.includes(item.knowledgeScope || ''));
     setGenerationForm({ templateId: compatible?._id || '', categoryId: compatibleCategory?._id || '', subcategoryId: '', topicId: '', difficulty: '', requestedCount: 10 });
     setGenerationOpened(true);
