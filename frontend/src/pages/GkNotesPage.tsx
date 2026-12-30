@@ -36,6 +36,8 @@ export function GkNotesPage() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [scope, setScope] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const [referenceType, setReferenceType] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [opened, setOpened] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -54,7 +56,7 @@ export function GkNotesPage() {
     setLoading(true);
     try {
       const [noteResponse, categoryResponse, entityResponse, factResponse, sourceResponse, geographicResponse, communityResponse, comparisonResponse, questionResponse] = await Promise.all([
-        api.get('/gk/notes', { params: { knowledgeScope: scope || undefined, search: search.trim() || undefined, page: 1, limit: 100 } }),
+        api.get('/gk/notes', { params: { knowledgeScope: scope || undefined, search: search.trim() || undefined, ...(referenceType && referenceId ? { [referenceType]: referenceId } : {}), page: 1, limit: 100 } }),
         api.get<Category[]>('/gk/categories'),
         api.get<{ items: Entity[] }>('/gk/entities', { params: { page: 1, limit: 100 } }),
         api.get<{ data: Fact[] }>('/gk/knowledge-records', { params: { page: 1, limit: 100, status: isPlatformAdmin ? undefined : 'approved' } }),
@@ -78,7 +80,7 @@ export function GkNotesPage() {
     } finally {
       setLoading(false);
     }
-  }, [scope, search, isPlatformAdmin]);
+  }, [scope, search, isPlatformAdmin, referenceType, referenceId]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -104,6 +106,15 @@ export function GkNotesPage() {
   }), [communityProfiles, entities]);
   const comparisonOptions = useMemo(() => comparisonSnapshots.map((item) => ({ value: item._id, label: `${item.comparisonCode} · ${item.scope} · ${new Date(item.referenceDate).toLocaleDateString()}` })), [comparisonSnapshots]);
   const questionOptions = useMemo(() => questions.map((item) => ({ value: item._id, label: `${item.text.slice(0, 110)}${item.text.length > 110 ? '…' : ''} · ${item.type}` })), [questions]);
+
+  const referenceOptions = useMemo(() => {
+    const optionsByType: Record<string, Array<{ value: string; label: string }>> = {
+      categoryId: categoryOptions, entityId: entityOptions, knowledgeRecordId: factOptions,
+      sourceId: sourceOptions, geographicProfileId: geographicOptions,
+      communityProfileId: communityOptions, comparisonSnapshotId: comparisonOptions, questionId: questionOptions,
+    };
+    return optionsByType[referenceType || ''] || [];
+  }, [referenceType, categoryOptions, entityOptions, factOptions, sourceOptions, geographicOptions, communityOptions, comparisonOptions, questionOptions]);
 
   const linkedLabels = (ids: string[] | undefined, options: Array<{ value: string; label: string }>) =>
     (ids || []).map((id) => options.find((option) => option.value === id)?.label || `Unavailable reference (${id.slice(-6)})`);
@@ -190,6 +201,8 @@ export function GkNotesPage() {
       <Group align="end">
         <Select label="Knowledge scope" clearable value={scope} onChange={setScope} data={['NEPAL', 'WORLD', 'IQ']} />
         <TextInput label="Search notes" value={search} onChange={(event) => setSearch(event.currentTarget.value)} />
+        <Select label="Filter linked resource" clearable value={referenceType} onChange={(value) => { setReferenceType(value); setReferenceId(null); }} data={[{ value: 'categoryId', label: 'Category' }, { value: 'entityId', label: 'Entity' }, { value: 'knowledgeRecordId', label: 'Knowledge fact' }, { value: 'sourceId', label: 'Source' }, { value: 'geographicProfileId', label: 'Geographic profile' }, { value: 'communityProfileId', label: 'Community profile' }, { value: 'comparisonSnapshotId', label: 'Comparison snapshot' }, { value: 'questionId', label: 'Question' }]} />
+        <Select label="Specific linked resource" searchable clearable disabled={!referenceType} value={referenceId} onChange={setReferenceId} data={referenceOptions} />
       </Group>
       {notes.length === 0 ? <Card withBorder><Group><IconBook2 /><Text c="dimmed">No notes match this filter yet.</Text></Group></Card> : (
         <Stack gap="sm">
