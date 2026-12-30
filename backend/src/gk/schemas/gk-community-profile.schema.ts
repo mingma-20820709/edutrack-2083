@@ -26,7 +26,7 @@ export const GkCommunityClassificationClaimSchema = SchemaFactory.createForClass
 
 @Schema({ _id: false })
 export class GkCommunityPopulationClaim {
-  @Prop({ required: true, min: 1 })
+  @Prop({ required: true, min: 1, validate: { validator: Number.isInteger, message: 'population must be a positive integer' } })
   population: number;
 
   @Prop({ required: true, type: Date })
