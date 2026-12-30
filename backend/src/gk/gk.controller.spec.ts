@@ -24,6 +24,8 @@ describe('GkController access policy', () => {
     'updateKnowledgeRecord',
     'reviewKnowledgeRecord',
     'generateFromKnowledge',
+    'generateFromComparison',
+    'createQuestionTemplate',
     'importQuestions',
     'create',
     'update',
@@ -33,7 +35,7 @@ describe('GkController access policy', () => {
   ] as const;
 
   it('allows authorized school roles to read the published global GK bank', () => {
-    for (const method of ['categories', 'findAll', 'knowledgeRecords'] as const) {
+    for (const method of ['categories', 'findAll', 'knowledgeRecords', 'questionTemplates'] as const) {
       const roles = rolesFor(method);
       expect(roles).toContain(UserRole.PLATFORM_ADMIN);
       expect(roles).toContain(UserRole.ADMIN);
@@ -56,6 +58,8 @@ describe('GkController access policy', () => {
   it('restricts every global question mutation to Platform Admin', () => {
     for (const method of [
       'generateFromKnowledge',
+      'generateFromComparison',
+      'createQuestionTemplate',
       'importQuestions',
       'create',
       'update',
