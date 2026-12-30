@@ -47,6 +47,15 @@ Connects canonical entities using typed relationships such as `PART_OF`, `LOCATE
 - Each generated option is grounded in a canonical entity from the same comparison snapshot. Tied rank/value rows are excluded as answer targets so a single-answer MCQ cannot have multiple correct entities; they may still be used as distractors. Deterministic generation keys prevent duplicate questions for the same snapshot/template/category/entity combination. The job retains all ranked knowledge-record IDs as provenance; questions are created as `pending + needs_review` and are never auto-published.
 - Generation revalidates snapshot publication, entity lifecycle/publication, source traceability, fact verification, metric compatibility and fact validity at the snapshot reference date. Requests are capped to the number of usable ranked entities; at least four are required for four-option MCQs.
 
+## Geographic feature profiles
+
+- `gk_geographic_profiles` stores typed profiles for rivers, lakes, mountains, deserts, islands, oceans, seas, waterfalls, glaciers, national parks, temples and heritage sites.
+- Profiles link canonical feature entities to one or more countries and administrative areas, with country/area consistency checks.
+- Measurements are typed by metric, value, unit, optional normalized value/unit, context and measured date. Duplicate metrics within one profile are rejected; normalized values must include their units.
+- Optional named coordinate points, river flow direction, source and receiving water bodies, elevation reference and establishment/dissolution dates support geographic and historical questions.
+- Platform Admin creates and reviews profiles with source references. Publication revalidates all linked entities, country/area profiles and sources; school readers only receive verified and published profiles.
+- APIs: `GET/POST /api/gk/geographic-profiles` and `PATCH /api/gk/geographic-profiles/:id/review`.
+
 ## Country and organization data
 
 - `gk_administrative_area_profiles` stores the hierarchy of provinces, states, regions, districts, municipalities, rural municipalities, metropolitan areas and wards, with country, parent-area, administrative-center and official-code references. Parent profiles must belong to the same country and be published before a child profile can be approved.
@@ -100,9 +109,9 @@ The original typed attributes and embedded sources remain supported for backward
 
 ## Next architecture stages
 
-1. Specialized country, administrative-area, language, currency, organization, geographic and celestial profiles.
+1. Extend specialized country, administrative-area, language, currency, organization, geographic and celestial profiles with dedicated screens and richer validation.
 2. Measurement catalog and unit normalization registry.
-3. Platform Admin tables, profile accordions, edit/review modals and school-facing published data pages.
+3. Complete edit/review modals, geographic measurement normalization and source comparison, and school-facing published data pages.
 4. Controlled source-backed seed batches with preview/dry-run before apply.
 
 Do not run bulk GK seed imports until the schema and migration review is complete.
