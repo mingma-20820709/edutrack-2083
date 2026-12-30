@@ -44,6 +44,15 @@ export class GkController {
   private async auditNotesAfterMutation<T>(operation: Promise<T>): Promise<T> {
     const result = await operation;
     try {
+      const comparisonAudit = await this.comparisons.auditPublishedDependencies();
+      if (comparisonAudit.invalidated || comparisonAudit.invalidatedQuestions) {
+        this.logger.warn(`Comparison dependency audit invalidated ${comparisonAudit.invalidated} snapshots and ${comparisonAudit.invalidatedQuestions} questions`);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.error(`GK mutation succeeded but comparison dependency audit failed: ${message}`);
+    }
+    try {
       await this.notes.auditPublishedDependencies();
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
