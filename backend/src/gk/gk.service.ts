@@ -575,6 +575,9 @@ export class GkService {
       if (!item.sources?.length) {
         throw new BadRequestException(`Import row ${index + 1} needs at least one source reference`);
       }
+      if (!item.sources.some((source) => source.url?.trim() || source.locator?.trim())) {
+        throw new BadRequestException(`Import row ${index + 1} needs a source URL or precise source locator`);
+      }
       const identity = [item.knowledgeScope, item.categoryId, item.recordType.trim().toUpperCase(), this.normalizeKnowledgeAnswer(item.title)].join('|');
       if (seen.has(identity)) throw new BadRequestException(`Import contains duplicate title/type/scope at row ${index + 1}`);
       seen.add(identity);
