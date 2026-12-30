@@ -1,0 +1,97 @@
+import { describe, expect, it } from 'vitest';
+import { getImportReadiness, hasVersionAwareReference } from './cdc-master.audit-utils.js';
+
+describe('CDC master audit utilities', () => {
+  describe('hasVersionAwareReference', () => {
+    it('accepts a global reference target', () => {
+      expect(
+        hasVersionAwareReference([{ code: 'SUBJECT-1' }], 'SUBJECT-1', {
+          code: 'NODE-1',
+          curriculumVersionCode: 'CURR-2082',
+        }),
+      ).toBe(true);
+    });
+
+    it('accepts a target in the same curriculum version', () => {
+      expect(
+        hasVersionAwareReference(
+          [{ code: 'GRADE-10', curriculumVersionCode: 'CURR-2082' }],
+          'GRADE-10',
+          { code: 'NODE-1', curriculumVersionCode: 'CURR-2082' },
+        ),
+      ).toBe(true);
+    });
+
+    it('rejects a target from a different curriculum version', () => {
+      expect(
+        hasVersionAwareReference(
+          [{ code: 'GRADE-10', curriculumVersionCode: 'CURR-2078' }],
+          'GRADE-10',
+          { code: 'NODE-1', curriculumVersionCode: 'CURR-2082' },
+        ),
+      ).toBe(false);
+    });
+
+    it('does not let an unversioned record reference a version-specific target', () => {
+      expect(
+        hasVersionAwareReference(
+          [{ code: 'GRADE-10', curriculumVersionCode: 'CURR-2082' }],
+          'GRADE-10',
+          { code: 'NODE-1' },
+        ),
+      ).toBe(false);
+    });
+  });
+
+  describe('getImportReadiness', () => {
+    it('marks a fully verified structurally valid dataset as eligible', () => {
+      expect(
+        getImportReadiness({
+          datasetStatus: 'verified',
+          recordVerificationStatus: { verified: 12 },
+          sourceRecordsHaveCodes: true,
+          hasValidationErrors: false,
+        }),
+      ).toEqual({ importerEligible: true, blockedReasons: [] });
+    });
+
+    it('blocks drafts and records that are not content-verified', () => {
+      const result = getImportReadiness({
+        datasetStatus: 'draft',
+        recordVerificationStatus: { verified: 8, catalog_verified: 1, needs_review: 2, draft: 1 },
+        sourceRecordsHaveCodes: true,
+        hasValidationErrors: false,
+      });
+
+      expect(result.importerEligible).toBe(false);
+      expect(result.blockedReasons).toContain('dataset status is not verified');
+      expect(result.blockedReasons).toContain(
+        'one or more records are not verified (catalog_verified is not content verification)',
+      );
+    });
+
+    it('blocks datasets with missing source codes or structural errors', () => {
+      const result = getImportReadiness({
+        datasetStatus: 'verified',
+        recordVerificationStatus: { verified: 4 },
+        sourceRecordsHaveCodes: false,
+        hasValidationErrors: true,
+      });
+
+      expect(result.importerEligible).toBe(false);
+      expect(result.blockedReasons).toContain('one or more source records lack a code');
+      expect(result.blockedReasons).toContain('structural or reference validation errors exist');
+    });
+
+    it('does not treat an empty dataset as importable', () => {
+      expect(
+        getImportReadiness({
+          datasetStatus: 'verified',
+          recordVerificationStatus: {},
+          sourceRecordsHaveCodes: true,
+          hasValidationErrors: false,
+        }).importerEligible,
+      ).toBe(false);
+    });
+  });
+});
