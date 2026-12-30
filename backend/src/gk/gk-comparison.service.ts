@@ -244,7 +244,7 @@ export class GkComparisonService {
         throw new BadRequestException('Every ranked result must still have an approved, verified and date-valid fact matching the comparison metric');
       }
       if (verifiedRecords.some((record: any) => !record.sources?.some((source: any) =>
-        (source.url && /^https?:\\/\\//i.test(source.url)) || source.locator?.trim(),
+        (source.url && /^https?:\/\//i.test(source.url)) || source.locator?.trim(),
       ))) {
         throw new BadRequestException('Every ranked fact must retain a traceable source before publication');
       }
