@@ -32,7 +32,7 @@ export class GkQuestionGenerationService {
   }
 
   async createTemplate(dto: CreateGkQuestionTemplateDto, userId: string) {
-    if (!/\\{(?:rank|value)\\}/.test(dto.questionPattern.english)) {
+    if (!/\{(?:rank|value)\}/.test(dto.questionPattern.english)) {
       throw new BadRequestException('The English question pattern must include a {rank} or {value} placeholder');
     }
     if (!dto.knowledgeScopes.length || !dto.applicableEntityTypes.length || !dto.allowedDifficulties.length) {
@@ -107,7 +107,7 @@ export class GkQuestionGenerationService {
     if (ranked.some((item: any) => !item.knowledgeRecordIds?.length)) {
       throw new BadRequestException('Every ranked entity must reference at least one source knowledge record');
     }
-    if (!/\\{(?:rank|value)\\}/.test(template.questionPattern.english)) {
+    if (!/\{(?:rank|value)\}/.test(template.questionPattern.english)) {
       throw new BadRequestException('The English question pattern must include a {rank} or {value} placeholder to distinguish generated questions');
     }
     const records = await this.knowledgeModel.find({
