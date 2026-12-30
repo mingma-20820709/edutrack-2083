@@ -47,7 +47,7 @@ export function GkNotesPage() {
   const [historyOpened, setHistoryOpened] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyNoteTitle, setHistoryNoteTitle] = useState('');
-  const [history, setHistory] = useState<Array<{ _id: string; contentVersion: number; action: string; editedBy: string; createdAt: string; snapshot: any }>>([]);
+  const [history, setHistory] = useState<Array<{ _id: string; contentVersion: number; action: string; editedBy: string | { _id: string }; createdAt: string; snapshot: any }>>([]);
   const [form, setForm] = useState({
     title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '',
     knowledgeScope: 'NEPAL' as 'NEPAL' | 'WORLD' | 'IQ',
