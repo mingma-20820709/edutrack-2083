@@ -227,6 +227,9 @@ export class GkCountryDataService {
   async createCountryCurrencyRelation(dto: CreateGkCountryCurrencyRelationDto, userId: string) {
     await this.assertEntityType(dto.countryEntityId, 'COUNTRY');
     await this.assertEntityType(dto.currencyEntityId, 'CURRENCY');
+    if (dto.usageType === 'FORMER' && !dto.validUntil) {
+      throw new BadRequestException('Former currency relations must include the date they ceased to be used');
+    }
     this.assertDateWindow(dto.validFrom, dto.validUntil);
     const sourceIds = this.uniqueIds(dto.sourceIds || []);
     await this.assertSources(sourceIds);
