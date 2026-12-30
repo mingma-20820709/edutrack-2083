@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
-import { getImportReadiness, hasVersionAwareReference } from './cdc-master.audit-utils.js';
+import { getImportReadiness, hasVersionAwareReference, withInheritedCurriculumVersion } from './cdc-master.audit-utils.js';
 
 type Row = {
   code?: string;
@@ -115,17 +115,23 @@ async function main() {
 
     for (const [child, parent] of Object.entries(parentRequired)) {
       for (const row of collections[child] ?? []) {
-        if (!row.parentCode || !hasVersionAwareReference(collections[parent], row.parentCode, row)) {
+        const referenceRow = child === 'cdc_textbook_editions'
+          ? withInheritedCurriculumVersion(row, collections.cdc_textbooks)
+          : row;
+        if (!row.parentCode || !hasVersionAwareReference(collections[parent], row.parentCode, referenceRow)) {
           errors.push(`${name}/${child}/${row.code}: parentCode must reference ${parent} in the same curriculum version (or a global record).`);
         }
       }
     }
     for (const [collection, fields] of Object.entries(references)) {
       for (const row of collections[collection] ?? []) {
+        const referenceRow = collection === 'cdc_textbook_editions'
+          ? withInheritedCurriculumVersion(row, collections.cdc_textbooks)
+          : row;
         for (const [field, target] of Object.entries(fields)) {
           const value = row[field];
           if (value === undefined || value === null || value === '') continue;
-          if (!hasVersionAwareReference(collections[target], value, row)) {
+          if (!hasVersionAwareReference(collections[target], value, referenceRow)) {
             errors.push(`${name}/${collection}/${row.code}: ${field} must reference ${target} in the same curriculum version (or a global record).`);
           }
         }
