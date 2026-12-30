@@ -115,6 +115,26 @@ describe('GkCountryDataService', () => {
     expect(currencyModel).not.toHaveBeenCalled();
   });
 
+  it('prevents a country-language relation from using another country administrative area', async () => {
+    const countryId = new Types.ObjectId();
+    const languageId = new Types.ObjectId();
+    const areaId = new Types.ObjectId();
+    entityModel.findOne
+      .mockReturnValueOnce(selectLean({ _id: countryId }))
+      .mockReturnValueOnce(selectLean({ _id: languageId }))
+      .mockReturnValueOnce(selectLean({ _id: areaId }));
+    administrativeAreaModel.findOne.mockReturnValue(selectLean(null));
+
+    await expect(service.createCountryLanguageRelation({
+      countryEntityId: String(countryId),
+      languageEntityId: String(languageId),
+      recognitionStatus: 'OFFICIAL',
+      scopeLevel: 'PROVINCE',
+      administrativeAreaEntityId: String(areaId),
+    }, String(new Types.ObjectId()))).rejects.toThrow(/must belong to the selected country/);
+    expect(languageModel).not.toHaveBeenCalled();
+  });
+
   it('rejects invalid historical validity windows', async () => {
     const countryId = new Types.ObjectId();
     const currencyId = new Types.ObjectId();
