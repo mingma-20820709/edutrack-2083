@@ -49,6 +49,7 @@ import {
   IconSettings,
   IconSun,
   IconMoon,
+  IconWorld,
 } from '@tabler/icons-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
@@ -68,6 +69,7 @@ const navItems = [
   { group: 'Quiz Management', label: 'Round Library', icon: IconTrophy, path: '/quiz/round-library', roles: quizStaffRoles },
   { group: 'Quiz Management', label: 'Question bank', icon: IconBook, path: '/quiz/questions', roles: ['platform_admin', ...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
   { group: 'Quiz Management', label: 'Independent GK bank', icon: IconBook, path: '/gk-bank', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
+  { group: 'Quiz Management', label: 'World & country reference', icon: IconWorld, path: '/gk-world-data', roles: ['admin', ...academicRoles, ...teachingRoles, 'house_coordinator', 'quiz_coordinator', 'quiz_organizer', 'student', 'parent'] },
   { group: 'Quiz Management', label: 'GK Knowledge Records', icon: IconBook, path: '/gk-knowledge', roles: ['platform_admin'] },
   { group: 'Quiz Management', label: 'Quizzes', icon: IconPlayerPlay, path: '/quiz/manage', roles: quizStaffRoles },
   { group: 'Academic Management', label: 'Houses', icon: IconShieldCheck, path: '/houses-groups', roles: quizStaffRoles },
