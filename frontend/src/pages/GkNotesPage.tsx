@@ -1,0 +1,163 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Badge, Button, Card, Group, Modal, MultiSelect, Select, Stack, Table, Text, TextInput, Textarea, Title } from '@mantine/core';
+import { IconBook2, IconPlus, IconRefresh } from '@tabler/icons-react';
+import { notifications } from '@mantine/notifications';
+import api from '../lib/api';
+import { useAuth } from '../lib/useAuth';
+
+type Note = {
+  _id: string; title: string; titleNepali?: string; slug: string; summary: string;
+  knowledgeScope: 'NEPAL' | 'WORLD' | 'IQ'; publicationStatus: string; verificationStatus: string;
+  categoryIds: string[]; entityIds: string[]; knowledgeRecordIds: string[];
+};
+type Category = { _id: string; name: string; knowledgeScope?: string; parentId?: string | null };
+type Entity = { _id: string; entityType: string; names: { primary: string; english?: string } };
+type Fact = { _id: string; title: string; knowledgeScope: string };
+
+export function GkNotesPage() {
+  const { user } = useAuth();
+  const isPlatformAdmin = user?.role === 'platform_admin';
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [entities, setEntities] = useState<Entity[]>([]);
+  const [facts, setFacts] = useState<Fact[]>([]);
+  const [scope, setScope] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({
+    title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '',
+    knowledgeScope: 'NEPAL' as 'NEPAL' | 'WORLD' | 'IQ',
+    categoryIds: [] as string[], entityIds: [] as string[], knowledgeRecordIds: [] as string[],
+  });
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [noteResponse, categoryResponse, entityResponse, factResponse] = await Promise.all([
+        api.get('/gk/notes', { params: { knowledgeScope: scope || undefined, search: search.trim() || undefined, page: 1, limit: 100 } }),
+        api.get<Category[]>('/gk/categories'),
+        api.get<{ items: Entity[] }>('/gk/entities', { params: { page: 1, limit: 100 } }),
+        api.get<{ data: Fact[] }>('/gk/knowledge-records', { params: { page: 1, limit: 100, status: isPlatformAdmin ? undefined : 'approved' } }),
+      ]);
+      setNotes(noteResponse.data.items || []);
+      setCategories(categoryResponse.data || []);
+      setEntities(entityResponse.data.items || []);
+      setFacts(factResponse.data.data || []);
+    } catch {
+      notifications.show({ title: 'GK Notes could not be loaded', message: 'Check your access and the GK API.', color: 'red' });
+    } finally {
+      setLoading(false);
+    }
+  }, [scope, search, isPlatformAdmin]);
+
+  useEffect(() => { void load(); }, [load]);
+
+  const categoryOptions = useMemo(() => categories
+    .filter((item) => item.knowledgeScope === form.knowledgeScope && item.parentId)
+    .map((item) => ({ value: item._id, label: item.name })), [categories, form.knowledgeScope]);
+  const entityOptions = useMemo(() => entities.map((item) => ({
+    value: item._id, label: item.names.english || item.names.primary,
+  })), [entities]);
+  const factOptions = useMemo(() => facts
+    .filter((item) => item.knowledgeScope === form.knowledgeScope)
+    .map((item) => ({ value: item._id, label: item.title })), [facts, form.knowledgeScope]);
+
+  const create = async () => {
+    if (!form.title.trim() || !form.slug.trim() || !form.summary.trim()) {
+      notifications.show({ title: 'Required fields missing', message: 'Enter a title, slug and summary.', color: 'yellow' });
+      return;
+    }
+    setSaving(true);
+    try {
+      await api.post('/gk/notes', {
+        ...form, title: form.title.trim(), slug: form.slug.trim().toLowerCase().replace(/\s+/g, '-'),
+        summary: form.summary.trim(), sections: [],
+      });
+      notifications.show({ title: 'GK Note created', message: 'It is saved as a draft and needs Platform Admin review.', color: 'green' });
+      setOpened(false);
+      setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [] });
+      await load();
+    } catch (error: any) {
+      const message = error?.response?.data?.message;
+      notifications.show({ title: 'Could not create GK Note', message: Array.isArray(message) ? message.join(', ') : message || 'Check the linked references.', color: 'red' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const review = async (note: Note, status: 'approved' | 'rejected') => {
+    try {
+      await api.patch(`/gk/notes/${note._id}/review`, { status });
+      notifications.show({ title: status === 'approved' ? 'Note published' : 'Note rejected', message: note.title, color: status === 'approved' ? 'green' : 'yellow' });
+      await load();
+    } catch (error: any) {
+      const message = error?.response?.data?.message;
+      notifications.show({ title: 'Review failed', message: Array.isArray(message) ? message.join(', ') : message || 'Linked GK evidence may no longer be publishable.', color: 'red' });
+    }
+  };
+
+  return (
+    <Stack gap="lg">
+      <Group justify="space-between" align="center">
+        <div>
+          <Title order={2}>GK Notes</Title>
+          <Text c="dimmed" size="sm">Learning notes connected to canonical GK facts, entities, sources and questions.</Text>
+        </div>
+        <Group>
+          <Button variant="light" leftSection={<IconRefresh size={16} />} onClick={() => void load()} loading={loading}>Refresh</Button>
+          {isPlatformAdmin && <Button leftSection={<IconPlus size={16} />} onClick={() => setOpened(true)}>Create note</Button>}
+        </Group>
+      </Group>
+      <Group align="end">
+        <Select label="Knowledge scope" clearable value={scope} onChange={setScope} data={['NEPAL', 'WORLD', 'IQ']} />
+        <TextInput label="Search notes" value={search} onChange={(event) => setSearch(event.currentTarget.value)} />
+      </Group>
+      {notes.length === 0 ? <Card withBorder><Group><IconBook2 /><Text c="dimmed">No notes match this filter yet.</Text></Group></Card> : (
+        <Stack gap="sm">
+          {notes.map((note) => (
+            <Card key={note._id} withBorder radius="md">
+              <Group justify="space-between" align="start">
+                <Stack gap={4}>
+                  <Text fw={600}>{note.title}</Text>
+                  {note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>}
+                  <Text size="sm">{note.summary}</Text>
+                  <Group gap="xs">
+                    <Badge variant="light">{note.knowledgeScope}</Badge>
+                    <Badge color={note.publicationStatus === 'published' ? 'green' : note.publicationStatus === 'rejected' ? 'red' : 'yellow'}>{note.publicationStatus}</Badge>
+                    <Text size="xs" c="dimmed">{note.categoryIds.length} categories · {note.entityIds.length} entities · {note.knowledgeRecordIds.length} facts</Text>
+                  </Group>
+                </Stack>
+                {isPlatformAdmin && note.publicationStatus !== 'published' && note.publicationStatus !== 'archived' && (
+                  <Group gap="xs">
+                    <Button size="xs" color="green" onClick={() => void review(note, 'approved')}>Publish</Button>
+                    <Button size="xs" color="red" variant="light" onClick={() => void review(note, 'rejected')}>Reject</Button>
+                  </Group>
+                )}
+              </Group>
+            </Card>
+          ))}
+        </Stack>
+      )}
+      <Modal opened={opened} onClose={() => setOpened(false)} title="Create linked GK Note" size="lg">
+        <Stack>
+          <Select label="Knowledge scope" data={['NEPAL', 'WORLD', 'IQ']} value={form.knowledgeScope} onChange={(value) => setForm((current) => ({ ...current, knowledgeScope: (value || 'NEPAL') as 'NEPAL' | 'WORLD' | 'IQ', categoryIds: [], knowledgeRecordIds: [] }))} />
+          <TextInput label="Title" value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.currentTarget.value }))} required />
+          <TextInput label="Nepali title" value={form.titleNepali} onChange={(event) => setForm((current) => ({ ...current, titleNepali: event.currentTarget.value }))} />
+          <TextInput label="Slug" value={form.slug} onChange={(event) => setForm((current) => ({ ...current, slug: event.currentTarget.value }))} required />
+          <Textarea label="Summary / note content" minRows={5} value={form.summary} onChange={(event) => setForm((current) => ({ ...current, summary: event.currentTarget.value }))} required />
+          <Textarea label="Nepali summary" minRows={3} value={form.summaryNepali} onChange={(event) => setForm((current) => ({ ...current, summaryNepali: event.currentTarget.value }))} />
+          <MultiSelect label="Taxonomy categories" searchable data={categoryOptions} value={form.categoryIds} onChange={(value) => setForm((current) => ({ ...current, categoryIds: value }))} />
+          <MultiSelect label="Canonical entities" searchable data={entityOptions} value={form.entityIds} onChange={(value) => setForm((current) => ({ ...current, entityIds: value }))} />
+          <MultiSelect label="Knowledge records / facts" searchable data={factOptions} value={form.knowledgeRecordIds} onChange={(value) => setForm((current) => ({ ...current, knowledgeRecordIds: value }))} />
+          <Text size="xs" c="dimmed">Notes are saved as drafts. Publishing rechecks the linked facts and sources.</Text>
+          <Group justify="end">
+            <Button variant="default" onClick={() => setOpened(false)}>Cancel</Button>
+            <Button onClick={() => void create()} loading={saving}>Save draft</Button>
+          </Group>
+        </Stack>
+      </Modal>
+    </Stack>
+  );
+}
