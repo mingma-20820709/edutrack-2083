@@ -189,8 +189,12 @@ export class GkController {
 
   @Get('organization-memberships')
   @Roles(...gkReaderRoles)
-  organizationMemberships(@Query('organizationEntityId') organizationEntityId: string, @CurrentUser('role') role: UserRole) {
-    return this.countryData.listOrganizationMemberships(role === UserRole.PLATFORM_ADMIN, organizationEntityId);
+  organizationMemberships(
+    @Query('organizationEntityId') organizationEntityId: string,
+    @Query('memberEntityId') memberEntityId: string,
+    @CurrentUser('role') role: UserRole,
+  ) {
+    return this.countryData.listOrganizationMemberships(role === UserRole.PLATFORM_ADMIN, organizationEntityId, memberEntityId);
   }
 
   @Post('organization-memberships')
