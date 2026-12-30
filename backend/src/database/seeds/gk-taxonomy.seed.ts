@@ -310,7 +310,40 @@ function parseMode(): '--dry-run' | '--apply' {
   return args[0] as '--dry-run' | '--apply';
 }
 
+function validateTaxonomyDefinition() {
+  const nodes: Array<{ slug: string; name: string; nameNepali: string; scope: string; kind: string }> = [];
+  for (const category of taxonomy) {
+    nodes.push({ ...category, kind: 'category' });
+    for (const subcategory of category.subcategories) {
+      nodes.push({ ...subcategory, scope: category.scope, kind: 'subcategory' });
+      for (const topic of topicsBySubcategory[subcategory.slug] ?? []) {
+        nodes.push({ ...topic, scope: category.scope, kind: 'topic' });
+      }
+    }
+  }
+  const seen = new Set<string>();
+  const duplicates: string[] = [];
+  for (const node of nodes) {
+    if (seen.has(node.slug)) duplicates.push(node.slug);
+    seen.add(node.slug);
+  }
+  const knownSubcategories = new Set(taxonomy.flatMap((category) => category.subcategories.map((item) => item.slug)));
+  const orphanTopicGroups = Object.keys(topicsBySubcategory).filter((slug) => !knownSubcategories.has(slug));
+  const incompleteNames = nodes.filter((node) => !node.slug.trim() || !node.name.trim() || !node.nameNepali.trim());
+  const invalidScopes = taxonomy.filter((category) => !['NEPAL', 'WORLD', 'IQ'].includes(category.scope));
+  if (duplicates.length || orphanTopicGroups.length || incompleteNames.length || invalidScopes.length) {
+    throw new Error(`Invalid GK taxonomy definition: ${JSON.stringify({
+      duplicateSlugs: [...new Set(duplicates)],
+      orphanTopicGroups,
+      incompleteNames: incompleteNames.map((node) => ({ slug: node.slug, kind: node.kind })),
+      invalidScopes: invalidScopes.map((node) => node.slug),
+    })}`);
+  }
+  return { nodes: nodes.length, uniqueSlugs: seen.size, duplicateSlugs: 0, orphanTopicGroups: 0, bilingualNamesComplete: true };
+}
+
 async function main() {
+  const definitionAudit = validateTaxonomyDefinition();
   const mode = parseMode();
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
   await mongoose.connect(process.env.MONGODB_URI);
@@ -391,6 +424,7 @@ async function main() {
   console.log(JSON.stringify({
     mode: mode === '--apply' ? 'apply' : 'dry-run',
     scopes: ['NEPAL', 'WORLD', 'IQ'],
+    definitionAudit,
     categories: taxonomy.length,
     subcategories: subcategoryCount,
     topics: topicCount,
