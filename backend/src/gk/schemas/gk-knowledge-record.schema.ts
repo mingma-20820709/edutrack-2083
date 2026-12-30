@@ -80,6 +80,10 @@ export class GkKnowledgeMeasurement {
   measurementContext?: string;
 
   @Prop({ type: Date })
+  measuredAt?: Date;
+
+  // Retained for compatibility with earlier measurement imports.
+  @Prop({ type: Date })
   referenceDate?: Date;
 }
 export const GkKnowledgeMeasurementSchema = SchemaFactory.createForClass(GkKnowledgeMeasurement);
