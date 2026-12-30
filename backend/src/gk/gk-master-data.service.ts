@@ -159,7 +159,7 @@ export class GkMasterDataService {
     return relationship.save();
   }
 
-  private async assertSourcesExist(sourceIds: string[]) {
+  private async assertSourcesExist(sourceIds: Array<string | Types.ObjectId>) {
     if (!sourceIds.length) return;
     const sources = await this.sourceModel.find({ _id: { $in: sourceIds } }).select('_id').lean();
     if (sources.length !== sourceIds.length) throw new BadRequestException('One or more GK source references do not exist');
