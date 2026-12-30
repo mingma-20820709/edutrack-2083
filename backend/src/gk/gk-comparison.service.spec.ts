@@ -15,11 +15,12 @@ describe('GkComparisonService', () => {
   const entityModel: any = { find: vi.fn(), findOne: vi.fn() };
   const relationshipModel: any = { find: vi.fn() };
   const geographicProfileModel: any = { find: vi.fn() };
+  const sourceModel: any = { find: vi.fn() };
   let service: GkComparisonService;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    service = new GkComparisonService(definitionModel, snapshotModel, knowledgeModel, entityModel, relationshipModel, geographicProfileModel);
+    service = new GkComparisonService(definitionModel, snapshotModel, knowledgeModel, entityModel, relationshipModel, geographicProfileModel, sourceModel);
   });
 
   it('requires a comparison definition to compare one entity type at a time', async () => {
