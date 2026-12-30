@@ -43,6 +43,7 @@ import { MonthlyAttendancePage } from './pages/MonthlyAttendancePage';
 import { QuestionBankPage } from './pages/quiz/QuestionBankPage';
 import { GkBankPage } from './pages/quiz/GkBankPage';
 import { GkKnowledgeRecordsPage } from './pages/quiz/GkKnowledgeRecordsPage';
+import { GkNotesPage } from './pages/GkNotesPage';
 import { GkWorldDataPage } from './pages/GkWorldDataPage';
 import { QuizzesPage } from './pages/quiz/QuizzesPage';
 import { SelectionManagementPage } from './pages/quiz/SelectionManagementPage';
@@ -100,6 +101,7 @@ function AppRoutes() {
           <Route path="/platform/shared-academic-review" element={<PlatformSharedAcademicReviewPage />} />
           <Route path="/platform/gk-bank" element={<GkBankPage />} />
           <Route path="/platform/gk-knowledge" element={<GkKnowledgeRecordsPage />} />
+          <Route path="/platform/gk-notes" element={<GkNotesPage />} />
           <Route path="/platform/gk-master-data" element={<PlatformGkMasterDataPage />} />
           <Route path="/platform/gk-comparisons" element={<PlatformGkComparisonsPage />} />
           <Route path="/platform/gk-reports" element={<PlatformGkReportsPage />} />
@@ -139,6 +141,9 @@ function AppRoutes() {
           </Route>
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach']} />}>
             <Route path="/quiz/questions" element={<QuestionBankPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['platform_admin', ...allQuizParticipantRoles]} />}>
+            <Route path="/gk-notes" element={<GkNotesPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['platform_admin', 'admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer']} />}>
             <Route path="/gk-bank" element={<GkBankPage />} />
