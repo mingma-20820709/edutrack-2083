@@ -14,6 +14,7 @@ import { GkComparisonDefinition, GkComparisonDefinitionSchema, GkComparisonSnaps
 import { GkQuestionTemplate, GkQuestionTemplateSchema } from './schemas/gk-question-template.schema.js';
 import { GkQuestionGenerationJob, GkQuestionGenerationJobSchema } from './schemas/gk-question-generation-job.schema.js';
 import { GkComparisonService } from './gk-comparison.service.js';
+import { GkQuestionGenerationService } from './gk-question-generation.service.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -30,7 +31,7 @@ import { GkComparisonService } from './gk-comparison.service.js';
     { name: GkQuestionGenerationJob.name, schema: GkQuestionGenerationJobSchema },
   ])],
   controllers: [GkController],
-  providers: [GkService, GkMasterDataService, GkComparisonService],
+  providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService],
   exports: [GkService],
 })
 export class GkModule {}
