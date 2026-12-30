@@ -75,6 +75,10 @@ describe('GkComparisonService', () => {
     expect(snapshot.rankedEntities).toHaveLength(2);
     expect(snapshot.rankedEntities.map((item: any) => item.rank)).toEqual([1, 1]);
     expect(snapshot.rankedEntities.every((item: any) => item.knowledgeRecordIds.length === 1)).toBe(true);
+    const measurementDateGuard = knowledgeModel.find.mock.calls[0][0].$and.find((clause: any) =>
+      clause.$or?.some((condition: any) => Object.prototype.hasOwnProperty.call(condition, 'measurement.measuredAt')),
+    );
+    expect(measurementDateGuard).toBeDefined();
   });
 
   it('deduplicates corroborating measurements for the same entity while retaining all fact references', async () => {
