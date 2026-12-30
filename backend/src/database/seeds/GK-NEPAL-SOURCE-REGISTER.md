@@ -38,17 +38,19 @@ Use the existing taxonomy slugs below when authoring records. These are intended
 
 The taxonomy currently permits a subcategory without a topic. Do not invent topic nodes solely to satisfy a question-bank hierarchy; add a topic only when it represents a real, useful content grouping.
 
-## Initial candidate knowledge records
+## Batch 01 — seed prepared, not applied
 
-These are candidates for source-backed authoring, not ready-to-import rows:
+The first structured seed is implemented at `backend/src/database/seeds/gk-nepal-facts.seed.ts` with the command `npm run seed:gk-nepal-facts -- --dry-run` (run from `backend`). It prepares 11 candidate records: Article 56(1) state structure; national census population; seven provincial census population records; Sagarmatha National Park establishment date; and UNESCO inscription year. The script resolves taxonomy by stable slugs, checks for existing records by category/type/title, inserts only missing records, and leaves every inserted row `pending` and `unverified`. It does not update or delete existing records and does not generate questions.
 
-1. Constitution of Nepal — promulgation/commencement date, with the exact distinction between promulgation and commencement retained.
-2. Constitution of Nepal — three-tier state structure, sourced to the relevant constitutional article.
-3. National symbols of Nepal — each symbol as its own attribute/fact, with Article 9 locator.
-4. Nepal population — 2021 census total, explicitly dated and labelled as census data.
-5. Provincial population — seven separate province values from the 2021 census table, each linked to the same census source and table locator.
-6. Sagarmatha National Park — UNESCO World Heritage inscription year and property area.
-7. Sagarmatha National Park — location and major natural/cultural attributes, with UNESCO source provenance.
+The script has not been run against a database. Review its dry-run output and the evidence before any `--apply` run. The disputed park-area value is intentionally excluded.
+
+## Remaining candidate knowledge records
+
+Potential follow-up candidates, requiring separate source and wording review:
+
+1. Constitution of Nepal — promulgation and commencement dates, retaining the exact distinction between them.
+2. National symbols of Nepal — each symbol as its own attribute/fact, with Article 9 locator.
+3. Sagarmatha National Park — location and major natural/cultural attributes, with UNESCO/government source provenance.
 
 ## Authoring rules for this register
 
