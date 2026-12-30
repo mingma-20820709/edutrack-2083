@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
-import { getImportReadiness, hasVersionAwareReference, withInheritedCurriculumVersion } from './cdc-master.audit-utils.js';
+import { getImportReadiness, getSourceProvenanceReadiness, hasVersionAwareReference, withInheritedCurriculumVersion } from './cdc-master.audit-utils.js';
 
 type Row = {
   code?: string;
@@ -69,6 +69,7 @@ async function main() {
     const dataset = JSON.parse(await readFile(resolve(root, name), 'utf8')) as Dataset;
     const collections = dataset.collections ?? {};
     const sourceCodes = new Set((dataset.sources ?? []).map((source) => source.code).filter((code): code is string => Boolean(code)));
+    const referencedSourceCodes = new Set<string>();
     const beforeErrors = errors.length;
     const fileCounts: Record<string, number> = {};
     const recordStatuses: Record<string, number> = {};
@@ -96,6 +97,7 @@ async function main() {
           errors.push(`${name}/${collection}/${row.code}: sourceCodes is empty.`);
         } else {
           for (const sourceCode of row.sourceCodes) {
+            referencedSourceCodes.add(sourceCode);
             if (!sourceCodes.has(sourceCode)) errors.push(`${name}/${collection}/${row.code}: unknown sourceCode ${sourceCode}.`);
           }
         }
@@ -160,18 +162,22 @@ async function main() {
       }
     }
 
+    const provenance = getSourceProvenanceReadiness({
+      datasetSourceCodes: [...sourceCodes],
+      referencedSourceCodes: [...referencedSourceCodes],
+      registeredSources: [...registeredSources.entries()].map(([code, source]) => ({
+        code,
+        verificationStatus: source.verificationStatus,
+      })),
+    });
     const readiness = getImportReadiness({
       datasetStatus: dataset.status,
       recordVerificationStatus: recordStatuses,
       sourceRecordsHaveCodes: [...(dataset.sources ?? [])].every((source) => Boolean(source.code)),
       hasValidationErrors: errors.length > beforeErrors,
+      hasSourceProvenanceErrors: !provenance.provenanceEligible,
     });
     const { importerEligible, blockedReasons } = readiness;
-    const unregisteredSourceCodes = [...sourceCodes].filter((code) => !registeredSources.has(code));
-    const nonVerifiedRegisteredSources = [...sourceCodes].filter((code) => {
-      const status = registeredSources.get(code)?.verificationStatus;
-      return status !== undefined && status !== 'verified';
-    });
     perDataset.push({
       file: basename(name),
       datasetCode: dataset.datasetCode,
@@ -182,9 +188,11 @@ async function main() {
       importerEligible,
       blockedReasons,
       sourceEvidence: {
-        referencedSourceCodes: sourceCodes.size,
-        unregisteredSourceCodes,
-        nonVerifiedRegisteredSources,
+        datasetSourceCodes: sourceCodes.size,
+        recordReferencedSourceCodes: referencedSourceCodes.size,
+        provenanceEligible: provenance.provenanceEligible,
+        missingFromRegister: provenance.missingFromRegister,
+        nonVerifiedRegisteredSources: provenance.nonVerifiedRegisteredSources,
       },
       collections: fileCounts,
     });
@@ -198,8 +206,8 @@ async function main() {
     collections: collectionTotals,
     recordVerificationStatus: verificationTotals,
     readinessPolicy: {
-      importerEligible: 'Mirrors the current importer gates: dataset status verified, all records verified, source codes present, and structural/reference checks pass.',
-      sourceEvidence: 'Reported separately. Catalogue-verified source metadata is not treated as verification of curriculum content.',
+      importerEligible: 'Requires dataset status verified, all records verified, source codes present, structural/reference checks pass, and every dataset/record source code to be registered with verificationStatus verified.',
+      sourceEvidence: 'Every cited source must be present in source-register.json and marked verified; catalog_verified and needs_review are not sufficient for content import.',
       limitation: 'The audit does not import data and does not certify that a human reviewer has checked every cited source page.',
     },
     errors: errors.length,
