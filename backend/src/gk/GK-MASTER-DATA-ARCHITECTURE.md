@@ -49,6 +49,7 @@ Connects canonical entities using typed relationships such as `PART_OF`, `LOCATE
 
 ## Country and organization data
 
+- `gk_administrative_area_profiles` stores the hierarchy of provinces, states, regions, districts, municipalities, rural municipalities, metropolitan areas and wards, with country, parent-area, administrative-center and official-code references. Parent profiles must belong to the same country and be published before a child profile can be approved.
 - `gk_country_profiles` stores stable country identifiers and operational metadata: ISO 3166 alpha-2/alpha-3/numeric codes, calling codes, internet domains, time zones, driving side, week start, date/postal formats and emergency numbers.
 - `gk_country_language_relations` records language recognition (official, national, working, recognized, minority or sign language), national/provincial/regional/local scope, optional administrative-area reference and historical validity dates.
 - `gk_country_currency_relations` records official, legal-tender, accounting, parallel and former currency use with validity dates.
@@ -91,6 +92,7 @@ The original typed attributes and embedded sources remain supported for backward
 - `GET /api/gk/question-templates` and `POST /api/gk/question-templates`: browse and create Platform Admin question templates.
 - `POST /api/gk/questions/generate-from-comparison`: create pending MCQs from an approved comparison snapshot, assigning the selected global category and optional subcategory/topic.
 - `GET /api/gk/question-generation-jobs`: inspect Platform Admin generation history.
+- `GET/POST /api/gk/administrative-area-profiles` and `PATCH /api/gk/administrative-area-profiles/:id/review`: hierarchical administrative areas.
 - `GET/POST /api/gk/country-profiles` and `PATCH /api/gk/country-profiles/:id/review`: stable country profile data.
 - `GET/POST /api/gk/country-language-relations` and `PATCH /api/gk/country-language-relations/:id/review`: source-backed historical language status.
 - `GET/POST /api/gk/country-currency-relations` and `PATCH /api/gk/country-currency-relations/:id/review`: source-backed currency history.
