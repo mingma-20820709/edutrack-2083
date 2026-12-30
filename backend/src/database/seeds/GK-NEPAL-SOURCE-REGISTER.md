@@ -38,6 +38,10 @@ Use the existing taxonomy slugs below when authoring records. These are intended
 
 The taxonomy currently permits a subcategory without a topic. Do not invent topic nodes solely to satisfy a question-bank hierarchy; add a topic only when it represents a real, useful content grouping.
 
+## Master data batch 01 — seed prepared, not applied
+
+`backend/src/database/seeds/gk-nepal-master-data.seed.ts` now prepares five source-registry records, nine canonical entities (Nepal, seven provinces and Sagarmatha National Park), and eight sourced relationships (seven province-to-Nepal memberships and the park's location in Nepal). All new entities and relationships remain pending/unverified. Run `npm run seed:gk-nepal-master-data -- --dry-run` from `backend` first. This is the prerequisite for the fact batch's canonical entity references; do not apply until its preview is reviewed.
+
 ## Batch 01 — seed prepared, not applied
 
 The first structured seed is implemented at `backend/src/database/seeds/gk-nepal-facts.seed.ts` with the command `npm run seed:gk-nepal-facts -- --dry-run` (run from `backend`). It prepares 11 candidate records: Article 56(1) state structure; national census population; seven provincial census population records; Sagarmatha National Park establishment date; and UNESCO inscription year. The script resolves taxonomy by stable slugs, checks for existing records by category/type/title, inserts only missing records, and leaves every inserted row `pending` and `unverified`. It does not update or delete existing records and does not generate questions.
