@@ -246,6 +246,50 @@ describe('GkComparisonService', () => {
     expect(snapshot.rankedEntities.every((item: any) => item.knowledgeRecordIds.length === 0 && item.geographicProfileIds.length === 1)).toBe(true);
   });
 
+  it('limits continent geographic profiles to countries linked to that continent', async () => {
+    const continentId = new Types.ObjectId();
+    const countryIds = [new Types.ObjectId(), new Types.ObjectId()];
+    const riverIds = [new Types.ObjectId(), new Types.ObjectId()];
+    const sourceIds = [new Types.ObjectId(), new Types.ObjectId()];
+    const definitionId = new Types.ObjectId();
+    definitionModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue({
+      _id: definitionId, isActive: true, allowedScopes: ['CONTINENT'], knowledgeScopes: ['WORLD'],
+      applicableEntityTypes: ['RIVER'], minimumComparableEntities: 2, metric: 'LENGTH',
+      direction: 'DESCENDING', requireSameMeasurementContext: true,
+    }) });
+    entityModel.findOne.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue({ _id: continentId }) }),
+    });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(riverIds.map((_id) => ({ _id }))) }),
+    });
+    relationshipModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(countryIds.map((fromEntityId) => ({ fromEntityId }))) }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    geographicProfileModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(riverIds.map((featureEntityId, index) => ({
+        _id: new Types.ObjectId(), featureEntityId, countryEntityIds: [countryIds[index]], sourceIds: [sourceIds[index]],
+        measurements: [{ metric: 'LENGTH', value: 100 - index * 10, unit: 'km', normalizedValue: 100 - index * 10,
+          normalizedUnit: 'km', measurementContext: 'main channel length' }],
+      }))) }),
+    });
+    sourceModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(sourceIds.map((_id) => ({ _id }))) }),
+    });
+
+    await service.calculateSnapshot({
+      comparisonDefinitionId: String(definitionId), scope: 'CONTINENT', scopeEntityId: String(continentId),
+    });
+
+    expect(relationshipModel.find).toHaveBeenCalledWith(expect.objectContaining({
+      relationshipType: 'PART_OF', toEntityId: continentId, verificationStatus: 'verified', publicationStatus: 'published',
+    }));
+    expect(geographicProfileModel.find.mock.calls[0][0].countryEntityIds).toEqual({ $in: countryIds });
+  });
+
   it('does not use geographic profiles for non-geographic entity types', async () => {
     const definitionId = new Types.ObjectId();
     definitionModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue({
