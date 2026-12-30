@@ -3,7 +3,7 @@ import {
   Badge, Button, Card, Checkbox, Group, Loader, Modal, MultiSelect, NumberInput,
   Select, Stack, Table, Tabs, Text, TextInput, Textarea, Title,
 } from '@mantine/core';
-import { IconCheck, IconPlus, IconRefresh, IconSparkles, IconX } from '@tabler/icons-react';
+import { IconCheck, IconPlus, IconRefresh, IconSparkles, IconX, IconShieldCheck } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 
@@ -39,6 +39,7 @@ export function PlatformGkComparisonsPage() {
   const [entities, setEntities] = useState<Record<string, Entity[]>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [auditing, setAuditing] = useState(false);
   const [definitionOpened, setDefinitionOpened] = useState(false);
   const [snapshotOpened, setSnapshotOpened] = useState(false);
   const [templateOpened, setTemplateOpened] = useState(false);
@@ -96,6 +97,27 @@ export function PlatformGkComparisonsPage() {
   }, []);
 
   useEffect(() => { void load(); }, [load]);
+
+  const auditDependencies = async () => {
+    setAuditing(true);
+    try {
+      const response = await api.post('/gk/comparisons/audit-dependencies');
+      const comparisons = response.data?.comparisons || {};
+      const notes = response.data?.notes || {};
+      notifications.show({
+        title: 'GK dependency audit completed',
+        message: `Checked ${comparisons.checked || 0} comparisons; invalidated ${comparisons.invalidated || 0} comparisons and ${comparisons.invalidatedQuestions || 0} questions; rechecked ${notes.checked || 0} notes and invalidated ${notes.invalidated || 0}.`,
+        color: 'teal',
+        autoClose: 10000,
+      });
+      await load();
+    } catch (error: any) {
+      const message = error?.response?.data?.message;
+      notifications.show({ title: 'Dependency audit failed', message: Array.isArray(message) ? message.join(', ') : message || 'Could not revalidate linked GK data.', color: 'red' });
+    } finally {
+      setAuditing(false);
+    }
+  };
 
   const entityOptions = (type: string) => (entities[type] || []).map((item) => ({
     value: item._id, label: item.names.english || item.names.primary,
@@ -239,7 +261,7 @@ export function PlatformGkComparisonsPage() {
           <Title order={2}>Comparisons & Auto-generation</Title>
           <Text c="dimmed" mt={6}>Define measurable comparisons, review historical ranking snapshots, and generate source-backed questions without inventing distractors.</Text>
         </div>
-        <Button variant="default" leftSection={<IconRefresh size={16} />} onClick={() => void load()}>Refresh</Button>
+        <Group gap="xs"><Button variant="light" color="teal" leftSection={<IconShieldCheck size={16} />} loading={auditing} onClick={() => void auditDependencies()}>Audit dependencies</Button><Button variant="default" leftSection={<IconRefresh size={16} />} onClick={() => void load()}>Refresh</Button></Group>
       </Group>
 
       <Tabs value={tab} onChange={(value) => setTab((value as TabKey) || 'definitions')}>
