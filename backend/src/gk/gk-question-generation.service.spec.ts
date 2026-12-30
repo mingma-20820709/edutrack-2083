@@ -73,6 +73,15 @@ describe('GkQuestionGenerationService', () => {
     expect(questionModel.insertMany.mock.calls[0][0][0].options.filter((option: any) => option.isCorrect)).toHaveLength(1);
     expect(result.job.status).toBe('completed');
     expect(result.job.generatedCount).toBe(2);
+
+    questionModel.find.mockReturnValue(selectChain(entityIds.slice(0, 2).map((entityId) => ({
+      generationKey: `comparison:${snapshotId}:template:${templateId}:category:${categoryId}:entity:${entityId}`,
+    }))));
+    await expect(service.generateFromComparison({
+      snapshotId: String(snapshotId), templateId: String(templateId), categoryId: String(categoryId),
+      requestedCount: 2, difficulty: 'medium',
+    }, String(userId))).rejects.toThrow(/already been generated/);
+    expect(questionModel.insertMany).toHaveBeenCalledTimes(1);
   });
 
   it('refuses to generate from an unpublished comparison snapshot', async () => {
