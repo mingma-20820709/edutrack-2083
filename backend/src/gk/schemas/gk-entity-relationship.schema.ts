@@ -6,7 +6,7 @@ export const GK_ENTITY_RELATION_TYPES = [
   'LOCATED_IN', 'PART_OF', 'BORDERS', 'FLOWS_THROUGH', 'ORIGINATES_IN',
   'FLOWS_INTO', 'MEMBER_OF', 'SPOKEN_IN', 'USES_CURRENCY', 'HAS_CAPITAL',
   'HAS_MOON', 'DISCOVERED_BY', 'FOUNDED_BY', 'PARTICIPATED_IN',
-  'LOCATED_AT', 'ASSOCIATED_WITH', 'OTHER',
+  'LOCATED_AT', 'ORBITS', 'ASSOCIATED_WITH', 'OTHER',
 ] as const;
 
 @Schema({ timestamps: true, collection: 'gk_entity_relationships' })
