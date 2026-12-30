@@ -356,8 +356,16 @@ async function main() {
     const actual: Record<string, number> = {};
     for (const name of COLLECTIONS) {
       actual[name] = await db.collection(name).countDocuments(filter);
+      actual[`${name}HashMatched`] = await db.collection(name).countDocuments({
+        ...filter,
+        datasetContentHash,
+      });
     }
     actual.cdc_sources = await db.collection('cdc_sources').countDocuments(filter);
+    actual.cdc_sourcesHashMatched = await db.collection('cdc_sources').countDocuments({
+      ...filter,
+      datasetContentHash,
+    });
     return actual;
   };
 
@@ -380,8 +388,11 @@ async function main() {
       throw new Error('An import manifest is already marked running. Check the previous process before retrying.');
     }
     if (existingManifest?.status === 'completed') {
-      const matches = COLLECTIONS.every((name) => existingCounts[name] === plannedCounts[name]) &&
-        existingCounts.cdc_sources === expectedSourceCount;
+      const matches = COLLECTIONS.every((name) =>
+        existingCounts[name] === plannedCounts[name] &&
+        existingCounts[`${name}HashMatched`] === plannedCounts[name]) &&
+        existingCounts.cdc_sources === expectedSourceCount &&
+        existingCounts.cdc_sourcesHashMatched === expectedSourceCount;
       if (matches) {
         console.log(JSON.stringify({
           result: 'already-imported-and-reconciled',
@@ -479,10 +490,19 @@ async function main() {
 
     const actualCounts = await readActualCounts();
     const mismatches = [
-      ...COLLECTIONS.filter((name) => actualCounts[name] !== plannedCounts[name]).map((name) =>
-        `${name}: expected ${plannedCounts[name]}, found ${actualCounts[name]}`),
+      ...COLLECTIONS.flatMap((name) => [
+        ...(actualCounts[name] !== plannedCounts[name]
+          ? [`${name}: expected ${plannedCounts[name]}, found ${actualCounts[name]}`]
+          : []),
+        ...(actualCounts[`${name}HashMatched`] !== plannedCounts[name]
+          ? [`${name}: expected ${plannedCounts[name]} records with the current dataset hash, found ${actualCounts[`${name}HashMatched`]}`]
+          : []),
+      ]),
       ...(actualCounts.cdc_sources !== expectedSourceCount
         ? [`cdc_sources: expected ${expectedSourceCount}, found ${actualCounts.cdc_sources}`]
+        : []),
+      ...(actualCounts.cdc_sourcesHashMatched !== expectedSourceCount
+        ? [`cdc_sources: expected ${expectedSourceCount} records with the current dataset hash, found ${actualCounts.cdc_sourcesHashMatched}`]
         : []),
     ];
     if (mismatches.length) throw new Error(`Post-import reconciliation failed: ${mismatches.join('; ')}`);
