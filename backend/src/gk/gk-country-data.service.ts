@@ -101,6 +101,9 @@ export class GkCountryDataService {
   }
 
   private assertAdministrativeHierarchy(childLevel: string, parentLevel: string) {
+    if (['CONTINENTAL_REGION', 'PROVINCE', 'STATE', 'REGION'].includes(childLevel)) {
+      throw new BadRequestException(`${childLevel} is a top-level administrative area and cannot have a parent area`);
+    }
     const allowedParents: Record<string, string[]> = {
       DISTRICT: ['PROVINCE', 'STATE', 'REGION'],
       COUNTY: ['STATE', 'REGION', 'PROVINCE'],
