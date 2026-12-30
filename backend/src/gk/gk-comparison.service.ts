@@ -299,7 +299,6 @@ export class GkComparisonService {
       const recordIds = ranked.flatMap((item: any) => (item.knowledgeRecordIds || []).map(String));
       const profileIds = [...new Set(ranked.flatMap((item: any) => (item.geographicProfileIds || []).map(String)))];
       const rawProfileIds = ranked.flatMap((item: any) => (item.geographicProfileIds || []).map(String));
-      const rankedSourceIds = [...new Set(ranked.flatMap((item: any) => (item.sourceIds || []).map(String)))];
       if (profileIds.length !== rawProfileIds.length) {
         throw new BadRequestException('A geographic profile cannot be reused for multiple ranked entities');
       }
