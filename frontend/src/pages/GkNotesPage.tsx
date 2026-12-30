@@ -299,7 +299,7 @@ export function GkNotesPage() {
               <Text size="sm" mt={5}>{revision.snapshot?.summary}</Text>
               {revision.snapshot?.summaryNepali && <Text size="sm" c="dimmed">{revision.snapshot.summaryNepali}</Text>}
               {(revision.snapshot?.sections || []).map((section: any, index: number) => <div key={index}><Text size="sm" fw={600} mt="xs">{section.heading}</Text><Text size="sm" style={{ whiteSpace: 'pre-wrap' }}>{section.body}</Text>{section.bodyNepali && <Text size="sm" c="dimmed" style={{ whiteSpace: 'pre-wrap' }}>{section.bodyNepali}</Text>}</div>)}
-              <Text size="xs" c="dimmed" mt="xs">Editor ID: {String(revision.editedBy?._id || revision.editedBy)}</Text>
+              <Text size="xs" c="dimmed" mt="xs">Editor ID: {String(typeof revision.editedBy === 'object' ? revision.editedBy?._id : revision.editedBy)}</Text>
             </Card>
           )) : <Text size="sm" c="dimmed">No saved revisions are available for this note yet.</Text>}
         </Stack>
