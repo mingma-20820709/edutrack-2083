@@ -89,9 +89,6 @@ export class GkCommunityDataService {
   }
 
   private async validateClaims(classifications: Array<any>, populations: Array<any>, countryIds: Array<string | Types.ObjectId>, areaIds: Array<string | Types.ObjectId>, requirePublished: boolean) {
-    const classificationSourceIds = classifications.flatMap((claim) => claim.sourceIds || []);
-    const populationSourceIds = populations.flatMap((claim) => claim.sourceIds || []);
-    await this.assertSources([...classificationSourceIds, ...populationSourceIds]);
     for (const claim of classifications) {
       this.assertDateWindow(claim.validFrom, claim.validUntil);
       if (claim.geographicScopeEntityId) {
@@ -102,6 +99,7 @@ export class GkCommunityDataService {
         await this.assertEntityType(scopeId, isCountry ? 'COUNTRY' : 'ADMINISTRATIVE_AREA', requirePublished);
       }
       if (!claim.sourceIds?.length) throw new BadRequestException('Every community classification claim must cite at least one source');
+      await this.assertSources(claim.sourceIds);
     }
     for (const claim of populations) {
       const scopeId = String(claim.geographicScopeEntityId);
