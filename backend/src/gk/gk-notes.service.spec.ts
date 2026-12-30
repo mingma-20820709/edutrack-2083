@@ -157,7 +157,7 @@ describe('GkNotesService', () => {
       knowledgeRecordIds: [], sourceIds: [], geographicProfileIds: [],
       communityProfileIds: [], comparisonSnapshotIds: [], questionIds: [],
       toObject() { return { ...this }; },
-      save: vi.fn().mockResolvedValue(undefined),
+      save: vi.fn().mockImplementation(async function (this: any) { return this; }),
     };
     noteModel.findById.mockResolvedValue(note);
     revisionModel.create.mockResolvedValue({});
