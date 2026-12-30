@@ -44,7 +44,7 @@ Connects canonical entities using typed relationships such as `PART_OF`, `LOCATE
 - `gk_question_generation_jobs`: auditable requests with scope, taxonomy filters, comparison codes, requested count, difficulty distribution, result question IDs and warnings.
 - Generated questions continue to be stored in the existing `gk_questions` collection and require independent review before publication.
 - Comparison generation currently supports single-answer MCQ templates with `ENTITY_NAME` answers. The English pattern must contain `{rank}` or `{value}`; supported substitutions are `{rank}`, `{metric}`, `{scope}`, `{entityType}`, `{value}` and `{unit}`.
-- Each generated option is grounded in a canonical entity from the same comparison snapshot. The job retains all ranked knowledge-record IDs as provenance; questions are created as `pending + needs_review` and are never auto-published.
+- Each generated option is grounded in a canonical entity from the same comparison snapshot. Tied rank/value rows are excluded as answer targets so a single-answer MCQ cannot have multiple correct entities; they may still be used as distractors. Deterministic generation keys prevent duplicate questions for the same snapshot/template/category/entity combination. The job retains all ranked knowledge-record IDs as provenance; questions are created as `pending + needs_review` and are never auto-published.
 - Generation revalidates snapshot publication, entity lifecycle/publication, source traceability, fact verification, metric compatibility and fact validity at the snapshot reference date. Requests are capped to the number of usable ranked entities; at least four are required for four-option MCQs.
 
 ## Knowledge record extensions
