@@ -19,6 +19,7 @@ describe('GkNotesService', () => {
   const communityModel: any = { countDocuments: vi.fn() };
   const comparisonModel: any = { countDocuments: vi.fn() };
   const questionModel: any = { countDocuments: vi.fn() };
+  const revisionModel: any = { create: vi.fn() };
   let service: GkNotesService;
 
   const chain = (value: any) => ({ select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(value) }) });
@@ -27,7 +28,7 @@ describe('GkNotesService', () => {
     vi.clearAllMocks();
     service = new GkNotesService(
       noteModel, categoryModel, entityModel, knowledgeModel, sourceModel,
-      geographicModel, communityModel, comparisonModel, questionModel,
+      geographicModel, communityModel, comparisonModel, questionModel, revisionModel,
     );
   });
 
@@ -61,6 +62,7 @@ describe('GkNotesService', () => {
     expect(result.contentVersion).toBe(1);
     expect(result.sections).toHaveLength(2);
     expect(result.sections[0]).toMatchObject({ heading: 'Major rivers', headingNepali: 'प्रमुख नदीहरू', bodyNepali: 'नेपालमा प्रमुख नदी प्रणालीहरू छन्।', order: 1 });
+    expect(revisionModel.create).toHaveBeenCalledWith(expect.objectContaining({ noteId: result._id, contentVersion: 1, action: 'created', snapshot: expect.objectContaining({ title: 'Rivers of Nepal', summary: 'A sourced learning note.' }) }));
   });
 
   it('rejects taxonomy categories from another GK scope', async () => {
@@ -144,4 +146,30 @@ describe('GkNotesService', () => {
       .rejects.toBeInstanceOf(BadRequestException);
     expect(note.save).not.toHaveBeenCalled();
   });
+  it('stores a new immutable revision whenever note content is updated', async () => {
+    const noteId = new Types.ObjectId();
+    const editorId = new Types.ObjectId();
+    const note: any = {
+      _id: noteId, title: 'Old title', slug: 'old-title', summary: 'Old summary',
+      knowledgeScope: 'NEPAL', contentVersion: 1, publicationStatus: 'published',
+      verificationStatus: 'verified', sections: [], categoryIds: [], entityIds: [],
+      knowledgeRecordIds: [], sourceIds: [], geographicProfileIds: [],
+      communityProfileIds: [], comparisonSnapshotIds: [], questionIds: [],
+      toObject() { return { ...this }; },
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+    noteModel.findById.mockResolvedValue(note);
+    revisionModel.create.mockResolvedValue({});
+
+    const result = await service.update(String(noteId), { title: 'Updated title' }, String(editorId));
+
+    expect(result.contentVersion).toBe(2);
+    expect(result.publicationStatus).toBe('draft');
+    expect(result.verificationStatus).toBe('needs_review');
+    expect(revisionModel.create).toHaveBeenCalledWith(expect.objectContaining({
+      noteId, contentVersion: 2, action: 'updated', editedBy: editorId,
+      snapshot: expect.objectContaining({ title: 'Updated title', contentVersion: 2 }),
+    }));
+  });
+
 });
