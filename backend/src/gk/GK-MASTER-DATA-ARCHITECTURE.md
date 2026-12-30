@@ -52,7 +52,7 @@ Connects canonical entities using typed relationships such as `PART_OF`, `LOCATE
 - `gk_administrative_area_profiles` stores the hierarchy of provinces, states, regions, districts, municipalities, rural municipalities, metropolitan areas and wards, with country, parent-area, administrative-center and official-code references. Parent profiles must belong to the same country and be published before a child profile can be approved.
 - `gk_country_profiles` stores stable country identifiers and operational metadata: ISO 3166 alpha-2/alpha-3/numeric codes, calling codes, internet domains, time zones, driving side, week start, date/postal formats and emergency numbers.
 - `gk_country_language_relations` records language recognition (official, national, working, recognized, minority or sign language), national/provincial/regional/local scope, optional administrative-area reference and historical validity dates.
-- `gk_country_currency_relations` records official, legal-tender, accounting, parallel and former currency use with validity dates.
+- `gk_country_currency_relations` records official, legal-tender, accounting, parallel and former currency use with validity dates; former-currency records require a cessation date.
 - `gk_organization_memberships` records country membership in organizations, including associate membership, observer, suspended and withdrawn states with validity dates.
 - Language, currency and membership history is represented as separate records, not overwritten fields on the country. All four collections retain source IDs and a pending/unverified review lifecycle.
 
