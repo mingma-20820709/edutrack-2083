@@ -4,7 +4,9 @@ import { PartialType } from '@nestjs/mapped-types';
 
 export class GkNoteSectionDto {
   @IsString() @IsNotEmpty() @MaxLength(180) heading: string;
+  @IsOptional() @IsString() @MaxLength(180) headingNepali?: string;
   @IsString() @IsNotEmpty() @MaxLength(30000) body: string;
+  @IsOptional() @IsString() @MaxLength(30000) bodyNepali?: string;
   @IsOptional() @Type(() => Number) order?: number;
 }
 
