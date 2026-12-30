@@ -87,6 +87,24 @@ Existing knowledge records now support:
 
 The original typed attributes and embedded sources remain supported for backward compatibility. Entity references must resolve to active canonical entities. Measurements require a metric, finite value and unit; normalized values must include their normalized unit.
 
+## GK Notes integration contract
+
+GK Notes belongs to this same knowledge system; it is not a separate, duplicated facts database. A note is an educational explanation or curated learning page that can link to:
+
+- One or more taxonomy nodes (`gk_categories`) for scope, category, subcategory and topic placement.
+- Canonical entities (`gk_entities`) such as countries, rivers, mountains, communities and organizations.
+- Verified factual records (`gk_knowledge_records`) and registered sources (`gk_sources`).
+- Specialized profiles such as geographic, community, country and administrative-area profiles.
+- Published comparison snapshots and the GK questions generated from the same evidence.
+
+Notes may contain authored explanations, summaries, diagrams and learning guidance, but factual claims should reference canonical records and sources rather than create competing copies of those facts. Where a note must preserve a historical explanation, it should retain the relevant validity/reference date and source links.
+
+The note-to-knowledge relationship should be many-to-many: one note may explain several records/entities, and one canonical fact/entity may appear in several notes. Notes should expose backlinks to related GK records, profiles, comparisons and questions. When a linked fact is corrected, archived, or loses publication approval, the affected notes and generated questions must be discoverable for review; they must not silently remain presented as verified current information.
+
+Access follows the underlying content lifecycle: Platform Admin controls canonical global GK facts and publication; schools consume published content; school users may contribute feedback or correction reports but cannot edit canonical facts. Note authoring and note publication permissions must be defined separately from canonical fact verification.
+
+Implementation status: this branch currently contains the independent GK data foundation and question-generation pipeline; a dedicated GK Notes collection/workspace and its backlinks are not yet implemented. They should be added against these existing references rather than introducing duplicate entity, source, or fact collections.
+
 ## Publication rules
 
 - Create/import never accepts pre-verified or pre-approved facts.
