@@ -38,7 +38,7 @@ describe('GkController access policy', () => {
     'remove',
     'reviewQuestionReport',
     'reviewEntity', 'reviewEntityRelationship', 'reviewGeographicProfile', 'reviewCommunityProfile',
-    'reviewComparisonSnapshot',
+    'reviewComparisonSnapshot', 'auditComparisonDependencies',
   ] as const;
 
   it('allows authorized school roles to read the published global GK bank', () => {
@@ -73,7 +73,7 @@ describe('GkController access policy', () => {
       'createCountryCurrencyRelation', 'reviewCountryCurrencyRelation',
       'createOrganizationMembership', 'reviewOrganizationMembership',
       'reviewEntity', 'reviewEntityRelationship', 'reviewGeographicProfile', 'reviewCommunityProfile',
-      'reviewComparisonSnapshot',
+      'reviewComparisonSnapshot', 'auditComparisonDependencies',
       'importQuestions',
       'create',
       'update',
