@@ -55,7 +55,7 @@ export function GkNotesPage() {
   useEffect(() => { void load(); }, [load]);
 
   const categoryOptions = useMemo(() => categories
-    .filter((item) => item.knowledgeScope === form.knowledgeScope && item.parentId)
+    .filter((item) => item.knowledgeScope === form.knowledgeScope)
     .map((item) => ({ value: item._id, label: item.name })), [categories, form.knowledgeScope]);
   const entityOptions = useMemo(() => entities.map((item) => ({
     value: item._id, label: item.names.english || item.names.primary,
