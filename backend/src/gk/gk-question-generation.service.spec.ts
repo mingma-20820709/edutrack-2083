@@ -9,7 +9,7 @@ describe('GkQuestionGenerationService', () => {
   const categoryModel: any = { findOne: vi.fn() };
   const entityModel: any = { find: vi.fn() };
   const knowledgeModel: any = { find: vi.fn() };
-  const questionModel: any = { insertMany: vi.fn() };
+  const questionModel: any = { find: vi.fn(), insertMany: vi.fn() };
   const jobModel: any = vi.fn().mockImplementation(function (this: any, data: any) {
     Object.assign(this, data);
     this.save = vi.fn().mockResolvedValue(this);
@@ -55,6 +55,7 @@ describe('GkQuestionGenerationService', () => {
     knowledgeModel.find.mockReturnValue(selectChain(recordIds.map((_id) => ({
       _id, sources: [{ name: 'Official statistics', url: 'https://example.org/statistics' }],
     }))));
+    questionModel.find.mockReturnValue(selectChain([]));
     questionModel.insertMany.mockImplementation(async (items: any[]) => items.map((item, index) => ({ ...item, _id: new Types.ObjectId(), index })));
 
     const result = await service.generateFromComparison({
@@ -66,7 +67,7 @@ describe('GkQuestionGenerationService', () => {
     expect(questionModel.insertMany.mock.calls[0][0]).toHaveLength(2);
     expect(questionModel.insertMany.mock.calls[0][0][0]).toEqual(expect.objectContaining({
       status: 'pending', verificationStatus: 'needs_review', difficulty: 'medium',
-      knowledgeRecordIds: recordIds, categoryId,
+      knowledgeRecordIds: recordIds, categoryId, generationKey: expect.stringContaining('comparison:'),
     }));
     expect(questionModel.insertMany.mock.calls[0][0][0].options).toHaveLength(4);
     expect(questionModel.insertMany.mock.calls[0][0][0].options.filter((option: any) => option.isCorrect)).toHaveLength(1);
