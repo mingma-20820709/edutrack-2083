@@ -121,8 +121,8 @@ export class GkComparisonService {
       .lean();
 
     const profileFilter: Record<string, unknown> = {
-      featureType: definition.applicableEntityTypes[0] === 'RIVER' || definition.applicableEntityTypes[0] === 'LAKE'
-        ? definition.applicableEntityTypes[0] : { $exists: true },
+      featureType: ['RIVER', 'LAKE', 'MOUNTAIN', 'DESERT', 'ISLAND', 'OCEAN', 'SEA', 'WATERFALL', 'GLACIER', 'NATIONAL_PARK', 'TEMPLE', 'HERITAGE_SITE'].includes(definition.applicableEntityTypes[0])
+        ? definition.applicableEntityTypes[0] : { $in: [] },
       featureEntityId: { $in: eligibleEntityIds },
       verificationStatus: 'verified',
       publicationStatus: 'published',
