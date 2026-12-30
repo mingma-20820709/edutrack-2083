@@ -547,6 +547,7 @@ export class GkService {
     await this.assertKnowledgeCategoryScope(dto.categoryId, dto.knowledgeScope);
     this.assertKnowledgeValidity(dto.validFrom, dto.validUntil);
     this.assertKnowledgeAttributes(dto.attributes ?? []);
+    this.assertKnowledgeMeasurement(dto.measurement);
     if (dto.status === 'approved') {
       throw new BadRequestException('New knowledge records must be created as draft or pending and published through the separate review workflow');
     }
@@ -612,6 +613,7 @@ export class GkService {
       await this.assertKnowledgeCategoryScope(item.categoryId, item.knowledgeScope);
       this.assertKnowledgeValidity(item.validFrom, item.validUntil);
       this.assertKnowledgeAttributes(item.attributes ?? []);
+      this.assertKnowledgeMeasurement(item.measurement);
       await this.assertKnowledgeRelationships(item.relationships ?? []);
       await this.assertGkEntityReferences([item.subjectEntityId, item.objectEntityId, ...Object.values(item.geographicScope ?? {})]);
       rows.push({ index: index + 1, title: item.title, outcome: 'ready' });
@@ -629,6 +631,10 @@ export class GkService {
       categoryId: new Types.ObjectId(dto.categoryId),
       subcategoryId: dto.subcategoryId ? new Types.ObjectId(dto.subcategoryId) : undefined,
       topicId: dto.topicId ? new Types.ObjectId(dto.topicId) : undefined,
+      subjectEntityId: dto.subjectEntityId ? new Types.ObjectId(dto.subjectEntityId) : undefined,
+      predicate: dto.predicate?.trim().toUpperCase(),
+      objectEntityId: dto.objectEntityId ? new Types.ObjectId(dto.objectEntityId) : undefined,
+      geographicScope: dto.geographicScope ? Object.fromEntries(Object.entries(dto.geographicScope).map(([key, value]) => [key, value ? new Types.ObjectId(value) : undefined])) : undefined,
       relationships: (dto.relationships ?? []).map((item) => ({ ...item, targetRecordId: new Types.ObjectId(item.targetRecordId) })),
       attributes: (dto.attributes ?? []).map((item) => ({ ...item, recordValue: item.recordValue ? new Types.ObjectId(item.recordValue) : undefined })),
       createdBy: new Types.ObjectId(userId),
@@ -652,6 +658,7 @@ export class GkService {
     await this.assertKnowledgeCategoryScope(categoryId, dto.knowledgeScope ?? record.knowledgeScope);
     this.assertKnowledgeValidity(dto.validFrom ?? record.validFrom, dto.validUntil ?? record.validUntil);
     this.assertKnowledgeAttributes(dto.attributes ?? record.attributes ?? []);
+    this.assertKnowledgeMeasurement(dto.measurement ?? record.measurement);
     await this.assertKnowledgeRelationships(dto.relationships ?? []);
     await this.assertGkEntityReferences([dto.subjectEntityId ?? (record.subjectEntityId ? String(record.subjectEntityId) : undefined), dto.objectEntityId ?? (record.objectEntityId ? String(record.objectEntityId) : undefined), ...Object.values(dto.geographicScope ?? record.geographicScope ?? {})]);
     const nextVerificationStatus = dto.verificationStatus ?? record.verificationStatus;
@@ -818,6 +825,19 @@ export class GkService {
       if (item.valueType === 'YEAR' && (!Number.isInteger(item.numberValue) || item.numberValue < -5000 || item.numberValue > 5000)) {
         throw new BadRequestException(`Attribute ${key} must contain a valid year`);
       }
+    }
+  }
+
+  private assertKnowledgeMeasurement(measurement?: { metric?: string; value?: number; unit?: string; normalizedValue?: number; normalizedUnit?: string }) {
+    if (!measurement) return;
+    if (!measurement.metric?.trim() || !measurement.unit?.trim() || !Number.isFinite(measurement.value)) {
+      throw new BadRequestException('A measurement requires a metric, finite numeric value and unit');
+    }
+    if ((measurement.normalizedValue === undefined) !== (measurement.normalizedUnit === undefined)) {
+      throw new BadRequestException('Normalized measurements must provide both normalizedValue and normalizedUnit');
+    }
+    if (measurement.normalizedValue !== undefined && !Number.isFinite(measurement.normalizedValue)) {
+      throw new BadRequestException('Normalized measurement value must be finite');
     }
   }
 
