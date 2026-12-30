@@ -34,6 +34,11 @@ export class GkNotesService {
     if (query.categoryId) filter.categoryIds = new Types.ObjectId(query.categoryId);
     if (query.entityId) filter.entityIds = new Types.ObjectId(query.entityId);
     if (query.knowledgeRecordId) filter.knowledgeRecordIds = new Types.ObjectId(query.knowledgeRecordId);
+    if (query.sourceId) filter.sourceIds = new Types.ObjectId(query.sourceId);
+    if (query.geographicProfileId) filter.geographicProfileIds = new Types.ObjectId(query.geographicProfileId);
+    if (query.communityProfileId) filter.communityProfileIds = new Types.ObjectId(query.communityProfileId);
+    if (query.comparisonSnapshotId) filter.comparisonSnapshotIds = new Types.ObjectId(query.comparisonSnapshotId);
+    if (query.questionId) filter.questionIds = new Types.ObjectId(query.questionId);
     if (query.search?.trim()) {
       const term = this.escapeRegex(query.search.trim());
       filter.$or = [
