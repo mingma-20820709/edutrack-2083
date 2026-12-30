@@ -1,0 +1,106 @@
+import { BadRequestException } from '@nestjs/common';
+import { Types } from 'mongoose';
+import { GkNotesService } from './gk-notes.service.js';
+
+describe('GkNotesService', () => {
+  const noteModel: any = vi.fn().mockImplementation(function (this: any, data: any) {
+    Object.assign(this, data);
+    this.save = vi.fn().mockResolvedValue(this);
+  });
+  noteModel.find = vi.fn();
+  noteModel.countDocuments = vi.fn();
+  noteModel.findById = vi.fn();
+  const categoryModel: any = { countDocuments: vi.fn(), find: vi.fn() };
+  const entityModel: any = { countDocuments: vi.fn() };
+  const knowledgeModel: any = { countDocuments: vi.fn(), find: vi.fn() };
+  const sourceModel: any = { countDocuments: vi.fn() };
+  const geographicModel: any = { countDocuments: vi.fn() };
+  const communityModel: any = { countDocuments: vi.fn() };
+  const comparisonModel: any = { countDocuments: vi.fn() };
+  const questionModel: any = { countDocuments: vi.fn() };
+  let service: GkNotesService;
+
+  const chain = (value: any) => ({ select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(value) }) });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    service = new GkNotesService(
+      noteModel, categoryModel, entityModel, knowledgeModel, sourceModel,
+      geographicModel, communityModel, comparisonModel, questionModel,
+    );
+  });
+
+  it('creates a draft note with links to canonical GK records and does not publish it automatically', async () => {
+    const categoryId = new Types.ObjectId();
+    const factId = new Types.ObjectId();
+    categoryModel.countDocuments.mockResolvedValue(1);
+    entityModel.countDocuments.mockResolvedValue(0);
+    knowledgeModel.countDocuments.mockResolvedValue(1);
+    sourceModel.countDocuments.mockResolvedValue(0);
+    geographicModel.countDocuments.mockResolvedValue(0);
+    communityModel.countDocuments.mockResolvedValue(0);
+    comparisonModel.countDocuments.mockResolvedValue(0);
+    questionModel.countDocuments.mockResolvedValue(0);
+    categoryModel.find.mockReturnValue(chain([{ _id: categoryId }]));
+    knowledgeModel.find.mockReturnValue(chain([{ _id: factId }]));
+
+    const result = await service.create({
+      title: 'Rivers of Nepal', slug: 'rivers-of-nepal', summary: 'A sourced learning note.',
+      knowledgeScope: 'NEPAL', categoryIds: [String(categoryId)], knowledgeRecordIds: [String(factId)],
+    }, String(new Types.ObjectId()));
+
+    expect(result.publicationStatus).toBe('draft');
+    expect(result.verificationStatus).toBe('needs_review');
+    expect(result.categoryIds).toHaveLength(1);
+    expect(result.knowledgeRecordIds).toHaveLength(1);
+    expect(result.contentVersion).toBe(1);
+  });
+
+  it('rejects taxonomy categories from another GK scope', async () => {
+    const categoryId = new Types.ObjectId();
+    categoryModel.countDocuments.mockResolvedValue(1);
+    entityModel.countDocuments.mockResolvedValue(0);
+    knowledgeModel.countDocuments.mockResolvedValue(0);
+    sourceModel.countDocuments.mockResolvedValue(0);
+    geographicModel.countDocuments.mockResolvedValue(0);
+    communityModel.countDocuments.mockResolvedValue(0);
+    comparisonModel.countDocuments.mockResolvedValue(0);
+    questionModel.countDocuments.mockResolvedValue(0);
+    categoryModel.find.mockReturnValue(chain([]));
+
+    await expect(service.create({
+      title: 'IQ Note', slug: 'iq-note', summary: 'Reasoning note.',
+      knowledgeScope: 'IQ', categoryIds: [String(categoryId)],
+    }, String(new Types.ObjectId()))).rejects.toBeInstanceOf(BadRequestException);
+    expect(noteModel).not.toHaveBeenCalled();
+  });
+
+  it('refuses publication when a linked fact is no longer approved and verified', async () => {
+    const factId = new Types.ObjectId();
+    const note: any = {
+      _id: new Types.ObjectId(), title: 'Old fact note', summary: 'Historical context.',
+      knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [factId],
+      sourceIds: [], geographicProfileIds: [], communityProfileIds: [],
+      comparisonSnapshotIds: [], questionIds: [], sections: [],
+      save: vi.fn(),
+    };
+    noteModel.findById.mockResolvedValue(note);
+    knowledgeModel.countDocuments.mockResolvedValue(1);
+    knowledgeModel.find.mockReturnValue(chain([{ _id: factId }]));
+    categoryModel.countDocuments.mockResolvedValue(0);
+    entityModel.countDocuments.mockResolvedValue(0);
+    sourceModel.countDocuments.mockResolvedValue(0);
+    geographicModel.countDocuments.mockResolvedValue(0);
+    communityModel.countDocuments.mockResolvedValue(0);
+    comparisonModel.countDocuments.mockResolvedValue(0);
+    questionModel.countDocuments.mockResolvedValue(0);
+    // The publishable query deliberately returns no matching record.
+    knowledgeModel.countDocuments.mockImplementation(async (filter: any) =>
+      filter.status === 'approved' && filter.verificationStatus === 'verified' ? 0 : 1,
+    );
+
+    await expect(service.review(String(note._id), { status: 'approved' }, String(new Types.ObjectId())))
+      .rejects.toBeInstanceOf(BadRequestException);
+    expect(note.save).not.toHaveBeenCalled();
+  });
+});
