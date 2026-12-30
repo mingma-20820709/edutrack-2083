@@ -131,8 +131,16 @@ export class GkQuestionGenerationService {
       const name = entityById.get(String(item.entityId))?.names?.english || entityById.get(String(item.entityId))?.names?.primary;
       return Boolean(name);
     });
-    const count = Math.min(dto.requestedCount, eligibleTargets.length);
-    if (!count) throw new BadRequestException('No ranked entity has a usable display name');
+    const requestedTargets = eligibleTargets.slice(0, dto.requestedCount);
+    const generationKeys = requestedTargets.map((item: any) =>
+      `comparison:${snapshot._id}:template:${template._id}:category:${category._id}:entity:${item.entityId}`,
+    );
+    const existingQuestions = await this.questionModel.find({ generationKey: { $in: generationKeys } })
+      .select('generationKey').lean();
+    const existingKeys = new Set(existingQuestions.map((item: any) => item.generationKey));
+    const targetsToGenerate = requestedTargets.filter((_item: any, index: number) => !existingKeys.has(generationKeys[index]));
+    const count = targetsToGenerate.length;
+    if (!count) throw new BadRequestException('Questions for all requested entities have already been generated from this snapshot and template');
     const job = new this.jobModel({
       jobCode: `GK-CMP-${Date.now()}-${new Types.ObjectId().toString().slice(-6)}`,
       initiatedBy: new Types.ObjectId(userId),
@@ -141,7 +149,7 @@ export class GkQuestionGenerationService {
       comparisonCodes: [snapshot.comparisonCode],
       questionTypes: ['mcq'],
       difficulties: [dto.difficulty || template.allowedDifficulties[0]],
-      requestedCount: count,
+      requestedCount: dto.requestedCount,
       generatedCount: 0,
       rejectedCount: dto.requestedCount - count,
       status: 'running',
@@ -151,8 +159,8 @@ export class GkQuestionGenerationService {
     try {
       const sourceIds = recordIds.map((id) => new Types.ObjectId(id));
       const generated: any[] = [];
-      for (let index = 0; index < count; index += 1) {
-        const target = eligibleTargets[index];
+      for (let index = 0; index < targetsToGenerate.length; index += 1) {
+        const target = targetsToGenerate[index];
         const targetEntity: any = entityById.get(String(target.entityId));
         const targetName = targetEntity.names.english || targetEntity.names.primary;
         const targetNameNepali = targetEntity.names.nepali;
@@ -204,6 +212,7 @@ export class GkQuestionGenerationService {
           sourceName: firstSource?.name || 'Verified GK comparison sources',
           sourceUrl: firstSource?.url, sourcePublishedAt: firstSource?.publishedAt,
           createdBy: new Types.ObjectId(userId), seedSource: `comparison:${snapshot.comparisonCode}`,
+          generationKey: `comparison:${snapshot._id}:template:${template._id}:category:${category._id}:entity:${target.entityId}`,
           tags: ['comparison', snapshot.comparisonCode.toLowerCase(), snapshot.scope.toLowerCase()],
         });
       }
