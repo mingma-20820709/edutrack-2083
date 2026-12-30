@@ -71,6 +71,7 @@ const navItems = [
   { group: 'Quiz Management', label: 'Independent GK bank', icon: IconBook, path: '/gk-bank', roles: [...academicRoles, 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer'] },
   { group: 'Quiz Management', label: 'World & country reference', icon: IconWorld, path: '/gk-world-data', roles: ['admin', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'student', 'parent'] },
   { group: 'Quiz Management', label: 'GK Knowledge Records', icon: IconBook, path: '/gk-knowledge', roles: ['platform_admin'] },
+  { group: 'Quiz Management', label: 'GK Notes', icon: IconBook, path: '/gk-notes', roles: ['platform_admin', ...quizStaffRoles, 'student', 'parent'] },
   { group: 'Quiz Management', label: 'Quizzes', icon: IconPlayerPlay, path: '/quiz/manage', roles: quizStaffRoles },
   { group: 'Academic Management', label: 'Houses', icon: IconShieldCheck, path: '/houses-groups', roles: quizStaffRoles },
   { group: 'My learning', label: 'My quiz results', icon: IconTrophy, path: '/quiz/results', roles: ['student', 'parent'] },
