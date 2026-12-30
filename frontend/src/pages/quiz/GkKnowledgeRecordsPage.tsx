@@ -57,6 +57,9 @@ const emptyForm = {
   attributeCountry: '',
   sourceName: '',
   sourceUrl: '',
+  sourcePublishedAt: '',
+  sourceLocator: '',
+  seedSource: '',
 };
 
 export function GkKnowledgeRecordsPage() {
@@ -204,8 +207,9 @@ export function GkKnowledgeRecordsPage() {
         description: form.description.trim() || undefined,
         descriptionNepali: form.descriptionNepali.trim() || undefined,
         attributes,
-        sources: [{ name: form.sourceName.trim(), url: form.sourceUrl.trim() || undefined }],
-        verificationStatus: 'needs_review',
+        sources: [{ name: form.sourceName.trim(), url: form.sourceUrl.trim() || undefined, publishedAt: form.sourcePublishedAt || undefined, locator: form.sourceLocator.trim() || undefined }],
+        seedSource: form.seedSource.trim() || undefined,
+        verificationStatus: 'unverified',
         status: 'pending',
       });
       notifications.show({ title: 'Knowledge record submitted', message: 'It is pending fact verification and publication review.', color: 'green' });
@@ -475,6 +479,8 @@ export function GkKnowledgeRecordsPage() {
           <Text fw={600} size="sm">Source and verification</Text>
           <TextInput label="Source name" required value={form.sourceName} onChange={(event) => setForm((old) => ({ ...old, sourceName: event.currentTarget.value }))} placeholder="Official source, book, institution…" />
           <TextInput label="Source URL" value={form.sourceUrl} onChange={(event) => setForm((old) => ({ ...old, sourceUrl: event.currentTarget.value }))} placeholder="https://…" />
+          <SimpleGrid cols={{ base: 1, sm: 2 }}><TextInput label="Source publication date (optional)" type="date" value={form.sourcePublishedAt} onChange={(event) => setForm((old) => ({ ...old, sourcePublishedAt: event.currentTarget.value }))} /><TextInput label="Source locator (optional)" value={form.sourceLocator} onChange={(event) => setForm((old) => ({ ...old, sourceLocator: event.currentTarget.value }))} placeholder="Article, page, section, paragraph…" /></SimpleGrid>
+          <TextInput label="Seed batch / provenance ID (optional)" value={form.seedSource} onChange={(event) => setForm((old) => ({ ...old, seedSource: event.currentTarget.value }))} placeholder="e.g. nepal-facts-batch-01" description="Identifies the source batch or preparation process." />
           <Group justify="flex-end"><Button variant="default" onClick={() => setOpened(false)}>Cancel</Button><Button loading={saving} onClick={() => void createRecord()}>Submit for review</Button></Group>
         </Stack>
       </Modal>
