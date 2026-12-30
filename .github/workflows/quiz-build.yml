@@ -4,11 +4,14 @@ on:
   push:
     branches:
       - feat/period-wise-gk-growth-quizzes
+      - integration/cdc-internal-assessment-shared-base
       - feat/cdc-master-curriculum
+      - integration/cdc-internal-assessment-shared-base
   pull_request:
     branches:
       - main
       - feat/period-wise-gk-growth-quizzes
+      - integration/cdc-internal-assessment-shared-base
   workflow_dispatch:
 
 permissions:
@@ -136,6 +139,10 @@ jobs:
             console.log("Normalized CDC catalogue import and provenance checks passed.");
             await mongoose.disconnect();
           '
+
+      - run: npm run validate:learning-activities
+      - run: npm run validate:grade10-curriculum
+
       - run: npm test
       - run: npm run test:e2e
 

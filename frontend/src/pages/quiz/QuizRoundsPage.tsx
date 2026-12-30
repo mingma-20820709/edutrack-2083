@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Badge, Button, Card, Group, NumberInput, Select, SimpleGrid, Skeleton, Stack, Switch, Text, TextInput, Title } from '@mantine/core';
+import { Badge, Button, Card, Group, NumberInput, Select, SimpleGrid, Skeleton, Stack, Switch, Text, TextInput, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useParams } from 'react-router-dom';
 import api from '../../lib/api';
@@ -33,6 +33,7 @@ export function QuizRoundsPage() {
   const [configuredLimit,setConfiguredLimit]=useState(1);
   const [loading,setLoading]=useState(true);
   const [saving,setSaving]=useState(false);
+  const [activeRound,setActiveRound]=useState<string>('0');
 
   const load=async()=>{
     setLoading(true);
@@ -41,8 +42,12 @@ export function QuizRoundsPage() {
         api.get<Round[]>(`/quiz/quizzes/${quizId}/rounds`),
         api.get<{noOfRounds?:number}>(`/quiz/quizzes/${quizId}`),
       ]);
-      setRounds(roundResponse.data.map((round)=>({...blankRound(0),...round})));
-      setConfiguredLimit(Number(quizResponse.data.noOfRounds||1));
+      const limit=Math.max(1,Number(quizResponse.data.noOfRounds||1));
+      const existing=roundResponse.data.slice(0,limit).map((round,index)=>({...blankRound(index),...round}));
+      const complete=Array.from({length:limit},(_,index)=>existing[index]||blankRound(index));
+      setRounds(complete);
+      setConfiguredLimit(limit);
+      setActiveRound(current => Number(current) < limit ? current : '0');
     }catch(error){
       const message=(error as {response?:{data?:{message?:string}}}).response?.data?.message;
       notifications.show({title:'Could not load rounds',message:message||'Check quiz access and try again.',color:'red'});
@@ -51,23 +56,15 @@ export function QuizRoundsPage() {
   useEffect(()=>{void load();},[quizId]);
 
   const update=(index:number,key:keyof Round,value:unknown)=>setRounds(current=>current.map((round,i)=>i===index?{...round,[key]:value}:round));
-  const addRound=()=>setRounds(current=>current.length<configuredLimit?[...current,blankRound(current.length)]:current);
 
-  const removeRound=async(index:number)=>{
-    const round=rounds[index];
-    if(round._id){
-      try{await api.delete(`/quiz/quizzes/${quizId}/rounds/${round._id}`);}
-      catch(error){const message=(error as {response?:{data?:{message?:string}}}).response?.data?.message;notifications.show({title:'Could not remove round',message:message||'This round may already be active.',color:'red'});return;}
-    }
-    setRounds(current=>current.filter((_,i)=>i!==index));
-  };
-
-  const save=async()=>{
+  const save=async(indices?:number[])=>{
     if(rounds.some(round=>!round.name.trim())){notifications.show({title:'Round name required',message:'Give every round a name.',color:'yellow'});return;}
+    const targetIndices=indices ?? [Number(activeRound)];
+    const roundsToSave=rounds.filter((_,index)=>targetIndices.includes(index));
     if(rounds.length!==configuredLimit){notifications.show({title:'Round count mismatch',message:`Settings allow ${configuredLimit} rounds; configure exactly ${configuredLimit} before saving.`,color:'yellow'});return;}
     setSaving(true);
     try{
-      for (const round of rounds) {
+      for (const round of roundsToSave) {
         // Build an explicit DTO payload. The loaded API document also contains
         // database-managed fields (programmeQuizId, order, reserve snapshots,
         // schoolId, timestamps and __v), which must never be sent back as input.
@@ -98,7 +95,7 @@ export function QuizRoundsPage() {
         }
       }
       markQuizWorkspaceSaved(quizId);
-      notifications.show({title:'Rounds saved',message:`Saved ${rounds.length} round configuration(s).`,color:'green'});
+      notifications.show({title:'Rounds saved',message:`Saved ${roundsToSave.length} round configuration(s).`,color:'green'});
       await load();
     }catch(error){
       const message=(error as {response?:{data?:{message?:string|string[]}}}).response?.data?.message;
@@ -108,45 +105,75 @@ export function QuizRoundsPage() {
   };
 
   if(loading)return <Stack><Skeleton height={40}/><Skeleton height={220}/><Skeleton height={220}/></Stack>;
+  const activeIndex = Math.min(Math.max(0, Number(activeRound) || 0), Math.max(0, rounds.length - 1));
+  const active = rounds[activeIndex];
+  const roundNameOptions = formatOptions;
   return <Stack gap="lg">
     <Group justify="space-between" align="flex-start">
-      <div><Title order={2}>Round setup</Title><Text c="dimmed" mt={4}>Configure each round’s format, timing, scoring, pass rules and rotation. Save the complete setup together.</Text></div>
-      <Badge variant="light">{rounds.length} / {configuredLimit} rounds</Badge>
+      <div><Title order={2}>Round setup</Title><Text c="dimmed" mt={4}>Choose a round type for each round below. The number of selection fields follows Quiz Settings. Select any round to edit its detailed settings.</Text></div>
+      <Badge variant="light">{rounds.length} rounds configured</Badge>
     </Group>
-    <Alert color="blue" title="Round count is controlled by Quiz Settings">Set the total number of rounds in Settings first. This page configures the rules for each round.</Alert>
-    {rounds.map((round,index)=><Card key={round._id||`new-${index}`} withBorder radius="lg" p="lg">
+    <Card withBorder radius="lg" p="md">
       <Stack gap="md">
-        <Group justify="space-between"><Title order={4}>Round {index+1}</Title><Group><Badge color={round._id?'green':'blue'} variant="light">{round._id?'Saved':'New'}</Badge><Button size="xs" color="red" variant="subtle" onClick={()=>void removeRound(index)}>Remove</Button></Group></Group>
-        <TextInput label="Round name" value={round.name} onChange={event=>update(index,'name',event.currentTarget.value)}/>
-        <SimpleGrid cols={{base:1,sm:3}}>
-          <Select label="Round format" data={formatOptions} value={round.format} onChange={value=>value&&update(index,'format',value)}/>
-          <Select label="Question format" data={questionFormats} value={round.questionFormat} onChange={value=>value&&update(index,'questionFormat',value)}/>
-          <Select label="Answer mode" data={answerModes} value={round.answerMode} onChange={value=>value&&update(index,'answerMode',value)}/>
-          <NumberInput label="Question time (seconds)" min={1} max={3600} value={round.timeLimitSeconds} onChange={value=>update(index,'timeLimitSeconds',Number(value)||1)}/>
-          <NumberInput label="Questions in round" min={0} max={200} value={round.questionCount} onChange={value=>update(index,'questionCount',Number(value)||0)}/>
-          <NumberInput label="Correct answer marks" min={0} max={1000} value={round.correctPoints} onChange={value=>update(index,'correctPoints',Number(value)||0)}/>
+        <Text fw={600}>Select round types</Text>
+        <Text size="sm" c="dimmed">Each selection field represents one round. Choose its type, then select the round to configure marks, timing and other rules.</Text>
+        <SimpleGrid cols={{base:1,sm:2,lg:3}}>
+          {rounds.map((round,index)=><Select
+            key={round._id || `round-select-${index}`}
+            label={`Round ${index+1}`}
+            description={round._id ? 'Saved configuration' : 'Not saved yet'}
+            searchable
+            data={roundNameOptions}
+            value={round.format}
+            onChange={value=>{
+              if(!value)return;
+              const option=roundNameOptions.find(item=>item.value===value);
+              update(index,'format',value);
+              if(option && (!round.name || round.name===`Round ${index+1}`)) update(index,'name',option.label);
+              setActiveRound(String(index));
+            }}
+          />)}
         </SimpleGrid>
-        <Group grow>
-          <Switch label="Enable negative marking" checked={round.negativeMarkingEnabled} onChange={event=>update(index,'negativeMarkingEnabled',event.currentTarget.checked)}/>
-          <NumberInput label="Wrong answer penalty" min={0} max={1000} disabled={!round.negativeMarkingEnabled} value={round.wrongPenalty} onChange={value=>update(index,'wrongPenalty',Number(value)||0)}/>
-        </Group>
-        <SimpleGrid cols={{base:1,sm:3}}>
-          <Switch label="Allow passing" checked={round.allowPass} onChange={event=>update(index,'allowPass',event.currentTarget.checked)}/>
-          <NumberInput label="Pass marks" min={0} max={1000} disabled={!round.allowPass} value={round.passPoints} onChange={value=>update(index,'passPoints',Number(value)||0)}/>
-          <NumberInput label="Maximum passes per question" min={0} max={50} disabled={!round.allowPass} value={round.maxPassesPerQuestion} onChange={value=>update(index,'maxPassesPerQuestion',Number(value)||0)}/>
-        </SimpleGrid>
-        <SimpleGrid cols={{base:1,sm:3}}>
-          <Select label="Participant rotation" value={round.rotationType} onChange={value=>value&&update(index,'rotationType',value)} data={[{value:'unidirectional',label:'Unidirectional'},{value:'bidirectional',label:'Bidirectional'}]}/>
-          <Switch label="Audience fallback" checked={round.allowAudienceFallback} onChange={event=>update(index,'allowAudienceFallback',event.currentTarget.checked)}/>
-          <NumberInput label="Audience answer time (seconds)" min={1} max={3600} disabled={!round.allowAudienceFallback} value={round.audienceAnswerSeconds} onChange={value=>update(index,'audienceAnswerSeconds',Number(value)||1)}/>
-          <NumberInput label="Audience marks" min={0} max={1000} disabled={!round.allowAudienceFallback} value={round.audiencePoints} onChange={value=>update(index,'audiencePoints',Number(value)||0)}/>
-          <NumberInput label="Qualification marks" min={0} max={10000} value={round.qualificationMarks} onChange={value=>update(index,'qualificationMarks',Number(value)||0)}/>
-        </SimpleGrid>
+        <Select
+          label="Choose round to edit"
+          data={rounds.map((round,index)=>({value:String(index),label:round.name || `Round ${index+1}`}))}
+          value={activeRound}
+          onChange={value=>value!==null&&setActiveRound(value)}
+          allowDeselect={false}
+        />
+        {active && <Group justify="space-between">
+          <div><Text fw={600}>{active.name || `Round ${activeIndex+1}`}</Text><Text size="xs" c="dimmed">{active.questionCount} questions · {active.timeLimitSeconds}s each · {active.correctPoints} marks</Text></div>
+          <Badge color={active._id?'green':'orange'} variant="light">{active._id?'Saved':'Not saved yet'}</Badge>
+        </Group>}
       </Stack>
-    </Card>)}
-    <Group justify="space-between">
-      <Button variant="light" onClick={addRound} disabled={rounds.length>=configuredLimit}>Add round</Button>
-      <Button loading={saving} onClick={()=>void save()} disabled={rounds.length===0}>Save all rounds</Button>
-    </Group>
+    </Card>
+    {active && <Card withBorder radius="lg" p="lg">
+      <Stack gap="md">
+        <Group justify="space-between"><div><Title order={3}>Edit Round {activeIndex+1}</Title><Text size="sm" c="dimmed">Only the selected round is shown and edited.</Text></div><Badge color="blue" variant="light">Round {activeIndex+1} of {configuredLimit}</Badge></Group>
+        <TextInput label="Round name" value={active.name} onChange={event=>update(activeIndex,'name',event.currentTarget.value)}/>
+        <SimpleGrid cols={{base:1,sm:3}}>
+          <Select label="Round format" data={formatOptions} value={active.format} onChange={value=>value&&update(activeIndex,'format',value)}/>
+          <Select label="Question format" data={questionFormats} value={active.questionFormat} onChange={value=>value&&update(activeIndex,'questionFormat',value)}/>
+          <Select label="Answer mode" data={answerModes} value={active.answerMode} onChange={value=>value&&update(activeIndex,'answerMode',value)}/>
+          <NumberInput label="Question time (seconds)" min={1} max={3600} value={active.timeLimitSeconds} onChange={value=>update(activeIndex,'timeLimitSeconds',Number(value)||1)}/>
+          <NumberInput label="Questions in round" min={0} max={200} value={active.questionCount} onChange={value=>update(activeIndex,'questionCount',Number(value)||0)}/>
+          <NumberInput label="Correct answer marks" min={0} max={1000} value={active.correctPoints} onChange={value=>update(activeIndex,'correctPoints',Number(value)||0)}/>
+        </SimpleGrid>
+        <Group grow><Switch label="Enable negative marking" checked={active.negativeMarkingEnabled} onChange={event=>update(activeIndex,'negativeMarkingEnabled',event.currentTarget.checked)}/><NumberInput label="Wrong answer penalty" min={0} max={1000} disabled={!active.negativeMarkingEnabled} value={active.wrongPenalty} onChange={value=>update(activeIndex,'wrongPenalty',Number(value)||0)}/></Group>
+        <SimpleGrid cols={{base:1,sm:3}}>
+          <Switch label="Allow passing" checked={active.allowPass} onChange={event=>update(activeIndex,'allowPass',event.currentTarget.checked)}/>
+          <NumberInput label="Pass marks" min={0} max={1000} disabled={!active.allowPass} value={active.passPoints} onChange={value=>update(activeIndex,'passPoints',Number(value)||0)}/>
+          <NumberInput label="Maximum passes per question" min={0} max={50} disabled={!active.allowPass} value={active.maxPassesPerQuestion} onChange={value=>update(activeIndex,'maxPassesPerQuestion',Number(value)||0)}/>
+          <Select label="Participant rotation" value={active.rotationType} onChange={value=>value&&update(activeIndex,'rotationType',value)} data={[{value:'unidirectional',label:'Unidirectional'},{value:'bidirectional',label:'Bidirectional'}]}/>
+          <Switch label="Audience fallback" checked={active.allowAudienceFallback} onChange={event=>update(activeIndex,'allowAudienceFallback',event.currentTarget.checked)}/>
+          <NumberInput label="Audience answer time (seconds)" min={1} max={3600} disabled={!active.allowAudienceFallback} value={active.audienceAnswerSeconds} onChange={value=>update(activeIndex,'audienceAnswerSeconds',Number(value)||1)}/>
+          <NumberInput label="Audience marks" min={0} max={1000} disabled={!active.allowAudienceFallback} value={active.audiencePoints} onChange={value=>update(activeIndex,'audiencePoints',Number(value)||0)}/>
+          <NumberInput label="Qualification marks" min={0} max={10000} value={active.qualificationMarks} onChange={value=>update(activeIndex,'qualificationMarks',Number(value)||0)}/>
+        </SimpleGrid>
+        <Group justify="flex-end">
+          <Button loading={saving} onClick={()=>void save([activeIndex])}>Save Round {activeIndex+1}</Button>
+        </Group>
+      </Stack>
+    </Card>}
   </Stack>;
 }

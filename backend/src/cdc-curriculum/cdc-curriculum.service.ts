@@ -1,230 +1,167 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
-import { InjectConnection } from '@nestjs/mongoose';
-import { Connection, Types } from 'mongoose';
-import { CDC_COLLECTIONS } from './schemas/cdc-record.schema.js';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
+import { CurriculumSource } from '../learning-activities/schemas/learning-activity.schema.js';
+import {
+  CdcCurriculumLesson, CdcCurriculumSubject, CdcCurriculumTopic, CdcCurriculumUnit,
+  CdcCurriculumDomain, CdcCurriculumCompetency, CdcCurriculumTheme,
+} from './schemas/cdc-curriculum.schema.js';
 
-type RecordQuery = {
-  datasetCode?: string; datasetVersion?: string; gradeCode?: string;
-  subjectCode?: string; textbookCode?: string; parentCode?: string;
-  curriculumScope?: string; jurisdictionLevel?: string; jurisdictionCode?: string;
-  curriculumTrack?: string; approvalStatus?: string; languageCode?: string;
-  nodeType?: string; verificationStatus?: string; search?: string;
-  page?: number | string; limit?: number | string;
-};
-
-const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const positiveInt = (value: number | string | undefined, fallback: number, max: number) => {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) && parsed > 0 ? Math.min(Math.floor(parsed), max) : fallback;
+type CurriculumFilters = {
+  grade?: number; subjectCode?: string; unitCode?: string; lessonCode?: string;
+  sourceCode?: string; sourceVersion?: string; educationLevel?: string; limit?: number;
 };
 
 @Injectable()
 export class CdcCurriculumService {
-  constructor(@InjectConnection() private readonly connection: Connection) {}
+  constructor(
+    @InjectModel(CurriculumSource.name) private readonly sources: Model<CurriculumSource>,
+    @InjectModel(CdcCurriculumSubject.name) private readonly subjects: Model<CdcCurriculumSubject>,
+    @InjectModel(CdcCurriculumUnit.name) private readonly units: Model<CdcCurriculumUnit>,
+    @InjectModel(CdcCurriculumLesson.name) private readonly lessons: Model<CdcCurriculumLesson>,
+    @InjectModel(CdcCurriculumTopic.name) private readonly topics: Model<CdcCurriculumTopic>,
+    @InjectModel(CdcCurriculumDomain.name) private readonly domains: Model<CdcCurriculumDomain>,
+    @InjectModel(CdcCurriculumCompetency.name) private readonly competencies: Model<CdcCurriculumCompetency>,
+    @InjectModel(CdcCurriculumTheme.name) private readonly themes: Model<CdcCurriculumTheme>,
+  ) {}
 
-  private getDb() {
-    const db = this.connection.db;
-    if (!db) throw new BadRequestException('Database connection is unavailable');
-    return db;
+  private buildQuery(filters: CurriculumFilters) {
+    const query: Record<string, unknown> = { isActive: true };
+    if (filters.grade !== undefined) query.grade = filters.grade;
+    if (filters.subjectCode) query.subjectCode = filters.subjectCode.toUpperCase();
+    if (filters.unitCode) query.unitCode = filters.unitCode.toUpperCase();
+    if (filters.lessonCode) query.lessonCode = filters.lessonCode.toUpperCase();
+    if (filters.sourceCode) query.sourceCode = filters.sourceCode.toUpperCase();
+    if (filters.sourceVersion) query.sourceVersion = filters.sourceVersion;
+    if (filters.educationLevel) query.educationLevel = filters.educationLevel.toUpperCase();
+    return query;
   }
 
-  async overview(datasetCode?: string) {
-    const db = this.getDb();
-    const result: Array<{ collection: string; count: number }> = await Promise.all(CDC_COLLECTIONS.map(async (collection) => ({
-      collection,
-      count: await db.collection(collection).countDocuments(datasetCode ? { datasetCode } : {}),
-    })));
-    result.push({
-      collection: 'cdc_catalogue_records',
-      count: await db.collection('cdc_catalogue_records').countDocuments(
-        datasetCode ? { 'sourceDatasets.datasetCode': datasetCode } : {},
-      ),
+  private safeLimit(limit?: number) {
+    return Number.isFinite(limit) && limit! > 0 ? Math.min(Math.floor(limit!), 5000) : 1000;
+  }
+
+  listSubjects(filters: CurriculumFilters) {
+    return this.subjects.find(this.buildQuery(filters)).sort({ grade: 1, subjectName: 1 })
+      .limit(this.safeLimit(filters.limit)).lean().exec();
+  }
+
+  listUnits(filters: CurriculumFilters) {
+    return this.units.find(this.buildQuery(filters)).sort({ grade: 1, subjectCode: 1, unitNumber: 1 })
+      .limit(this.safeLimit(filters.limit)).lean().exec();
+  }
+
+  listLessons(filters: CurriculumFilters) {
+    return this.lessons.find(this.buildQuery(filters)).sort({ grade: 1, subjectCode: 1, unitCode: 1, lessonNumber: 1 })
+      .limit(this.safeLimit(filters.limit)).lean().exec();
+  }
+
+  listDomains(filters: CurriculumFilters) {
+    return this.domains.find(this.buildQuery(filters)).sort({ grade: 1, domainCode: 1 })
+      .limit(this.safeLimit(filters.limit)).lean().exec();
+  }
+
+  listCompetencies(filters: CurriculumFilters) {
+    return this.competencies.find(this.buildQuery(filters)).sort({ grade: 1, competencyCode: 1 })
+      .limit(this.safeLimit(filters.limit)).lean().exec();
+  }
+
+  listThemes(filters: CurriculumFilters) {
+    return this.themes.find(this.buildQuery(filters)).sort({ grade: 1, order: 1, themeCode: 1 })
+      .limit(this.safeLimit(filters.limit)).lean().exec();
+  }
+
+  async createStructure(kind: 'domain' | 'competency' | 'theme', dto: {
+    sourceId: string; sourceCode: string; sourceVersion: string; educationLevel: string;
+    grade: number; code: string; title: string; titleNe?: string; description?: string;
+    descriptionNe?: string; parentCode?: string; subjectCode?: string; order?: number;
+    sourceLocation: Record<string, unknown>;
+  }) {
+    if (!Types.ObjectId.isValid(dto.sourceId)) {
+      throw new BadRequestException('Invalid curriculum source id.');
+    }
+    const source = await this.sources.findById(dto.sourceId)
+      .select({ sourceCode: 1, curriculumVersion: 1, isActive: 1 })
+      .lean()
+      .exec();
+    if (!source || !source.isActive) {
+      throw new BadRequestException('The selected curriculum source does not exist or is inactive.');
+    }
+    const normalizedSourceCode = dto.sourceCode.trim().toUpperCase();
+    if (source.sourceCode !== normalizedSourceCode) {
+      throw new BadRequestException('sourceCode does not match the selected curriculum source.');
+    }
+    const requestedVersion = dto.sourceVersion.trim();
+    if (source.curriculumVersion?.trim() && source.curriculumVersion.trim() !== requestedVersion) {
+      throw new BadRequestException('sourceVersion does not match the selected curriculum source version.');
+    }
+    if ((dto.grade === 0 && dto.educationLevel !== 'ECED') || (dto.grade > 0 && dto.educationLevel === 'ECED')) {
+      throw new BadRequestException('ECED records must use grade 0; BASIC and SECONDARY records must use grades 1–12.');
+    }
+    const common = {
+      sourceId: new Types.ObjectId(dto.sourceId), sourceCode: normalizedSourceCode,
+      sourceVersion: requestedVersion, educationLevel: dto.educationLevel,
+      grade: dto.grade, subjectCode: dto.subjectCode?.trim().toUpperCase(),
+      sourceLocation: dto.sourceLocation, verificationStatus: 'pending_review', isActive: true,
+    };
+    try {
+    if (kind === 'domain') return await this.domains.create({
+      ...common, domainCode: dto.code.trim().toUpperCase(), parentDomainCode: dto.parentCode?.trim().toUpperCase(),
+      title: dto.title.trim(), titleNe: dto.titleNe, description: dto.description, descriptionNe: dto.descriptionNe,
     });
-    const versions = await db.collection('cdc_curriculum_versions')
-      .find(datasetCode ? { datasetCode } : {}, { projection: { code: 1, title: 1, datasetVersion: 1, status: 1, effectiveFrom: 1 } })
-      .sort({ createdAt: -1 }).limit(100).toArray();
-    return { collections: result, totalRecords: result.reduce((n, x) => n + x.count, 0), versions };
-  }
-
-  async list(collection: string, query: RecordQuery) {
-    if (!(CDC_COLLECTIONS as readonly string[]).includes(collection)) throw new BadRequestException('Unsupported CDC collection');
-    const filter: Record<string, unknown> = {};
-    for (const key of ['datasetCode', 'datasetVersion', 'gradeCode', 'subjectCode', 'textbookCode', 'parentCode', 'curriculumScope', 'jurisdictionLevel', 'jurisdictionCode', 'curriculumTrack', 'approvalStatus', 'languageCode', 'nodeType', 'verificationStatus'] as const) {
-      const value = query[key];
-      if (typeof value === 'string' && value.trim()) filter[key] = value.trim();
-    }
-    if (query.search?.trim()) {
-      const term = new RegExp(escapeRegex(query.search.trim().slice(0, 100)), 'i');
-      filter.$or = [{ title: term }, { titleNe: term }, { code: term }];
-    }
-    const page = positiveInt(query.page, 1, 1000000);
-    const limit = positiveInt(query.limit, 100, 500);
-    const db = this.getDb();
-    const [items, total] = await Promise.all([
-      db.collection(collection).find(filter).sort({ order: 1, code: 1 }).skip((page - 1) * limit).limit(limit).toArray(),
-      db.collection(collection).countDocuments(filter),
-    ]);
-    return { items, count: items.length, total, page, limit, pages: Math.ceil(total / limit) };
-  }
-
-  async catalogue(query: RecordQuery & { entityType?: string }) {
-    const filter: Record<string, unknown> = {};
-    if (query.entityType?.trim()) filter.entityType = query.entityType.trim();
-    if (query.search?.trim()) {
-      const term = new RegExp(escapeRegex(query.search.trim()), 'i');
-      filter.$or = [{ title: term }, { titleNe: term }, { code: term }];
-    }
-    const page = positiveInt(query.page, 1, 1000000);
-    const limit = positiveInt(query.limit, 200, 500);
-    const db = this.getDb();
-    const [records, total] = await Promise.all([
-      db.collection('cdc_catalogue_records').find(filter)
-        .sort({ entityType: 1, title: 1, code: 1 })
-        .skip((page - 1) * limit).limit(limit).toArray(),
-      db.collection('cdc_catalogue_records').countDocuments(filter),
-    ]);
-    return { records, count: records.length, total, page, limit, pages: Math.ceil(total / limit) };
-  }
-
-  private assertEditableCollection(collection: string) {
-    if (!['cdc_content_nodes', 'cdc_learning_outcomes'].includes(collection)) {
-      throw new BadRequestException('Draft editing is currently limited to curriculum content nodes and learning outcomes.');
-    }
-  }
-
-  private async validateDraftReferences(
-    collection: string,
-    payload: Record<string, unknown>,
-    excludeId?: Types.ObjectId,
-  ) {
-    const db = this.getDb();
-    const datasetCode = String(payload.datasetCode ?? '').trim();
-    const datasetVersion = String(payload.datasetVersion ?? '').trim();
-    const code = String(payload.code ?? '').trim();
-    const sourceCodes = payload.sourceCodes;
-    if (!datasetCode || !datasetVersion || !code) {
-      throw new BadRequestException('datasetCode, datasetVersion and code are required.');
-    }
-    if (!Array.isArray(sourceCodes) || sourceCodes.length === 0 || sourceCodes.some((value) => typeof value !== 'string' || !value.trim())) {
-      throw new BadRequestException('At least one valid sourceCode is required.');
-    }
-    const duplicate = await db.collection(collection).findOne({
-      datasetCode, datasetVersion, code,
-      ...(excludeId ? { _id: { $ne: excludeId } } : {}),
+    if (kind === 'competency') return await this.competencies.create({
+      ...common, competencyCode: dto.code.trim().toUpperCase(), domainCode: dto.parentCode?.trim().toUpperCase(),
+      statement: dto.title.trim(), statementNe: dto.titleNe, explanation: dto.description, explanationNe: dto.descriptionNe,
     });
-    if (duplicate) throw new BadRequestException(`Record code already exists in this dataset version: ${code}`);
-
-    const sources = await db.collection('cdc_sources').countDocuments({
-      datasetCode, datasetVersion, code: { $in: sourceCodes },
+    return await this.themes.create({
+      ...common, themeCode: dto.code.trim().toUpperCase(), parentThemeCode: dto.parentCode?.trim().toUpperCase(),
+      title: dto.title.trim(), titleNe: dto.titleNe, description: dto.description, descriptionNe: dto.descriptionNe, order: dto.order,
     });
-    if (sources !== sourceCodes.length) {
-      throw new BadRequestException('Every sourceCode must identify a source registered in the same dataset version.');
-    }
-
-    if (payload.parentCode) {
-      if (collection !== 'cdc_content_nodes') {
-        throw new BadRequestException('Learning outcomes use explicit contentNodeCode links; parentCode is not supported here.');
+    } catch (error) {
+      if ((error as { code?: number }).code === 11000) {
+        throw new ConflictException('A record with this source, version and code already exists.');
       }
-      const parent = await db.collection('cdc_content_nodes').findOne({
-        datasetCode, datasetVersion, code: String(payload.parentCode),
-      }, { projection: { _id: 1 } });
-      if (!parent) throw new BadRequestException('parentCode must reference a content node in the same dataset version.');
-    }
-
-    const referenceTargets: Record<string, string> = {
-      curriculumVersionCode: 'cdc_curriculum_versions',
-      gradeCode: 'cdc_grades',
-      subjectCode: 'cdc_subjects',
-      curriculumSubjectCode: 'cdc_curriculum_subjects',
-      contentNodeCode: 'cdc_content_nodes',
-    };
-    for (const [field, target] of Object.entries(referenceTargets)) {
-      const value = payload[field];
-      if (value === undefined || value === null || value === '') continue;
-      const exists = await db.collection(target).findOne({
-        datasetCode, datasetVersion, code: String(value),
-      }, { projection: { _id: 1 } });
-      if (!exists) throw new BadRequestException(`${field} must reference a record in the same dataset version.`);
+      throw error;
     }
   }
 
-  async createDraft(collection: string, payload: Record<string, unknown>) {
-    this.assertEditableCollection(collection);
-    const allowed = new Set([
-      'code','title','titleNe','description','descriptionNe','datasetCode','datasetVersion',
-      'curriculumVersionCode','educationLevelCode','gradeCode','programmeCode','subjectCode',
-      'curriculumSubjectCode','contentNodeCode','parentCode','nodeType','order','sourceCodes',
-      'sourcePage','sourceSection','languageCode','learningOutcomeType','verificationNotes',
-    ]);
-    const clean = Object.fromEntries(Object.entries(payload).filter(([key]) => allowed.has(key)));
-    await this.validateDraftReferences(collection, clean);
-    const now = new Date();
-    const document = {
-      ...clean,
-      code: String(clean.code).trim(),
-      datasetCode: String(clean.datasetCode).trim(),
-      datasetVersion: String(clean.datasetVersion).trim(),
-      sourceCodes: (clean.sourceCodes as string[]).map((value) => value.trim()),
-      verificationStatus: 'draft',
-      createdAt: now,
-      updatedAt: now,
-    };
-    const result = await this.getDb().collection(collection).insertOne(document);
-    return { ...document, _id: result.insertedId };
-  }
-
-  async updateDraft(collection: string, id: string, payload: Record<string, unknown>) {
-    this.assertEditableCollection(collection);
-    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid record id.');
-    const objectId = new Types.ObjectId(id);
-    const db = this.getDb();
-    const existing = await db.collection(collection).findOne({ _id: objectId });
-    if (!existing) throw new BadRequestException('Curriculum record was not found.');
-    if (!['draft', 'needs_review'].includes(String(existing.verificationStatus))) {
-      throw new BadRequestException('Only draft or needs-review records can be edited. Published/verified records require a new version.');
+  async updateStructure(kind: 'domain' | 'competency' | 'theme', id: string, dto: Record<string, unknown>) {
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid curriculum record id.');
+    const update: Record<string, unknown> = { ...dto };
+    if (dto.parentCode !== undefined) {
+      update[kind === 'domain' ? 'parentDomainCode' : kind === 'competency' ? 'domainCode' : 'parentThemeCode'] = String(dto.parentCode).trim().toUpperCase();
+      delete update.parentCode;
     }
-    const allowed = new Set([
-      'title','titleNe','description','descriptionNe','educationLevelCode','gradeCode','programmeCode',
-      'subjectCode','curriculumSubjectCode','contentNodeCode','parentCode','nodeType','order',
-      'sourceCodes','sourcePage','sourceSection','languageCode','learningOutcomeType','verificationNotes',
-    ]);
-    const clean = Object.fromEntries(Object.entries(payload).filter(([key]) => allowed.has(key)));
-    if (Object.keys(clean).length === 0) {
-      throw new BadRequestException('Provide at least one editable curriculum field.');
+    if (kind === 'competency') {
+      if (dto.title !== undefined) update.statement = dto.title;
+      if (dto.titleNe !== undefined) update.statementNe = dto.titleNe;
+      if (dto.description !== undefined) update.explanation = dto.description;
+      if (dto.descriptionNe !== undefined) update.explanationNe = dto.descriptionNe;
+      delete update.title; delete update.titleNe; delete update.description; delete update.descriptionNe;
     }
-    const candidate = { ...existing, ...clean };
-    await this.validateDraftReferences(collection, candidate, objectId);
-    const versionFilter = existing.updatedAt === undefined
-      ? { updatedAt: { $exists: false } }
-      : { updatedAt: existing.updatedAt };
-    const result = await db.collection(collection).findOneAndUpdate(
-      { _id: objectId, verificationStatus: { $in: ['draft', 'needs_review'] }, ...versionFilter },
-      { $set: { ...clean, updatedAt: new Date() } },
-      { returnDocument: 'after' },
-    );
-    if (!result) {
-      throw new BadRequestException('Curriculum record changed during the update; reload it and try again.');
-    }
+    if (dto.subjectCode !== undefined) update.subjectCode = String(dto.subjectCode).trim().toUpperCase();
+    const result = kind === 'domain'
+      ? await this.domains.findByIdAndUpdate(id, update, { new: true, runValidators: true }).exec()
+      : kind === 'competency'
+        ? await this.competencies.findByIdAndUpdate(id, update, { new: true, runValidators: true }).exec()
+        : await this.themes.findByIdAndUpdate(id, update, { new: true, runValidators: true }).exec();
+    if (!result) throw new NotFoundException('CDC curriculum record not found');
     return result;
   }
 
-  async contentTree(query: RecordQuery) {
-    const filter: Record<string, unknown> = {};
-    for (const key of ['datasetCode', 'datasetVersion', 'gradeCode', 'subjectCode', 'textbookCode', 'parentCode', 'curriculumScope', 'jurisdictionLevel', 'jurisdictionCode', 'curriculumTrack', 'approvalStatus', 'languageCode', 'nodeType', 'verificationStatus'] as const) {
-      const value = query[key];
-      if (typeof value === 'string' && value.trim()) filter[key] = value.trim();
-    }
-    if (query.search?.trim()) {
-      const term = new RegExp(escapeRegex(query.search.trim().slice(0, 100)), 'i');
-      filter.$or = [{ title: term }, { titleNe: term }, { code: term }];
-    }
-    const page = positiveInt(query.page, 1, 1000000);
-    const limit = positiveInt(query.limit, 500, 1000);
-    const db = this.getDb();
-    const [nodes, total] = await Promise.all([
-      db.collection('cdc_content_nodes').find(filter).sort({ order: 1, code: 1 }).skip((page - 1) * limit).limit(limit).toArray(),
-      db.collection('cdc_content_nodes').countDocuments(filter),
-    ]);
-    return { nodes, count: nodes.length, total, page, limit, pages: Math.ceil(total / limit) };
+  async archiveStructure(kind: 'domain' | 'competency' | 'theme', id: string) {
+    if (!Types.ObjectId.isValid(id)) throw new BadRequestException('Invalid curriculum record id.');
+    const result = kind === 'domain'
+      ? await this.domains.findByIdAndUpdate(id, { isActive: false }, { new: true }).exec()
+      : kind === 'competency'
+        ? await this.competencies.findByIdAndUpdate(id, { isActive: false }, { new: true }).exec()
+        : await this.themes.findByIdAndUpdate(id, { isActive: false }, { new: true }).exec();
+    if (!result) throw new NotFoundException('CDC curriculum record not found');
+    return result;
+  }
+
+  listTopics(filters: CurriculumFilters) {
+    return this.topics.find(this.buildQuery(filters)).sort({ grade: 1, subjectCode: 1, unitCode: 1, lessonCode: 1, topicNumber: 1 })
+      .limit(this.safeLimit(filters.limit)).lean().exec();
   }
 }

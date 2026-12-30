@@ -161,82 +161,352 @@ const subjects: SubjectSeed[] = [
 
 function args() {
   const mode = process.argv[2];
-  if (!['--dry-run', '--apply'].includes(mode) || process.argv.length !== 3) {
-    throw new Error('Usage: npm run seed:grade10-curriculum -- --dry-run | --apply');
+  if (!['--validate-only', '--dry-run', '--apply'].includes(mode) || process.argv.length !== 3) {
+    throw new Error('Usage: npm run seed:grade10-curriculum -- --validate-only | --dry-run | --apply');
   }
   return mode;
 }
 
 async function main() {
   const mode = args();
-  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
-  await mongoose.connect(process.env.MONGODB_URI);
-  const db = mongoose.connection.db;
-  if (!db) throw new Error('Database connection was not established.');
-
-  const unitsCol = db.collection('curriculum_units');
-  const lessonsCol = db.collection('curriculum_lessons');
-  const topicsCol = db.collection('curriculum_topics');
   const version = 'CDC-GRADE-10-REFERENCE-2082';
   const source = 'Curriculum Development Centre (CDC), Nepal';
-  const sourceMetadata: Record<string, { sourceEdition: string; sourceType: string; sourceUrl: string; verificationStatus: string }> = {
-    NEP: { sourceEdition: '2082 textbook listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/596/nepali-class---10/', verificationStatus: 'unit_headings_reference_topics_curated' },
-    ENG: { sourceEdition: '2082 textbook listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/590/english-class---10/', verificationStatus: 'unit_headings_reference_topics_curated' },
-    MATH: { sourceEdition: '2023 translated textbook', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/44/', verificationStatus: 'unit_headings_reference_topics_curated' },
-    SCI: { sourceEdition: '2023 textbook; CDC 2082 listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/592/science-and-technology-class---x/', verificationStatus: 'unit_headings_reference_topics_curated' },
-    SOC: { sourceEdition: '2082 textbook listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/591/social-studies-class---10/', verificationStatus: 'chapter_headings_reference_topics_curated' },
-    COMP: { sourceEdition: 'CDC Computer Science Grade 9-10 curriculum; 2082 textbook listing', sourceType: 'official_curriculum_reference', sourceUrl: 'https://moecdc.gov.np/storage/gallery/1726386456.pdf', verificationStatus: 'grade_10_learning_areas_transcribed_topics_curated' },
-    OMATH: { sourceEdition: '2076 textbook; CDC 2082 translated edition listing', sourceType: 'official_textbook_reference', sourceUrl: 'https://moecdc.gov.np/storage/gallery/1751018986.pdf', verificationStatus: 'unit_headings_transcribed_topics_curated' },
-    HPE: { sourceEdition: '2082 secondary level curriculum (Grades 9-10)', sourceType: 'official_curriculum_reference', sourceUrl: 'https://www.moecdc.gov.np/content/488/health-and-physical-education-syllabus--2082-secondary/', verificationStatus: 'curriculum_aligned_outline_requires_syllabus_crosscheck' },
+  const sourceMetadata: Record<string, {
+    sourceCode: string; sourceTitle: string; sourceTitleNe: string;
+    sourceEdition: string; sourceType: string; sourceUrl: string; verificationStatus: string;
+  }> = {
+    NEP: { sourceCode: 'CDC-GRADE-10-NEP-2082', sourceTitle: 'Nepali Textbook, Grade 10', sourceTitleNe: 'नेपाली पाठ्यपुस्तक, कक्षा १०', sourceEdition: '2082 textbook listing', sourceType: 'textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/596/nepali-class---10/', verificationStatus: 'unit_headings_reference_topics_curated' },
+    ENG: { sourceCode: 'CDC-GRADE-10-ENG-2082', sourceTitle: 'English Textbook, Grade 10', sourceTitleNe: 'अङ्ग्रेजी पाठ्यपुस्तक, कक्षा १०', sourceEdition: '2082 textbook listing', sourceType: 'textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/590/english-class---10/', verificationStatus: 'unit_headings_reference_topics_curated' },
+    MATH: { sourceCode: 'CDC-GRADE-10-MATH-2082', sourceTitle: 'Mathematics Textbook, Grade 10', sourceTitleNe: 'गणित पाठ्यपुस्तक, कक्षा १०', sourceEdition: '2023 translated textbook; CDC listing', sourceType: 'textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/44/', verificationStatus: 'unit_headings_reference_topics_curated' },
+    SCI: { sourceCode: 'CDC-GRADE-10-SCI-2082', sourceTitle: 'Science and Technology Textbook, Grade 10', sourceTitleNe: 'विज्ञान तथा प्रविधि पाठ्यपुस्तक, कक्षा १०', sourceEdition: '2023 textbook; CDC 2082 listing', sourceType: 'textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/592/science-and-technology-class---x/', verificationStatus: 'unit_headings_reference_topics_curated' },
+    SOC: { sourceCode: 'CDC-GRADE-10-SOC-2082', sourceTitle: 'Social Studies Textbook, Grade 10', sourceTitleNe: 'सामाजिक अध्ययन पाठ्यपुस्तक, कक्षा १०', sourceEdition: '2082 textbook listing', sourceType: 'textbook_reference', sourceUrl: 'https://moecdc.gov.np/content/591/social-studies-class---10/', verificationStatus: 'chapter_headings_reference_topics_curated' },
+    COMP: { sourceCode: 'CDC-GRADE-10-COMP-2082', sourceTitle: 'Computer Science Curriculum, Grades 9-10', sourceTitleNe: 'कम्प्युटर विज्ञान पाठ्यक्रम, कक्षा ९-१०', sourceEdition: 'CDC Computer Science Grade 9-10 curriculum; 2082 textbook listing', sourceType: 'curriculum_reference', sourceUrl: 'https://moecdc.gov.np/storage/gallery/1726386456.pdf', verificationStatus: 'grade_10_learning_areas_transcribed_topics_curated' },
+    OMATH: { sourceCode: 'CDC-GRADE-10-OMATH-2082', sourceTitle: 'Optional Mathematics Textbook, Grade 10', sourceTitleNe: 'ऐच्छिक गणित पाठ्यपुस्तक, कक्षा १०', sourceEdition: '2076 textbook; CDC 2082 translated edition listing', sourceType: 'textbook_reference', sourceUrl: 'https://moecdc.gov.np/storage/gallery/1751018986.pdf', verificationStatus: 'unit_headings_transcribed_topics_curated' },
+    HPE: { sourceCode: 'CDC-GRADE-10-HPE-2082', sourceTitle: 'Health and Physical Education Curriculum, Grades 9-10', sourceTitleNe: 'स्वास्थ्य तथा शारीरिक शिक्षा पाठ्यक्रम, कक्षा ९-१०', sourceEdition: '2082 secondary level curriculum (Grades 9-10)', sourceType: 'curriculum_reference', sourceUrl: 'https://www.moecdc.gov.np/content/488/health-and-physical-education-syllabus--2082-secondary/', verificationStatus: 'curriculum_aligned_outline_requires_syllabus_crosscheck' },
   };
+
+  const sourceDocs = subjects.map((subject) => {
+    const meta = sourceMetadata[subject.code];
+    if (!meta) throw new Error('Missing source metadata for Grade 10 subject: ' + subject.code);
+    return {
+      sourceCode: meta.sourceCode,
+      title: meta.sourceTitle,
+      titleNe: meta.sourceTitleNe,
+      issuingAuthority: 'Curriculum Development Centre, Government of Nepal',
+      documentType: meta.sourceType,
+      curriculumVersion: version,
+      officialUrl: meta.sourceUrl,
+      verificationStatus: 'official_listing_only',
+      verificationNote: 'Official source/listing is registered. The seeded unit, lesson and topic labels are curated curriculum mappings and have not been certified as a complete or verbatim transcription of the source.',
+      sourceDocumentReference: meta.sourceEdition,
+      isActive: true,
+    };
+  });
+
   const now = new Date();
-  const unitRows: Record<string, unknown>[] = [];
-  const lessonRows: Record<string, unknown>[] = [];
-  const topicRows: Record<string, unknown>[] = [];
+  const unitRows: Record<string, any>[] = [];
+  const lessonRows: Record<string, any>[] = [];
+  const topicRows: Record<string, any>[] = [];
+  const subjectRows: Record<string, any>[] = [];
 
   for (const subject of subjects) {
+    const meta = sourceMetadata[subject.code];
+    subjectRows.push({
+      educationLevel: 'SECONDARY',
+      grade: 10,
+      subjectCode: subject.code,
+      subjectName: subject.name,
+      subjectNameNe: subject.nameNe,
+      subjectType: ['COMP', 'OMATH'].includes(subject.code) ? 'optional' : 'compulsory',
+      curriculumLevel: 'Secondary Education',
+      notes: 'School mapping code: ' + subject.schoolSubjectCode + '. Source headings and topic mappings retain the verification status shown on this record.',
+      sourceCode: meta.sourceCode,
+      sourceVersion: version,
+      verificationStatus: meta.verificationStatus,
+      sourceLocation: { section: 'Grade 10 subject identity', note: meta.sourceEdition },
+      isActive: true,
+    });
+
     subject.units.forEach((unit, unitIndex) => {
-      const unitCode = `G10-${subject.code}-U${String(unitIndex + 1).padStart(2, '0')}`;
-      unitRows.push({ code: unitCode, curriculumVersion: version, classLevel: '10', subjectCode: subject.code,
-        subjectName: subject.name, subjectNameNe: subject.nameNe, schoolSubjectCode: subject.schoolSubjectCode, ...sourceMetadata[subject.code], title: unit.title, titleNe: unit.titleNe,
-        order: unitIndex + 1, source, scope: 'national', isActive: true });
+      const unitCode = 'G10-' + subject.code + '-U' + String(unitIndex + 1).padStart(2, '0');
+      const unitSourceLocation = {
+        section: 'Unit ' + String(unitIndex + 1) + ': ' + unit.title,
+        note: 'Unit title follows the registered CDC reference; topic labels are curated mappings pending page-by-page source verification.',
+      };
+      unitRows.push({
+        unitCode,
+        subjectCode: subject.code,
+        unitNumber: unitIndex + 1,
+        title: unit.title,
+        titleNe: unit.titleNe,
+        sourceCode: meta.sourceCode,
+        sourceVersion: version,
+        educationLevel: 'SECONDARY',
+        grade: 10,
+        verificationStatus: meta.verificationStatus,
+        sourceLocation: unitSourceLocation,
+        competencyCodes: [],
+        isActive: true,
+      });
+
       unit.lessons.forEach((lesson, lessonIndex) => {
-        const lessonCode = `${unitCode}-L${String(lessonIndex + 1).padStart(2, '0')}`;
-        lessonRows.push({ code: lessonCode, unitCode, curriculumVersion: version, classLevel: '10',
-          subjectCode: subject.code, schoolSubjectCode: subject.schoolSubjectCode, ...sourceMetadata[subject.code], title: lesson.title, titleNe: lesson.titleNe,
-          order: lessonIndex + 1, source, scope: 'national', isActive: true });
+        const lessonCode = unitCode + '-L' + String(lessonIndex + 1).padStart(2, '0');
+        lessonRows.push({
+          lessonCode,
+          unitCode,
+          subjectCode: subject.code,
+          lessonNumber: lessonIndex + 1,
+          title: lesson.title,
+          titleNe: lesson.titleNe,
+          sourceCode: meta.sourceCode,
+          sourceVersion: version,
+          educationLevel: 'SECONDARY',
+          grade: 10,
+          verificationStatus: meta.verificationStatus,
+          sourceLocation: {
+            section: 'Unit ' + String(unitIndex + 1) + ' / Lesson ' + String(lessonIndex + 1) + ': ' + lesson.title,
+            note: 'The current reference outline models one lesson grouping per unit; confirm the detailed lesson breakdown against the current textbook edition.',
+          },
+          isActive: true,
+        });
+
         lesson.topics.forEach((topic, topicIndex) => {
-          const topicCode = `${lessonCode}-T${String(topicIndex + 1).padStart(2, '0')}`;
-          topicRows.push({ code: topicCode, lessonCode, unitCode, curriculumVersion: version,
-            classLevel: '10', subjectCode: subject.code, schoolSubjectCode: subject.schoolSubjectCode, ...sourceMetadata[subject.code], title: topic, titleNe: lesson.topicsNe[topicIndex] ?? topic,
-            order: topicIndex + 1, source, scope: 'national', isActive: true });
+          const topicCode = lessonCode + '-T' + String(topicIndex + 1).padStart(2, '0');
+          topicRows.push({
+            topicCode,
+            unitCode,
+            lessonCode,
+            subjectCode: subject.code,
+            topicNumber: topicIndex + 1,
+            title: topic,
+            titleNe: lesson.topicsNe[topicIndex] ?? topic,
+            contentDescription: 'Curated learning and question-bank mapping label; not a certified verbatim textbook excerpt.',
+            keywords: [topic],
+            sourceCode: meta.sourceCode,
+            sourceVersion: version,
+            educationLevel: 'SECONDARY',
+            grade: 10,
+            verificationStatus: meta.verificationStatus,
+            sourceLocation: {
+              section: 'Unit ' + String(unitIndex + 1) + ' / Lesson ' + String(lessonIndex + 1) + ' / Topic ' + String(topicIndex + 1),
+              note: meta.sourceEdition,
+            },
+            isActive: true,
+          });
         });
       });
     });
   }
 
-  const collections = [
-    { name: 'curriculum_units', col: unitsCol, rows: unitRows },
-    { name: 'curriculum_lessons', col: lessonsCol, rows: lessonRows },
-    { name: 'curriculum_topics', col: topicsCol, rows: topicRows },
+  const legacyCollections: { name: string; key: string; rows: Record<string, any>[] }[] = [
+    { name: 'curriculum_units', key: 'code', rows: unitRows.map((row) => ({
+      code: row.unitCode, curriculumVersion: version, classLevel: '10', subjectCode: row.subjectCode,
+      subjectName: subjects.find((s) => s.code === row.subjectCode)?.name,
+      subjectNameNe: subjects.find((s) => s.code === row.subjectCode)?.nameNe,
+      schoolSubjectCode: subjects.find((s) => s.code === row.subjectCode)?.schoolSubjectCode,
+      ...sourceMetadata[subjects.find((s) => s.code === row.subjectCode)!.code],
+      title: row.title, titleNe: row.titleNe, order: row.unitNumber, source, scope: 'national', isActive: true,
+    })) },
+    { name: 'curriculum_lessons', key: 'code', rows: lessonRows.map((row) => ({
+      code: row.lessonCode, unitCode: row.unitCode, curriculumVersion: version, classLevel: '10',
+      subjectCode: row.subjectCode, schoolSubjectCode: subjects.find((s) => s.code === row.subjectCode)?.schoolSubjectCode,
+      ...sourceMetadata[row.subjectCode], title: row.title, titleNe: row.titleNe,
+      order: row.lessonNumber, source, scope: 'national', isActive: true,
+    })) },
+    { name: 'curriculum_topics', key: 'code', rows: topicRows.map((row) => ({
+      code: row.topicCode, lessonCode: row.lessonCode, unitCode: row.unitCode, curriculumVersion: version,
+      classLevel: '10', subjectCode: row.subjectCode, schoolSubjectCode: subjects.find((s) => s.code === row.subjectCode)?.schoolSubjectCode,
+      ...sourceMetadata[row.subjectCode], title: row.title, titleNe: row.titleNe,
+      order: row.topicNumber, source, scope: 'national', isActive: true,
+    })) },
   ];
-  const counts = await Promise.all(collections.map(async ({ name, col, rows }) => ({
-    collection: name, planned: rows.length, existing: await col.countDocuments({ code: { $in: rows.map((r) => r.code) } }),
-  })));
-  console.log(JSON.stringify({ mode: mode.slice(2), curriculumVersion: version, source,
-    subjects: subjects.map((s) => ({ curriculumCode: s.code, schoolSubjectCode: s.schoolSubjectCode, name: s.name, units: s.units.length, sourceVerification: sourceMetadata[s.code].verificationStatus })),
-    totals: { units: unitRows.length, lessons: lessonRows.length, topics: topicRows.length }, collections: counts,
-    note: 'Idempotent upsert by stable code. Existing school data and unrelated curriculum versions are not deleted.' }, null, 2));
+
+  const normalizedCollections = [
+    { name: 'cdc_curriculum_subject_hierarchy', key: 'subjectCode', rows: subjectRows },
+    { name: 'cdc_curriculum_units', key: 'unitCode', rows: unitRows },
+    { name: 'cdc_curriculum_lessons', key: 'lessonCode', rows: lessonRows },
+    { name: 'cdc_curriculum_topics', key: 'topicCode', rows: topicRows },
+  ];
+
+  const assertUnique = (name: string, values: string[]) => {
+    if (values.some((value) => !value) || new Set(values).size !== values.length) {
+      throw new Error('Duplicate or missing ' + name + ' detected in Grade 10 seed.');
+    }
+  };
+  assertUnique('sourceCode', sourceDocs.map((row) => row.sourceCode));
+  assertUnique('subjectCode', subjectRows.map((row) => row.subjectCode));
+  assertUnique('unitCode', unitRows.map((row) => row.unitCode));
+  assertUnique('lessonCode', lessonRows.map((row) => row.lessonCode));
+  assertUnique('topicCode', topicRows.map((row) => row.topicCode));
+
+  const unitCodes = new Set(unitRows.map((row) => row.unitCode));
+  const lessonCodes = new Set(lessonRows.map((row) => row.lessonCode));
+  if (lessonRows.some((row) => !unitCodes.has(row.unitCode))) {
+    throw new Error('Grade 10 lesson references an unknown unitCode.');
+  }
+  if (topicRows.some((row) => !unitCodes.has(row.unitCode) || !lessonCodes.has(row.lessonCode))) {
+    throw new Error('Grade 10 topic references an unknown unitCode or lessonCode.');
+  }
+  if (subjects.length !== 8 || unitRows.length !== 101 || lessonRows.length !== 165 || topicRows.length !== 537) {
+    throw new Error('Grade 10 seed inventory changed: expected 8 subjects, 101 units, 165 lessons and 537 topics.');
+  }
+  if (subjects.some((subject) => subject.units.length === 0 || subject.units.some((unit) => unit.lessons.length === 0 || unit.lessons.some((lesson) => lesson.topics.length === 0)))) {
+    throw new Error('Grade 10 seed contains a subject, unit or lesson without child curriculum rows.');
+  }
+
+  const inventory = {
+    subjects: subjects.map((subject) => ({
+      subjectCode: subject.code, schoolSubjectCode: subject.schoolSubjectCode, subjectName: subject.name,
+      units: subject.units.length, lessons: subject.units.reduce((sum, unit) => sum + unit.lessons.length, 0),
+      topics: subject.units.reduce((sum, unit) => sum + unit.lessons.reduce((lessonSum, lesson) => lessonSum + lesson.topics.length, 0), 0),
+      verificationStatus: sourceMetadata[subject.code].verificationStatus,
+    })),
+    totals: { subjects: subjectRows.length, units: unitRows.length, lessons: lessonRows.length, topics: topicRows.length },
+  };
+
+  const expectedBySubject: Record<string, { units: number; lessons: number; topics: number }> = {
+    NEP: { units: 17, lessons: 17, topics: 68 },
+    ENG: { units: 18, lessons: 18, topics: 54 },
+    MATH: { units: 15, lessons: 15, topics: 49 },
+    SCI: { units: 19, lessons: 19, topics: 57 },
+    SOC: { units: 10, lessons: 74, topics: 222 },
+    COMP: { units: 5, lessons: 5, topics: 32 },
+    OMATH: { units: 8, lessons: 8, topics: 28 },
+    HPE: { units: 9, lessons: 9, topics: 27 },
+  };
+  for (const expected of Object.entries(expectedBySubject)) {
+    const actual = inventory.subjects.find((subject) => subject.subjectCode === expected[0]);
+    if (!actual || actual.units !== expected[1].units || actual.lessons !== expected[1].lessons || actual.topics !== expected[1].topics) {
+      throw new Error('Grade 10 subject inventory mismatch for ' + expected[0] + '.');
+    }
+  }
+  if (inventory.subjects.length !== Object.keys(expectedBySubject).length) {
+    throw new Error('Grade 10 subject code set does not match the expected CDC reference inventory.');
+  }
+
+  if (mode === '--validate-only') {
+    console.log(JSON.stringify({
+      mode: 'validate-only',
+      sourceRecords: sourceDocs.length,
+      inventory,
+      hierarchyIntegrity: 'PASS',
+      databaseConnection: 'not opened',
+    }, null, 2));
+    return;
+  }
+
+  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
+  await mongoose.connect(process.env.MONGODB_URI);
+  const db = mongoose.connection.db;
+  if (!db) throw new Error('Database connection was not established.');
+
+  const sourceCol = db.collection('cdc_curriculum_sources');
+  const subjectCol = db.collection('cdc_curriculum_subject_hierarchy');
+  const cdcUnitsCol = db.collection('cdc_curriculum_units');
+  const cdcLessonsCol = db.collection('cdc_curriculum_lessons');
+  const cdcTopicsCol = db.collection('cdc_curriculum_topics');
+  const unitsCol = db.collection('curriculum_units');
+  const lessonsCol = db.collection('curriculum_lessons');
+  const topicsCol = db.collection('curriculum_topics');
+
+  const sourceIds = new Map<string, mongoose.Types.ObjectId>();
+  for (const sourceDoc of sourceDocs) {
+    const existing = await sourceCol.findOne({ sourceCode: sourceDoc.sourceCode }, { projection: { _id: 1 } });
+    sourceIds.set(sourceDoc.sourceCode, existing?._id ?? new mongoose.Types.ObjectId());
+  }
+
+  const attachSourceIds = (rows: Record<string, any>[]): Record<string, any>[] => rows.map((row): Record<string, any> => {
+    const sourceId = sourceIds.get(row.sourceCode);
+    if (!sourceId) throw new Error('Missing sourceId for Grade 10 source: ' + row.sourceCode);
+    return { ...row, sourceId };
+  });
+  const normalizedSubjectDocs = attachSourceIds(subjectRows);
+  const normalizedUnitDocs = attachSourceIds(unitRows);
+  const normalizedLessonDocs = attachSourceIds(lessonRows);
+  const normalizedTopicDocs = attachSourceIds(topicRows);
+
+  const existingCounts = await Promise.all([
+    ...legacyCollections.map(async ({ name, key, rows, }) => ({
+      collection: name, planned: rows.length,
+      existing: await db.collection(name).countDocuments({ [key]: { $in: rows.map((row) => row[key]) } }),
+    })),
+    ...[
+      { name: 'cdc_curriculum_subject_hierarchy', key: 'subjectCode', rows: normalizedSubjectDocs },
+      { name: 'cdc_curriculum_units', key: 'unitCode', rows: normalizedUnitDocs },
+      { name: 'cdc_curriculum_lessons', key: 'lessonCode', rows: normalizedLessonDocs },
+      { name: 'cdc_curriculum_topics', key: 'topicCode', rows: normalizedTopicDocs },
+    ].map(async ({ name, key, rows }) => ({
+      collection: name, planned: rows.length,
+      existing: await db.collection(name).countDocuments({ [key]: { $in: rows.map((row) => row[key]) } }),
+    })),
+  ]);
+
+  console.log(JSON.stringify({
+    mode: mode.slice(2),
+    curriculumVersion: version,
+    sourceRecords: {
+      planned: sourceDocs.length,
+      existing: await sourceCol.countDocuments({ sourceCode: { $in: sourceDocs.map((row) => row.sourceCode) } }),
+    },
+    inventory,
+    collections: existingCounts,
+    note: 'The normalized CDC hierarchy is seeded alongside the legacy browser collections for compatibility. Existing unrelated records are preserved; source verification remains explicitly conservative.',
+  }, null, 2));
 
   if (mode === '--apply') {
-    for (const { col, rows } of collections) {
+    for (const sourceDoc of sourceDocs) {
+      await sourceCol.updateOne(
+        { sourceCode: sourceDoc.sourceCode },
+        { $setOnInsert: { ...sourceDoc, _id: sourceIds.get(sourceDoc.sourceCode), createdAt: now, updatedAt: now } },
+        { upsert: true },
+      );
+    }
+
+    for (const row of normalizedSubjectDocs) {
+      await subjectCol.updateOne(
+        { educationLevel: row.educationLevel, grade: row.grade, subjectCode: row.subjectCode, sourceVersion: row.sourceVersion },
+        { $set: { ...row, updatedAt: now }, $setOnInsert: { createdAt: now } },
+        { upsert: true },
+      );
+    }
+
+    const normalizedWrites = [
+      { col: cdcUnitsCol, rows: normalizedUnitDocs, key: 'unitCode' },
+      { col: cdcLessonsCol, rows: normalizedLessonDocs, key: 'lessonCode' },
+      { col: cdcTopicsCol, rows: normalizedTopicDocs, key: 'topicCode' },
+    ];
+    for (const { col, rows, key } of normalizedWrites) {
       if (rows.length) await col.bulkWrite(rows.map((row) => ({
-        updateOne: { filter: { code: row.code }, update: { $set: { ...row, updatedAt: now }, $setOnInsert: { createdAt: now } }, upsert: true },
+        updateOne: {
+          filter: { [key]: row[key] },
+          update: { $set: { ...row, updatedAt: now }, $setOnInsert: { createdAt: now } },
+          upsert: true,
+        },
       })), { ordered: false });
-      await col.createIndex({ code: 1 }, { unique: true });
+    }
+
+    for (const { name, key, rows } of legacyCollections) {
+      const col = db.collection(name);
+      if (rows.length) await col.bulkWrite(rows.map((row) => ({
+        updateOne: {
+          filter: { [key]: row[key] },
+          update: { $set: { ...row, updatedAt: now }, $setOnInsert: { createdAt: now } },
+          upsert: true,
+        },
+      })), { ordered: false });
+      await col.createIndex({ [key]: 1 }, { unique: true });
       await col.createIndex({ curriculumVersion: 1, classLevel: 1, subjectCode: 1, order: 1 });
     }
-    console.log('CDC Grade 10 curriculum units, lessons and topics seeded.');
+
+    await subjectCol.createIndex({ educationLevel: 1, grade: 1, subjectCode: 1, sourceVersion: 1 }, { unique: true });
+    await cdcUnitsCol.createIndex({ unitCode: 1 }, { unique: true });
+    await cdcLessonsCol.createIndex({ lessonCode: 1 }, { unique: true });
+    await cdcTopicsCol.createIndex({ topicCode: 1 }, { unique: true });
+    await cdcUnitsCol.createIndex({ educationLevel: 1, grade: 1, subjectCode: 1, unitNumber: 1 });
+    await cdcLessonsCol.createIndex({ educationLevel: 1, grade: 1, subjectCode: 1, unitCode: 1, lessonNumber: 1 });
+    await cdcTopicsCol.createIndex({ educationLevel: 1, grade: 1, subjectCode: 1, unitCode: 1, lessonCode: 1, topicNumber: 1 });
+
+    console.log('CDC Grade 10 hierarchy seeded into normalized and legacy collections. No records outside this Grade 10 source mapping were deleted.');
   }
 }
 

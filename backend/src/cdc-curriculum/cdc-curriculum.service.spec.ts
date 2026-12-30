@@ -1,136 +1,101 @@
 import { BadRequestException } from '@nestjs/common';
-import { Connection, Types } from 'mongoose';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { getModelToken } from '@nestjs/mongoose';
+import { Test, TestingModule } from '@nestjs/testing';
+import { Types } from 'mongoose';
+import { CurriculumSource } from '../learning-activities/schemas/learning-activity.schema.js';
+import {
+  CdcCurriculumCompetency, CdcCurriculumDomain, CdcCurriculumLesson,
+  CdcCurriculumSubject, CdcCurriculumTheme, CdcCurriculumTopic, CdcCurriculumUnit,
+} from './schemas/cdc-curriculum.schema.js';
 import { CdcCurriculumService } from './cdc-curriculum.service.js';
 
-describe('CdcCurriculumService draft management', () => {
-  const collection = {
-    findOne: vi.fn(),
-    countDocuments: vi.fn(),
-    insertOne: vi.fn(),
-    findOneAndUpdate: vi.fn(),
-  };
-  const db = { collection: vi.fn(() => collection) };
+describe('CdcCurriculumService structure provenance', () => {
+  const sourceModel = { findById: vi.fn() };
+  const domainModel = { create: vi.fn(), find: vi.fn() };
+  const competencyModel = { create: vi.fn(), find: vi.fn() };
+  const themeModel = { create: vi.fn(), find: vi.fn() };
+  const subjectModel = { find: vi.fn() };
+  const unitModel = { find: vi.fn() };
+  const lessonModel = { find: vi.fn() };
+  const topicModel = { find: vi.fn() };
   let service: CdcCurriculumService;
 
-  beforeEach(() => {
+  const dto = (sourceId: string) => ({
+    sourceId,
+    sourceCode: 'CDC-ECED',
+    sourceVersion: '2082',
+    educationLevel: 'ECED',
+    grade: 0,
+    code: 'DOMAIN-01',
+    title: 'Foundational development',
+    sourceLocation: { page: 12 },
+  });
+
+  const mockSourceLookup = (source: unknown) => {
+    sourceModel.findById.mockReturnValue({
+      select: vi.fn().mockReturnThis(),
+      lean: vi.fn().mockReturnValue({ exec: vi.fn().mockResolvedValue(source) }),
+    });
+  };
+
+  beforeEach(async () => {
     vi.clearAllMocks();
-    db.collection.mockReturnValue(collection);
-    service = new CdcCurriculumService({ db } as unknown as Connection);
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        CdcCurriculumService,
+        { provide: getModelToken(CurriculumSource.name), useValue: sourceModel },
+        { provide: getModelToken(CdcCurriculumSubject.name), useValue: subjectModel },
+        { provide: getModelToken(CdcCurriculumUnit.name), useValue: unitModel },
+        { provide: getModelToken(CdcCurriculumLesson.name), useValue: lessonModel },
+        { provide: getModelToken(CdcCurriculumTopic.name), useValue: topicModel },
+        { provide: getModelToken(CdcCurriculumDomain.name), useValue: domainModel },
+        { provide: getModelToken(CdcCurriculumCompetency.name), useValue: competencyModel },
+        { provide: getModelToken(CdcCurriculumTheme.name), useValue: themeModel },
+      ],
+    }).compile();
+    service = module.get<CdcCurriculumService>(CdcCurriculumService);
   });
 
-  it('rejects draft writes to collections outside the editable allowlist', async () => {
-    await expect(service.createDraft('cdc_subjects', {})).rejects.toBeInstanceOf(BadRequestException);
-    await expect(service.updateDraft('cdc_subjects', new Types.ObjectId().toString(), { title: 'Changed' }))
+  it('rejects a missing or inactive curriculum source', async () => {
+    mockSourceLookup(null);
+    await expect(service.createStructure('domain', dto(new Types.ObjectId().toString())))
       .rejects.toBeInstanceOf(BadRequestException);
+    expect(domainModel.create).not.toHaveBeenCalled();
   });
 
-  it('requires dataset identity, code and registered source codes', async () => {
-    await expect(service.createDraft('cdc_content_nodes', { title: 'Missing required fields' }))
-      .rejects.toThrow('datasetCode, datasetVersion and code are required.');
+  it('rejects source-code mismatches', async () => {
+    mockSourceLookup({ sourceCode: 'CDC-ECED-OLD', isActive: true, curriculumVersion: '2082' });
+    await expect(service.createStructure('domain', dto(new Types.ObjectId().toString())))
+      .rejects.toBeInstanceOf(BadRequestException);
+    expect(domainModel.create).not.toHaveBeenCalled();
   });
 
-  it('creates a draft only after checking source and duplicate references', async () => {
-    collection.findOne.mockResolvedValueOnce(null);
-    collection.countDocuments.mockResolvedValueOnce(1);
-    collection.insertOne.mockResolvedValueOnce({ insertedId: new Types.ObjectId() });
+  it('rejects a version that differs from the registered source version', async () => {
+    mockSourceLookup({ sourceCode: 'CDC-ECED', isActive: true, curriculumVersion: '2077' });
+    await expect(service.createStructure('domain', dto(new Types.ObjectId().toString())))
+      .rejects.toBeInstanceOf(BadRequestException);
+    expect(domainModel.create).not.toHaveBeenCalled();
+  });
 
-    const result = await service.createDraft('cdc_content_nodes', {
-      datasetCode: 'CDC-TEST',
-      datasetVersion: '2082',
-      code: 'NODE-001',
-      title: 'Test node',
-      sourceCodes: ['SRC-001'],
-      verificationStatus: 'verified',
-      unexpectedField: 'discard me',
-    });
+  it('accepts a matching active ECED source and preserves grade zero', async () => {
+    const sourceId = new Types.ObjectId();
+    mockSourceLookup({ sourceCode: 'CDC-ECED', isActive: true, curriculumVersion: '2082' });
+    domainModel.create.mockResolvedValue({ domainCode: 'DOMAIN-01' });
 
-    expect(collection.findOne).toHaveBeenCalledWith({
-      datasetCode: 'CDC-TEST', datasetVersion: '2082', code: 'NODE-001',
-    });
-    expect(collection.countDocuments).toHaveBeenCalledWith({
-      datasetCode: 'CDC-TEST', datasetVersion: '2082', code: { $in: ['SRC-001'] },
-    });
-    expect(collection.insertOne).toHaveBeenCalledWith(expect.objectContaining({
-      code: 'NODE-001',
-      verificationStatus: 'draft',
-      title: 'Test node',
+    await service.createStructure('domain', dto(sourceId.toString()));
+
+    expect(domainModel.create).toHaveBeenCalledWith(expect.objectContaining({
+      sourceId,
+      sourceCode: 'CDC-ECED',
+      sourceVersion: '2082',
+      educationLevel: 'ECED',
+      grade: 0,
     }));
-    expect(result).not.toHaveProperty('unexpectedField');
   });
 
-  it('rejects updates with no editable fields', async () => {
-    const id = new Types.ObjectId();
-    collection.findOne.mockResolvedValueOnce({
-      _id: id,
-      datasetCode: 'CDC-TEST',
-      datasetVersion: '2082',
-      code: 'NODE-001',
-      sourceCodes: ['SRC-001'],
-      verificationStatus: 'draft',
-    });
-
-    await expect(service.updateDraft('cdc_content_nodes', id.toString(), { verificationStatus: 'verified' }))
-      .rejects.toThrow('Provide at least one editable curriculum field.');
-  });
-
-  it('does not edit verified records in place', async () => {
-    const id = new Types.ObjectId();
-    collection.findOne.mockResolvedValueOnce({
-      _id: id,
-      verificationStatus: 'verified',
-    });
-
-    await expect(service.updateDraft('cdc_content_nodes', id.toString(), { title: 'Replacement' }))
-      .rejects.toThrow('Only draft or needs-review records can be edited.');
-  });
-
-
-  it('uses the timestamp read from the draft as an optimistic concurrency guard', async () => {
-    const id = new Types.ObjectId();
-    const updatedAt = new Date('2026-12-29T10:00:00.000Z');
-    collection.findOne.mockResolvedValueOnce({
-      _id: id,
-      datasetCode: 'CDC-TEST',
-      datasetVersion: '2082',
-      code: 'NODE-001',
-      sourceCodes: ['SRC-001'],
-      verificationStatus: 'draft',
-      updatedAt,
-    });
-    collection.findOne.mockResolvedValueOnce(null);
-    collection.countDocuments.mockResolvedValueOnce(1);
-    collection.findOneAndUpdate.mockResolvedValueOnce(null);
-
-    await expect(service.updateDraft('cdc_content_nodes', id.toString(), { title: 'Changed' }))
-      .rejects.toThrow('Curriculum record changed during the update; reload it and try again.');
-
-    expect(collection.findOneAndUpdate).toHaveBeenCalledWith(
-      {
-        _id: id,
-        verificationStatus: { $in: ['draft', 'needs_review'] },
-        updatedAt,
-      },
-      { $set: { title: 'Changed', updatedAt: expect.any(Date) } },
-      { returnDocument: 'after' },
-    );
-  });
-
-  it('rejects an update when the record changes before the write completes', async () => {
-    const id = new Types.ObjectId();
-    collection.findOne.mockResolvedValueOnce({
-      _id: id,
-      datasetCode: 'CDC-TEST',
-      datasetVersion: '2082',
-      code: 'NODE-001',
-      sourceCodes: ['SRC-001'],
-      verificationStatus: 'draft',
-    });
-    collection.findOne.mockResolvedValueOnce(null);
-    collection.countDocuments.mockResolvedValueOnce(1);
-    collection.findOneAndUpdate.mockResolvedValueOnce(null);
-
-    await expect(service.updateDraft('cdc_content_nodes', id.toString(), { title: 'Changed' }))
-      .rejects.toThrow('Curriculum record changed during the update; reload it and try again.');
+  it('rejects invalid source identifiers before querying MongoDB', async () => {
+    await expect(service.createStructure('domain', dto('not-an-object-id')))
+      .rejects.toBeInstanceOf(BadRequestException);
+    expect(sourceModel.findById).not.toHaveBeenCalled();
   });
 });
