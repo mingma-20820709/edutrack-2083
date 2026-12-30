@@ -35,7 +35,7 @@ describe('GkQuestionGenerationService', () => {
     const userId = new Types.ObjectId();
     const referenceDate = new Date('2026-01-01T00:00:00.000Z');
     const rankedEntities = entityIds.map((entityId, index) => ({
-      entityId, rank: index + 1, measuredValue: 100 - index, unit: 'km2',
+      entityId, rank: [1, 1, 3, 4][index], measuredValue: [100, 100, 80, 70][index], unit: 'km2',
       knowledgeRecordIds: [recordIds[index]],
     }));
     snapshotModel.findById.mockReturnValue(chain({
@@ -69,12 +69,14 @@ describe('GkQuestionGenerationService', () => {
       status: 'pending', verificationStatus: 'needs_review', difficulty: 'medium',
       knowledgeRecordIds: recordIds, categoryId, generationKey: expect.stringContaining('comparison:'),
     }));
+    expect(questionModel.insertMany.mock.calls[0][0][0].text).toContain('ranks 3');
+    expect(questionModel.insertMany.mock.calls[0][0][0].correctAnswer).toBe('Caspia');
     expect(questionModel.insertMany.mock.calls[0][0][0].options).toHaveLength(4);
     expect(questionModel.insertMany.mock.calls[0][0][0].options.filter((option: any) => option.isCorrect)).toHaveLength(1);
     expect(result.job.status).toBe('completed');
     expect(result.job.generatedCount).toBe(2);
 
-    questionModel.find.mockReturnValue(selectChain(entityIds.slice(0, 2).map((entityId) => ({
+    questionModel.find.mockReturnValue(selectChain(entityIds.slice(2, 4).map((entityId) => ({
       generationKey: `comparison:${snapshotId}:template:${templateId}:category:${categoryId}:entity:${entityId}`,
     }))));
     await expect(service.generateFromComparison({
