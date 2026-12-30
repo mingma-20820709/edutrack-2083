@@ -7,14 +7,14 @@ import { IconCheck, IconPlus, IconRefresh, IconX } from '@tabler/icons-react';
 import { notifications } from '@mantine/notifications';
 import api from '../lib/api';
 
-type TabKey = 'entities' | 'profiles' | 'areas' | 'languages' | 'currencies' | 'memberships' | 'geography';
+type TabKey = 'entities' | 'profiles' | 'areas' | 'languages' | 'currencies' | 'memberships' | 'geography' | 'communities';
 type Entity = RecordRow & { entityType: string; knowledgeScope: string; entityCode: string; slug: string; names: { primary: string; english?: string; nepali?: string; aliases?: string[] } };
 type Source = { _id: string; sourceCode: string; title: string; publisher: string; status: string };
 type RecordRow = Record<string, any> & { _id: string; verificationStatus: string; publicationStatus: string };
 
 const tabLabels: Record<TabKey, string> = {
   entities: 'Canonical entities', profiles: 'Country profiles', areas: 'Administrative areas', languages: 'Languages',
-  currencies: 'Currencies', memberships: 'Organization memberships', geography: 'Geographic profiles',
+  currencies: 'Currencies', memberships: 'Organization memberships', geography: 'Geographic profiles', communities: 'Communities',
 };
 const emptyForm: Record<string, string | string[]> = {
   countryEntityId: '', iso3166Alpha2: '', iso3166Alpha3: '', iso3166NumericCode: '',
@@ -29,6 +29,8 @@ const emptyForm: Record<string, string | string[]> = {
   metric: 'LENGTH', measurementValue: '', measurementUnit: 'km', normalizedValue: '', normalizedUnit: '',
   measurementContext: '', flowDirection: '', sourceWaterEntityId: '', mouthWaterEntityId: '', elevationReference: '',
   establishedDate: '', dissolvedDate: '', pointLabel: '', latitude: '', longitude: '',
+  communityEntityId: '', languageEntityIds: [], classificationSystem: '', classificationLabel: '', classificationScopeEntityId: '',
+  population: '', populationDate: '', populationBasis: '', populationScopeEntityId: '', description: '', descriptionNepali: '',
 };
 const splitList = (value: string | string[]) => typeof value === 'string'
   ? value.split(',').map((item) => item.trim()).filter(Boolean)
@@ -48,7 +50,7 @@ export function PlatformGkMasterDataPage() {
   const [entities, setEntities] = useState<Record<string, Entity[]>>({});
   const [sources, setSources] = useState<Source[]>([]);
   const [rows, setRows] = useState<Record<TabKey, RecordRow[]>>({
-    entities: [], profiles: [], areas: [], languages: [], currencies: [], memberships: [], geography: [],
+    entities: [], profiles: [], areas: [], languages: [], currencies: [], memberships: [], geography: [], communities: [],
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -74,8 +76,8 @@ export function PlatformGkMasterDataPage() {
     setLoading(true);
     setError('');
     try {
-      const entityTypes = ['COUNTRY', 'LANGUAGE', 'CURRENCY', 'ORGANIZATION', 'ADMINISTRATIVE_AREA', 'CITY', 'RIVER', 'LAKE', 'MOUNTAIN', 'DESERT', 'ISLAND', 'OCEAN', 'SEA', 'WATERFALL', 'GLACIER', 'NATIONAL_PARK', 'TEMPLE', 'HERITAGE_SITE'];
-      const [entityResponses, allEntities, sourceList, profileResponse, areaResponse, languageResponse, currencyResponse, membershipResponse, geographyResponse] = await Promise.all([
+      const entityTypes = ['COUNTRY', 'LANGUAGE', 'CURRENCY', 'ORGANIZATION', 'ADMINISTRATIVE_AREA', 'CITY', 'RIVER', 'LAKE', 'MOUNTAIN', 'DESERT', 'ISLAND', 'OCEAN', 'SEA', 'WATERFALL', 'GLACIER', 'NATIONAL_PARK', 'TEMPLE', 'HERITAGE_SITE', 'COMMUNITY'];
+      const [entityResponses, allEntities, sourceList, profileResponse, areaResponse, languageResponse, currencyResponse, membershipResponse, geographyResponse, communityResponse] = await Promise.all([
         Promise.all(entityTypes.map((entityType) => fetchAllPages<Entity>('/gk/entities', { entityType }))),
         fetchAllPages<Entity>('/gk/entities'),
         fetchAllPages<Source>('/gk/sources'),
@@ -85,6 +87,7 @@ export function PlatformGkMasterDataPage() {
         api.get<RecordRow[]>('/gk/country-currency-relations'),
         api.get<RecordRow[]>('/gk/organization-memberships'),
         api.get<RecordRow[]>('/gk/geographic-profiles'),
+        api.get<RecordRow[]>('/gk/community-profiles'),
       ]);
       const nextEntities: Record<string, Entity[]> = {};
       entityTypes.forEach((type, index) => { nextEntities[type] = entityResponses[index]; });
@@ -98,6 +101,7 @@ export function PlatformGkMasterDataPage() {
         currencies: currencyResponse.data || [],
         memberships: membershipResponse.data || [],
         geography: geographyResponse.data || [],
+        communities: communityResponse.data || [],
       });
     } catch {
       setError('Could not load country and organization data. Check the GK API and your Platform Admin session.');
@@ -131,7 +135,24 @@ export function PlatformGkMasterDataPage() {
         setSaving(false);
         return;
       }
-      if (activeTab === 'geography') {
+      if (activeTab === 'communities') {
+        const classificationClaims = optional(form.classificationSystem) && optional(form.classificationLabel) ? [{
+          classificationSystem: String(form.classificationSystem), classificationLabel: String(form.classificationLabel),
+          geographicScopeEntityId: optional(form.classificationScopeEntityId), sourceIds,
+        }] : [];
+        const populationClaims = optional(form.population) && optional(form.populationDate) && optional(form.populationBasis) && optional(form.populationScopeEntityId) ? [{
+          population: Number(form.population), referenceDate: String(form.populationDate),
+          populationBasis: String(form.populationBasis), geographicScopeEntityId: String(form.populationScopeEntityId), sourceIds,
+        }] : [];
+        await api.post('/gk/community-profiles', {
+          communityEntityId: form.communityEntityId,
+          countryEntityIds: Array.isArray(form.countryEntityIds) ? form.countryEntityIds : [],
+          administrativeAreaEntityIds: Array.isArray(form.administrativeAreaEntityIds) ? form.administrativeAreaEntityIds : [],
+          languageEntityIds: Array.isArray(form.languageEntityIds) ? form.languageEntityIds : [],
+          classificationClaims, populationClaims,
+          description: optional(form.description), descriptionNepali: optional(form.descriptionNepali), sourceIds,
+        });
+      } else if (activeTab === 'geography') {
         const measurements = optional(form.measurementValue) ? [{
           metric: String(form.metric), value: Number(form.measurementValue), unit: String(form.measurementUnit),
           ...(optional(form.normalizedValue) ? { normalizedValue: Number(form.normalizedValue), normalizedUnit: String(form.normalizedUnit) } : {}),
@@ -269,7 +290,7 @@ export function PlatformGkMasterDataPage() {
     const endpoints: Record<TabKey, string> = {
       entities: 'entities', profiles: 'country-profiles', areas: 'administrative-area-profiles',
       languages: 'country-language-relations', currencies: 'country-currency-relations',
-      memberships: 'organization-memberships', geography: 'geographic-profiles',
+      memberships: 'organization-memberships', geography: 'geographic-profiles', communities: 'community-profiles',
     };
     try {
       await api.patch(`/gk/${endpoints[tab]}/${row._id}/review`, { status });
@@ -308,7 +329,8 @@ export function PlatformGkMasterDataPage() {
           ? ['Country', 'Language', 'Recognition', 'Scope', 'Validity', 'Review']
           : activeTab === 'currencies'
             ? ['Country', 'Currency', 'Usage', 'Validity', 'Review']
-            : activeTab === 'memberships' ? ['Organization', 'Member country', 'Status', 'Validity', 'Review'] : ['Feature', 'Type', 'Countries', 'Measurements', 'Review'];
+            : activeTab === 'memberships' ? ['Organization', 'Member country', 'Status', 'Validity', 'Review']
+              : activeTab === 'geography' ? ['Feature', 'Type', 'Countries', 'Measurements', 'Review'] : ['Community', 'Countries', 'Languages', 'Classification claims', 'Population claims', 'Review'];
     return (
       <Table.ScrollContainer minWidth={900}>
         <Table striped highlightOnHover verticalSpacing="sm">
@@ -327,7 +349,9 @@ export function PlatformGkMasterDataPage() {
                       ? [entityName(row.countryEntityId), entityName(row.currencyEntityId), row.usageType, [row.validFrom?.slice(0, 10), row.validUntil?.slice(0, 10)].filter(Boolean).join(' → ') || 'Current']
                       : activeTab === 'memberships'
                         ? [entityName(row.organizationEntityId), entityName(row.memberEntityId), row.membershipStatus, [row.validFrom?.slice(0, 10), row.validUntil?.slice(0, 10)].filter(Boolean).join(' → ') || 'Current']
-                        : [entityName(row.featureEntityId), row.featureType, (row.countryEntityIds || []).map((id: string) => entityName(id)).join(', ') || '—', (row.measurements || []).map((m: any) => `${m.metric}: ${m.value} ${m.unit}`).join('; ') || '—'];
+                        : activeTab === 'geography'
+                          ? [entityName(row.featureEntityId), row.featureType, (row.countryEntityIds || []).map((id: string) => entityName(id)).join(', ') || '—', (row.measurements || []).map((m: any) => `${m.metric}: ${m.value} ${m.unit}`).join('; ') || '—']
+                          : [entityName(row.communityEntityId), (row.countryEntityIds || []).map((id: string) => entityName(id)).join(', ') || '—', (row.languageEntityIds || []).map((id: string) => entityName(id)).join(', ') || '—', String((row.classificationClaims || []).length), String((row.populationClaims || []).length)];
               return <Table.Tr key={row._id}>{cells.map((cell, index) => <Table.Td key={index}><Text size="sm">{cell || '—'}</Text></Table.Td>)}<Table.Td>{statusCell(row, activeTab)}</Table.Td></Table.Tr>;
             })}
             {!data.length && <Table.Tr><Table.Td colSpan={head.length}><Text c="dimmed" ta="center" py="lg">No records found in this section yet.</Text></Table.Td></Table.Tr>}
@@ -341,6 +365,22 @@ export function PlatformGkMasterDataPage() {
     const countrySelect = <Select label="Country" searchable data={entityOptions('COUNTRY')} value={String(form.countryEntityId || '')} onChange={(v) => setField('countryEntityId', v)} required />;
     const sourcesSelect = <MultiSelect label="Source references" searchable data={sourceOptions} value={Array.isArray(form.sourceIds) ? form.sourceIds : []} onChange={(v) => setField('sourceIds', v)} required />;
     if (activeTab === 'entities') return <></>;
+    if (activeTab === 'communities') return <>
+      <Select label="Community entity" searchable data={entityOptions('COMMUNITY')} value={String(form.communityEntityId)} onChange={(v) => setField('communityEntityId', v)} required />
+      <MultiSelect label="Countries / territories" searchable data={entityOptions('COUNTRY')} value={Array.isArray(form.countryEntityIds) ? form.countryEntityIds : []} onChange={(v) => setField('countryEntityIds', v)} />
+      <MultiSelect label="Administrative areas" searchable data={entityOptions('ADMINISTRATIVE_AREA')} value={Array.isArray(form.administrativeAreaEntityIds) ? form.administrativeAreaEntityIds : []} onChange={(v) => setField('administrativeAreaEntityIds', v)} />
+      <MultiSelect label="Associated languages" searchable data={entityOptions('LANGUAGE')} value={Array.isArray(form.languageEntityIds) ? form.languageEntityIds : []} onChange={(v) => setField('languageEntityIds', v)} />
+      <Text fw={600} size="sm">Source-attributed classification (optional)</Text>
+      <Group grow><TextInput label="Classification system" placeholder="e.g. Census year / issuing authority" value={String(form.classificationSystem)} onChange={(e) => setField('classificationSystem', e.currentTarget.value)} /><TextInput label="Reported label" value={String(form.classificationLabel)} onChange={(e) => setField('classificationLabel', e.currentTarget.value)} /></Group>
+      <Select label="Classification geographic scope" searchable clearable data={[...entityOptions('COUNTRY'), ...entityOptions('ADMINISTRATIVE_AREA')]} value={String(form.classificationScopeEntityId) || null} onChange={(v) => setField('classificationScopeEntityId', v)} />
+      <Text fw={600} size="sm">Population claim (optional; never compare without matching census basis)</Text>
+      <Group grow><TextInput label="Population" type="number" min={1} value={String(form.population)} onChange={(e) => setField('population', e.currentTarget.value)} /><TextInput label="Reference date" type="date" value={String(form.populationDate)} onChange={(e) => setField('populationDate', e.currentTarget.value)} /></Group>
+      <TextInput label="Population basis / methodology" placeholder="e.g. self-identified population in national census" value={String(form.populationBasis)} onChange={(e) => setField('populationBasis', e.currentTarget.value)} />
+      <Select label="Population geographic scope" searchable data={[...entityOptions('COUNTRY'), ...entityOptions('ADMINISTRATIVE_AREA')]} value={String(form.populationScopeEntityId) || null} onChange={(v) => setField('populationScopeEntityId', v)} />
+      <Textarea label="Description" value={String(form.description)} onChange={(e) => setField('description', e.currentTarget.value)} />
+      <Textarea label="Description (Nepali)" value={String(form.descriptionNepali)} onChange={(e) => setField('descriptionNepali', e.currentTarget.value)} />
+      {sourcesSelect}
+    </>;
     if (activeTab === 'geography') return <>
       <Select label="Geographic feature entity" searchable data={entityOptions(String(form.featureType))} value={String(form.featureEntityId)} onChange={(v) => setField('featureEntityId', v)} required />
       <Select label="Feature type" data={['RIVER', 'LAKE', 'MOUNTAIN', 'DESERT', 'ISLAND', 'OCEAN', 'SEA', 'WATERFALL', 'GLACIER', 'NATIONAL_PARK', 'TEMPLE', 'HERITAGE_SITE'].map((v) => ({ value: v, label: v.replace(/_/g, ' ') }))} value={String(form.featureType)} onChange={(v) => setForm((x) => ({ ...x, featureType: v || 'RIVER', featureEntityId: '' }))} required />
