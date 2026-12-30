@@ -12,7 +12,7 @@ type Entity = { _id: string; entityType: string; names: { primary: string; engli
 type Category = { _id: string; name: string; parentId?: string | null; knowledgeScope?: string };
 type Definition = { _id: string; comparisonCode: string; name: string; comparisonFamily: string; metric: string; direction: string; applicableEntityTypes: string[]; allowedScopes: string[]; minimumComparableEntities: number };
 type Snapshot = { _id: string; comparisonCode: string; scope: string; scopeEntityId?: string; entityType: string; metric: string; direction: string; referenceDate: string; rankedEntities: Array<{ entityId: string; rank: number; measuredValue: number; unit: string }>; verificationStatus: string; publicationStatus: string };
-type Template = { _id: string; templateCode: string; name: string; questionPattern: { english: string; nepali?: string }; allowedDifficulties: string[]; applicableEntityTypes: string[] };
+type Template = { _id: string; templateCode: string; name: string; knowledgeScopes: string[]; questionPattern: { english: string; nepali?: string }; allowedDifficulties: string[]; applicableEntityTypes: string[] };
 type Job = { _id: string; jobCode: string; status: string; requestedCount: number; generatedCount: number; rejectedCount: number; comparisonCodes: string[]; createdAt?: string; warnings?: string[] };
 
 const scopes = ['WORLD', 'CONTINENT', 'COUNTRY', 'ADMINISTRATIVE_AREA', 'SOLAR_SYSTEM', 'UNIVERSE'];
@@ -93,6 +93,9 @@ export function PlatformGkComparisonsPage() {
   const rootCategories = useMemo(() => categories.filter((item) => !item.parentId), [categories]);
   const subcategories = useMemo(() => categories.filter((item) => item.parentId === generationForm.categoryId), [categories, generationForm.categoryId]);
   const topics = useMemo(() => categories.filter((item) => item.parentId === generationForm.subcategoryId), [categories, generationForm.subcategoryId]);
+  const selectedTemplate = templates.find((item) => item._id === generationForm.templateId);
+  const eligibleGenerationCategories = rootCategories.filter((item) => selectedTemplate?.knowledgeScopes.includes(item.knowledgeScope || ''));
+  const eligibleGenerationSubcategories = subcategories.filter((item) => selectedTemplate?.knowledgeScopes.includes(item.knowledgeScope || ''));
   const scopeEntityType: Record<string, string> = { CONTINENT: 'CONTINENT', COUNTRY: 'COUNTRY', ADMINISTRATIVE_AREA: 'ADMINISTRATIVE_AREA', SOLAR_SYSTEM: 'STAR' };
   const scopeEntityOptions = entityOptions(scopeEntityType[snapshotForm.scope] || '');
 
@@ -186,7 +189,9 @@ export function PlatformGkComparisonsPage() {
 
   const openGenerate = (snapshot: Snapshot) => {
     setSelectedSnapshot(snapshot);
-    setGenerationForm({ templateId: templates[0]?._id || '', categoryId: rootCategories[0]?._id || '', subcategoryId: '', topicId: '', difficulty: '', requestedCount: 10 });
+    const compatible = templates.find((item) => item.applicableEntityTypes.includes(snapshot.entityType));
+    const compatibleCategory = rootCategories.find((item) => compatible?.knowledgeScopes.includes(item.knowledgeScope || ''));
+    setGenerationForm({ templateId: compatible?._id || '', categoryId: compatibleCategory?._id || '', subcategoryId: '', topicId: '', difficulty: '', requestedCount: 10 });
     setGenerationOpened(true);
   };
 
@@ -279,9 +284,13 @@ export function PlatformGkComparisonsPage() {
 
       <Modal opened={generationOpened} onClose={() => setGenerationOpened(false)} title={`Generate from ${selectedSnapshot?.comparisonCode || 'snapshot'}`} centered>
         <Stack gap="sm">
-          <Select label="Question template" searchable data={templates.filter((item) => item.applicableEntityTypes.includes(selectedSnapshot?.entityType || '')).map((item) => ({ value: item._id, label: `${item.templateCode} · ${item.name}` }))} value={generationForm.templateId} onChange={(v) => setGenerationForm((x) => ({ ...x, templateId: v || '' }))} required />
-          <Select label="GK category" searchable data={rootCategories.map((item) => ({ value: item._id, label: item.name }))} value={generationForm.categoryId} onChange={(v) => setGenerationForm((x) => ({ ...x, categoryId: v || '', subcategoryId: '', topicId: '' }))} required />
-          <Select label="Subcategory (optional)" searchable clearable data={subcategories.map((item) => ({ value: item._id, label: item.name }))} value={generationForm.subcategoryId || null} onChange={(v) => setGenerationForm((x) => ({ ...x, subcategoryId: v || '', topicId: '' }))} />
+          <Select label="Question template" searchable data={templates.filter((item) => item.applicableEntityTypes.includes(selectedSnapshot?.entityType || '')).map((item) => ({ value: item._id, label: `${item.templateCode} · ${item.name}` }))} value={generationForm.templateId} onChange={(v) => {
+            const nextTemplate = templates.find((item) => item._id === v);
+            const nextCategory = rootCategories.find((item) => nextTemplate?.knowledgeScopes.includes(item.knowledgeScope || ''));
+            setGenerationForm((x) => ({ ...x, templateId: v || '', categoryId: nextCategory?._id || '', subcategoryId: '', topicId: '' }));
+          }} required />
+          <Select label="GK category" searchable data={eligibleGenerationCategories.map((item) => ({ value: item._id, label: item.name }))} value={generationForm.categoryId} onChange={(v) => setGenerationForm((x) => ({ ...x, categoryId: v || '', subcategoryId: '', topicId: '' }))} required />
+          <Select label="Subcategory (optional)" searchable clearable data={eligibleGenerationSubcategories.map((item) => ({ value: item._id, label: item.name }))} value={generationForm.subcategoryId || null} onChange={(v) => setGenerationForm((x) => ({ ...x, subcategoryId: v || '', topicId: '' }))} />
           <Select label="Topic (optional)" searchable clearable data={topics.map((item) => ({ value: item._id, label: item.name }))} value={generationForm.topicId || null} onChange={(v) => setGenerationForm((x) => ({ ...x, topicId: v || '' }))} />
           <Select label="Difficulty (optional)" clearable data={difficulties} value={generationForm.difficulty || null} onChange={(v) => setGenerationForm((x) => ({ ...x, difficulty: v || '' }))} />
           <NumberInput label="Requested question count" min={1} max={100} value={generationForm.requestedCount} onChange={(v) => setGenerationForm((x) => ({ ...x, requestedCount: Number(v) || 1 }))} />
