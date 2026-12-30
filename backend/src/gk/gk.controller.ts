@@ -45,6 +45,12 @@ export class GkController {
     return this.notes.list(query, role === UserRole.PLATFORM_ADMIN);
   }
 
+  @Post('notes/audit-dependencies')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  auditNoteDependencies() {
+    return this.notes.auditPublishedDependencies();
+  }
+
   @Post('notes')
   @Roles(UserRole.PLATFORM_ADMIN)
   createNote(@Body() dto: CreateGkNoteDto, @CurrentUser('userId') userId: string) {
