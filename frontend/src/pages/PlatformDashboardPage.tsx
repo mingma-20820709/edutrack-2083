@@ -137,6 +137,9 @@ export function PlatformDashboardPage() {
             <Badge color="teal" variant="light">Platform owned</Badge>
           </Group>
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+            <Button component={Link} to="/platform/gk-comparisons" variant="light" leftSection={<IconChartBar size={16} />}>
+              Comparisons & question generation
+            </Button>
             <Button component={Link} to="/platform/gk-master-data" variant="light" leftSection={<IconBuilding size={16} />}>
               Countries, geography & organizations
             </Button>
