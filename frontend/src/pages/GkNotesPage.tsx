@@ -9,6 +9,8 @@ type Note = {
   _id: string; title: string; titleNepali?: string; slug: string; summary: string; summaryNepali?: string;
   knowledgeScope: 'NEPAL' | 'WORLD' | 'IQ'; publicationStatus: string; verificationStatus: string;
   categoryIds: string[]; entityIds: string[]; knowledgeRecordIds: string[];
+  sourceIds?: string[]; geographicProfileIds?: string[]; communityProfileIds?: string[];
+  comparisonSnapshotIds?: string[]; questionIds?: string[];
   sections?: Array<{ heading: string; headingNepali?: string; body: string; bodyNepali?: string; order?: number }>;
 };
 type Category = { _id: string; name: string; knowledgeScope?: string; parentId?: string | null };
@@ -102,6 +104,10 @@ export function GkNotesPage() {
   }), [communityProfiles, entities]);
   const comparisonOptions = useMemo(() => comparisonSnapshots.map((item) => ({ value: item._id, label: `${item.comparisonCode} · ${item.scope} · ${new Date(item.referenceDate).toLocaleDateString()}` })), [comparisonSnapshots]);
   const questionOptions = useMemo(() => questions.map((item) => ({ value: item._id, label: `${item.text.slice(0, 110)}${item.text.length > 110 ? '…' : ''} · ${item.type}` })), [questions]);
+
+  const linkedLabels = (ids: string[] | undefined, options: Array<{ value: string; label: string }>) =>
+    (ids || []).map((id) => options.find((option) => option.value === id)?.label || `Unavailable reference (${id.slice(-6)})`);
+
 
   const create = async () => {
     if (!form.title.trim() || !form.slug.trim() || !form.summary.trim()) {
@@ -200,6 +206,21 @@ export function GkNotesPage() {
                     <Badge color={note.publicationStatus === 'published' ? 'green' : note.publicationStatus === 'rejected' ? 'red' : 'yellow'}>{note.publicationStatus}</Badge>
                     <Text size="xs" c="dimmed">{note.categoryIds.length} categories · {note.entityIds.length} entities · {note.knowledgeRecordIds.length} facts</Text>
                   </Group>
+                  {[
+                    ['Categories', linkedLabels(note.categoryIds, categoryOptions)],
+                    ['Entities', linkedLabels(note.entityIds, entityOptions)],
+                    ['Facts', linkedLabels(note.knowledgeRecordIds, factOptions)],
+                    ['Sources', linkedLabels(note.sourceIds, sourceOptions)],
+                    ['Geographic profiles', linkedLabels(note.geographicProfileIds, geographicOptions)],
+                    ['Community profiles', linkedLabels(note.communityProfileIds, communityOptions)],
+                    ['Comparisons', linkedLabels(note.comparisonSnapshotIds, comparisonOptions)],
+                    ['Questions', linkedLabels(note.questionIds, questionOptions)],
+                  ].filter(([, values]) => (values as string[]).length > 0).map(([label, values]) => (
+                    <div key={label as string}>
+                      <Text size="xs" fw={600} c="dimmed">{label as string}</Text>
+                      <Text size="sm">{(values as string[]).join(' · ')}</Text>
+                    </div>
+                  ))}
                 </Stack>
                 {isPlatformAdmin && (
                   <Group gap="xs">
