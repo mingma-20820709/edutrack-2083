@@ -156,6 +156,28 @@ describe('GkComparisonService', () => {
     expect(snapshot.save).not.toHaveBeenCalled();
   });
 
+  it('rejects comparisons when every measurement context is missing', async () => {
+    const entityIds = [new Types.ObjectId(), new Types.ObjectId()];
+    const definitionId = new Types.ObjectId();
+    definitionModel.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue({
+      _id: definitionId, isActive: true, allowedScopes: ['WORLD'], knowledgeScopes: ['WORLD'],
+      applicableEntityTypes: ['COUNTRY'], minimumComparableEntities: 2, metric: 'AREA',
+      direction: 'DESCENDING', requireSameMeasurementContext: true,
+    }) });
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(entityIds.map((_id) => ({ _id }))) }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(entityIds.map((subjectEntityId) => ({
+        _id: new Types.ObjectId(), subjectEntityId,
+        measurement: { value: 100, unit: 'km2' }, sources: [{ url: 'https://example.org/source' }],
+      }))) }),
+    });
+
+    await expect(service.calculateSnapshot({ comparisonDefinitionId: String(definitionId), scope: 'WORLD' }))
+      .rejects.toThrow(/different or missing measurement contexts/);
+  });
+
   it('rejects mixed measurement units instead of comparing incompatible values', async () => {
     const entityIds = [new Types.ObjectId(), new Types.ObjectId()];
     const definitionId = new Types.ObjectId();
