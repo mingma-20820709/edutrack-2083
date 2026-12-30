@@ -172,7 +172,7 @@ export class GkComparisonService {
     }
     if (definition.requireSameMeasurementContext) {
       const contexts = new Set(comparable.map((record: any) => record.measurement.measurementContext || ''));
-      if (contexts.size !== 1) {
+      if (contexts.size !== 1 || contexts.has('')) {
         throw new BadRequestException('Comparable measurements have different or missing measurement contexts');
       }
     }
