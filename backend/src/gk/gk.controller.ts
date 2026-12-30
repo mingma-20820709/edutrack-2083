@@ -81,8 +81,14 @@ export class GkController {
 
   @Patch('notes/:id')
   @Roles(UserRole.PLATFORM_ADMIN)
-  updateNote(@Param('id') id: string, @Body() dto: UpdateGkNoteDto) {
-    return this.notes.update(id, dto);
+  updateNote(@Param('id') id: string, @Body() dto: UpdateGkNoteDto, @CurrentUser('userId') userId: string) {
+    return this.notes.update(id, dto, userId);
+  }
+
+  @Get('notes/:id/revisions')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  noteRevisions(@Param('id') id: string) {
+    return this.notes.listRevisions(id);
   }
 
   @Patch('notes/:id/review')
