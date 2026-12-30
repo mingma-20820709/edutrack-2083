@@ -1802,6 +1802,34 @@
         "Grade 5 Mathematics classroom activities"
       ],
       "notes": "The official CDC publication page identifies the Grade 5 Mathematics teacher guide, and the official CDC teacher-guide category lists the Grade 5 Mathematics guide. The likely PDF path ending 1725358310.pdf is identified by a public index of CDC educational resources, but the PDF itself has not yet been independently opened or visually inspected in this pass. Only the official publication-page listing is catalog-verified. Do not use this guide to verify the 17 Grade 5 Mathematics PROJECT nodes or extract activity content until the PDF title page, edition and exact project/activity text are inspected. Treat it as teacher guidance, not a replacement for the 2078 curriculum."
+    },
+    {
+      "code": "CDC-G10-MATHEMATICS-TEXTBOOK-2080",
+      "title": "Mathematics, Grade 10 (First Edition 2023 / 2080 BS)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1687066510.pdf",
+      "sourceType": "official_textbook_pdf",
+      "coverage": [
+        "Grade 10 Mathematics"
+      ],
+      "edition": "First Edition, 2023 AD / 2080 BS",
+      "verificationStatus": "verified",
+      "sourcePages": "Publisher and edition: front matter; preface: PDF lines 27–57; official 14-lesson contents and page ranges: PDF lines 60–77 (printed textbook pages 1–293).",
+      "notes": "The CDC-hosted full textbook PDF was inspected. Its publisher block identifies the Curriculum Development Centre; the preface states alignment with the National Curriculum Framework 2076 and Secondary Level Curriculum Grades 9–10, 2078; the contents page lists all 14 lesson headings and page ranges used by the dataset. This verifies the textbook source and the extracted contents-page headings only, not deeper topic or workload data."
+    },
+    {
+      "code": "CDC-G10-SCIENCE-TEXTBOOK-2080",
+      "title": "Science and Technology, Grade 10 (First Edition 2023 / 2080 BS)",
+      "publisher": "Curriculum Development Centre, Nepal",
+      "url": "https://moecdc.gov.np/storage/gallery/1692097269.pdf",
+      "sourceType": "official_textbook_pdf",
+      "coverage": [
+        "Grade 10 Science and Technology"
+      ],
+      "edition": "First Edition, 2023 AD / 2080 BS",
+      "verificationStatus": "verified",
+      "sourcePages": "Publisher and edition: front matter; preface: PDF lines 26–62; official 19-unit contents and page references: PDF lines 63–133 (printed textbook pages 1–460).",
+      "notes": "The CDC-hosted full textbook PDF was inspected. Its publisher block identifies the Curriculum Development Centre; the preface states alignment with the National Curriculum Framework 2076 and Secondary Level Curriculum Grades 9–10, 2078; the contents page lists the 19 unit headings and page references used by the dataset. This verifies the textbook source and extracted contents-page headings only, not deeper topic, outcome or workload data."
     }
   ]
 }
