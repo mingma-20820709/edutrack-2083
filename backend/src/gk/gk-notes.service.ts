@@ -10,7 +10,7 @@ import { GkGeographicProfile } from './schemas/gk-geographic-profile.schema.js';
 import { GkCommunityProfile } from './schemas/gk-community-profile.schema.js';
 import { GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
 import { GkQuestion } from './schemas/gk-question.schema.js';
-import { CreateGkNoteDto, QueryGkNotesDto, ReviewGkNoteDto } from './dto/gk-note.dto.js';
+import { CreateGkNoteDto, QueryGkNotesDto, ReviewGkNoteDto, UpdateGkNoteDto } from './dto/gk-note.dto.js';
 
 @Injectable()
 export class GkNotesService {
@@ -66,6 +66,23 @@ export class GkNotesService {
       reviewWarnings: [],
       createdBy: new Types.ObjectId(userId),
     });
+    return note.save();
+  }
+
+  async update(id: string, dto: UpdateGkNoteDto) {
+    const note = await this.noteModel.findById(id);
+    if (!note) throw new NotFoundException('GK Note not found');
+    const candidate: any = { ...note.toObject(), ...dto };
+    const refs = this.normalizeReferences(candidate);
+    await this.assertReferencesExist(refs);
+    await this.assertTaxonomyAndFactScope(refs, candidate.knowledgeScope);
+    Object.assign(note, dto, refs);
+    note.contentVersion = (note.contentVersion || 1) + 1;
+    note.publicationStatus = 'draft';
+    note.verificationStatus = 'needs_review';
+    note.reviewWarnings = ['Content or linked references changed; editorial review is required again.'];
+    note.reviewedBy = undefined;
+    note.reviewedAt = undefined;
     return note.save();
   }
 
