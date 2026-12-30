@@ -1,0 +1,143 @@
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
+import { GkNote } from './schemas/gk-note.schema.js';
+import { GkCategory } from './schemas/gk-category.schema.js';
+import { GkEntity } from './schemas/gk-entity.schema.js';
+import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
+import { GkSource } from './schemas/gk-source.schema.js';
+import { GkGeographicProfile } from './schemas/gk-geographic-profile.schema.js';
+import { GkCommunityProfile } from './schemas/gk-community-profile.schema.js';
+import { GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
+import { GkQuestion } from './schemas/gk-question.schema.js';
+import { CreateGkNoteDto, QueryGkNotesDto, ReviewGkNoteDto } from './dto/gk-note.dto.js';
+
+@Injectable()
+export class GkNotesService {
+  constructor(
+    @InjectModel(GkNote.name) private readonly noteModel: Model<GkNote>,
+    @InjectModel(GkCategory.name) private readonly categoryModel: Model<GkCategory>,
+    @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
+    @InjectModel(GkKnowledgeRecord.name) private readonly knowledgeModel: Model<GkKnowledgeRecord>,
+    @InjectModel(GkSource.name) private readonly sourceModel: Model<GkSource>,
+    @InjectModel(GkGeographicProfile.name) private readonly geographicModel: Model<GkGeographicProfile>,
+    @InjectModel(GkCommunityProfile.name) private readonly communityModel: Model<GkCommunityProfile>,
+    @InjectModel(GkComparisonSnapshot.name) private readonly comparisonModel: Model<GkComparisonSnapshot>,
+    @InjectModel(GkQuestion.name) private readonly questionModel: Model<GkQuestion>,
+  ) {}
+
+  async list(query: QueryGkNotesDto, includeUnpublished = false) {
+    const filter: Record<string, any> = includeUnpublished
+      ? {}
+      : { publicationStatus: 'published', verificationStatus: 'verified' };
+    if (query.knowledgeScope) filter.knowledgeScope = query.knowledgeScope;
+    if (query.categoryId) filter.categoryIds = new Types.ObjectId(query.categoryId);
+    if (query.entityId) filter.entityIds = new Types.ObjectId(query.entityId);
+    if (query.knowledgeRecordId) filter.knowledgeRecordIds = new Types.ObjectId(query.knowledgeRecordId);
+    if (query.search?.trim()) {
+      const term = this.escapeRegex(query.search.trim());
+      filter.$or = [
+        { title: { $regex: term, $options: 'i' } },
+        { titleNepali: { $regex: term, $options: 'i' } },
+        { summary: { $regex: term, $options: 'i' } },
+        { summaryNepali: { $regex: term, $options: 'i' } },
+      ];
+    }
+    const page = Math.max(1, Number(query.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(query.limit) || 20));
+    const [items, total] = await Promise.all([
+      this.noteModel.find(filter).sort({ updatedAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+      this.noteModel.countDocuments(filter),
+    ]);
+    return { items, page, limit, total, pages: Math.ceil(total / limit) };
+  }
+
+  async create(dto: CreateGkNoteDto, userId: string) {
+    const refs = this.normalizeReferences(dto);
+    await this.assertReferencesExist(refs);
+    const note = new this.noteModel({
+      ...dto,
+      slug: dto.slug.trim().toLowerCase().replace(/\s+/g, '-'),
+      ...refs,
+      publicationStatus: 'draft',
+      verificationStatus: 'needs_review',
+      contentVersion: 1,
+      reviewWarnings: [],
+      createdBy: new Types.ObjectId(userId),
+    });
+    return note.save();
+  }
+
+  async review(id: string, dto: ReviewGkNoteDto, reviewerId: string) {
+    const note = await this.noteModel.findById(id);
+    if (!note) throw new NotFoundException('GK Note not found');
+    if (dto.status === 'rejected') {
+      note.publicationStatus = 'rejected';
+      note.verificationStatus = 'needs_review';
+      note.reviewWarnings = ['Rejected during editorial review.'];
+    } else {
+      const refs = this.normalizeReferences(note as any);
+      await this.assertReferencesExist(refs);
+      await this.assertPublishableReferences(refs);
+      if (!note.summary?.trim() || (!note.sections?.length && !note.summary?.trim())) {
+        throw new BadRequestException('A GK Note needs educational content before publication');
+      }
+      note.publicationStatus = 'published';
+      note.verificationStatus = 'verified';
+      note.reviewWarnings = [];
+    }
+    note.reviewedBy = new Types.ObjectId(reviewerId);
+    note.reviewedAt = new Date();
+    return note.save();
+  }
+
+  private normalizeReferences(input: any) {
+    const fields = ['categoryIds', 'entityIds', 'knowledgeRecordIds', 'sourceIds', 'geographicProfileIds', 'communityProfileIds', 'comparisonSnapshotIds', 'questionIds'];
+    const result: Record<string, Types.ObjectId[]> = {};
+    for (const field of fields) {
+      const values: string[] = (input[field] || []).map(String);
+      if (new Set(values).size !== values.length) throw new BadRequestException(`Duplicate ${field} references are not allowed`);
+      result[field] = values.map((value) => new Types.ObjectId(value));
+    }
+    return result;
+  }
+
+  private async assertReferencesExist(refs: Record<string, Types.ObjectId[]>) {
+    const checks = [
+      [this.categoryModel, refs.categoryIds, {}],
+      [this.entityModel, refs.entityIds, {}],
+      [this.knowledgeModel, refs.knowledgeRecordIds, {}],
+      [this.sourceModel, refs.sourceIds, {}],
+      [this.geographicModel, refs.geographicProfileIds, {}],
+      [this.communityModel, refs.communityProfileIds, {}],
+      [this.comparisonModel, refs.comparisonSnapshotIds, {}],
+      [this.questionModel, refs.questionIds, {}],
+    ] as const;
+    for (const [model, ids] of checks) {
+      if (!ids.length) continue;
+      const count = await model.countDocuments({ _id: { $in: ids } });
+      if (count !== ids.length) throw new BadRequestException('One or more linked GK knowledge references do not exist');
+    }
+  }
+
+  private async assertPublishableReferences(refs: Record<string, Types.ObjectId[]>) {
+    const checks = [
+      [this.entityModel, refs.entityIds, { lifecycleStatus: 'active', verificationStatus: 'verified', publicationStatus: 'published' }],
+      [this.knowledgeModel, refs.knowledgeRecordIds, { status: 'approved', verificationStatus: 'verified' }],
+      [this.sourceModel, refs.sourceIds, { status: 'active' }],
+      [this.geographicModel, refs.geographicProfileIds, { verificationStatus: 'verified', publicationStatus: 'published' }],
+      [this.communityModel, refs.communityProfileIds, { verificationStatus: 'verified', publicationStatus: 'published' }],
+      [this.comparisonModel, refs.comparisonSnapshotIds, { verificationStatus: 'verified', publicationStatus: 'published' }],
+      [this.questionModel, refs.questionIds, { verificationStatus: 'verified', status: 'approved' }],
+    ] as const;
+    for (const [model, ids, state] of checks) {
+      if (!ids.length) continue;
+      const count = await model.countDocuments({ _id: { $in: ids }, ...state });
+      if (count !== ids.length) throw new BadRequestException('Every linked GK item must be published/verified (or approved) before the note can be published');
+    }
+  }
+
+  private escapeRegex(value: string) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+}
