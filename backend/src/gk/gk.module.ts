@@ -25,6 +25,8 @@ import { GkGeographicProfile, GkGeographicProfileSchema } from './schemas/gk-geo
 import { GkGeographicDataService } from './gk-geographic-data.service.js';
 import { GkCommunityProfile, GkCommunityProfileSchema } from './schemas/gk-community-profile.schema.js';
 import { GkCommunityDataService } from './gk-community-data.service.js';
+import { GkNote, GkNoteSchema } from './schemas/gk-note.schema.js';
+import { GkNotesService } from './gk-notes.service.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -46,9 +48,10 @@ import { GkCommunityDataService } from './gk-community-data.service.js';
     { name: GkAdministrativeAreaProfile.name, schema: GkAdministrativeAreaProfileSchema },
     { name: GkGeographicProfile.name, schema: GkGeographicProfileSchema },
     { name: GkCommunityProfile.name, schema: GkCommunityProfileSchema },
+    { name: GkNote.name, schema: GkNoteSchema },
   ])],
   controllers: [GkController],
-  providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService, GkCountryDataService, GkGeographicDataService, GkCommunityDataService],
+  providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService, GkCountryDataService, GkGeographicDataService, GkCommunityDataService, GkNotesService],
   exports: [GkService],
 })
 export class GkModule {}
