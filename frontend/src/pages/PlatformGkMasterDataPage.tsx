@@ -61,6 +61,10 @@ export function PlatformGkMasterDataPage() {
   const [entityForm, setEntityForm] = useState({ entityCode: '', slug: '', entityType: 'COUNTRY', knowledgeScope: 'WORLD', primary: '', english: '', nepali: '', aliases: '', description: '', sourceIds: [] as string[] });
   const [sourceForm, setSourceForm] = useState({ sourceCode: '', title: '', publisher: '', sourceType: 'GOVERNMENT_PUBLICATION', url: '', publicationDate: '', language: 'en', reliabilityLevel: 'PRIMARY', page: '', table: '', section: '', detail: '' });
   const [error, setError] = useState('');
+  const [notesOpened, setNotesOpened] = useState(false);
+  const [notesLoading, setNotesLoading] = useState(false);
+  const [notesTitle, setNotesTitle] = useState('');
+  const [linkedNotes, setLinkedNotes] = useState<Array<{ _id: string; title: string; titleNepali?: string; summary?: string; summaryNepali?: string }>>([]);
 
   const entityOptions = useCallback((type: string) => (entities[type] || []).map((entity) => ({
     value: entity._id, label: entity.names.english || entity.names.primary,
@@ -302,6 +306,36 @@ export function PlatformGkMasterDataPage() {
     }
   };
 
+  const showLinkedNotes = async (row: RecordRow, tab: TabKey) => {
+    const entityId = tab === 'entities' ? row._id
+      : tab === 'profiles' ? row.countryEntityId
+      : tab === 'areas' ? row.administrativeAreaEntityId
+      : tab === 'languages' ? row.languageEntityId
+      : tab === 'currencies' ? row.currencyEntityId
+      : tab === 'memberships' ? row.organizationEntityId
+      : undefined;
+    const params: Record<string, string> = tab === 'geography'
+      ? { geographicProfileId: row._id }
+      : tab === 'communities'
+        ? { communityProfileId: row._id }
+        : entityId ? { entityId: String(entityId?._id || entityId) } : {};
+    if (!Object.keys(params).length) return;
+    setNotesTitle(tab === 'geography' ? 'Geographic profile' : tab === 'communities' ? 'Community profile' : entityName(entityId));
+    setNotesOpened(true);
+    setNotesLoading(true);
+    setLinkedNotes([]);
+    try {
+      const response = await api.get<{ items: Array<{ _id: string; title: string; titleNepali?: string; summary?: string; summaryNepali?: string }> }>('/gk/notes', {
+        params: { ...params, page: 1, limit: 100 },
+      });
+      setLinkedNotes(response.data.items || []);
+    } catch {
+      notifications.show({ title: 'Linked notes unavailable', message: 'Could not retrieve notes for this reference.', color: 'red' });
+    } finally {
+      setNotesLoading(false);
+    }
+  };
+
   const statusCell = (row: RecordRow, tab: TabKey) => (
     <Group gap={5} wrap="nowrap">
       <Badge color={row.verificationStatus === 'verified' ? 'teal' : 'yellow'} variant="light">{row.verificationStatus || 'unverified'}</Badge>
@@ -352,7 +386,7 @@ export function PlatformGkMasterDataPage() {
                         : activeTab === 'geography'
                           ? [entityName(row.featureEntityId), row.featureType, (row.countryEntityIds || []).map((id: string) => entityName(id)).join(', ') || '—', (row.measurements || []).map((m: any) => `${m.metric}: ${m.value} ${m.unit}`).join('; ') || '—']
                           : [entityName(row.communityEntityId), (row.countryEntityIds || []).map((id: string) => entityName(id)).join(', ') || '—', (row.languageEntityIds || []).map((id: string) => entityName(id)).join(', ') || '—', String((row.classificationClaims || []).length), String((row.populationClaims || []).length)];
-              return <Table.Tr key={row._id}>{cells.map((cell, index) => <Table.Td key={index}><Text size="sm">{cell || '—'}</Text></Table.Td>)}<Table.Td>{statusCell(row, activeTab)}</Table.Td></Table.Tr>;
+              return <Table.Tr key={row._id}>{cells.map((cell, index) => <Table.Td key={index}><Text size="sm">{cell || '—'}</Text></Table.Td>)}<Table.Td><Stack gap={5}><Button size="compact-xs" variant="subtle" onClick={() => void showLinkedNotes(row, activeTab)}>Linked notes</Button>{statusCell(row, activeTab)}</Stack></Table.Td></Table.Tr>;
             })}
             {!data.length && <Table.Tr><Table.Td colSpan={head.length}><Text c="dimmed" ta="center" py="lg">No records found in this section yet.</Text></Table.Td></Table.Tr>}
           </Table.Tbody>
@@ -473,6 +507,19 @@ export function PlatformGkMasterDataPage() {
           {loading ? <Group justify="center" py="xl"><Loader size="sm" /></Group> : renderTable()}
         </Tabs>
       </Card>
+
+      <Modal opened={notesOpened} onClose={() => setNotesOpened(false)} title={"GK Notes · " + notesTitle} size="lg">
+        <Stack>
+          {notesLoading ? <Group justify="center" py="md"><Loader size="sm" /></Group> : linkedNotes.length ? linkedNotes.map((note) => (
+            <Card key={note._id} withBorder radius="md" p="sm">
+              <Text fw={600}>{note.title}</Text>
+              {note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>}
+              {note.summary && <Text size="sm" mt={6}>{note.summary}</Text>}
+              {note.summaryNepali && <Text size="sm" c="dimmed">{note.summaryNepali}</Text>}
+            </Card>
+          )) : <Text size="sm" c="dimmed">No published GK Notes currently reference this item.</Text>}
+        </Stack>
+      </Modal>
 
       <Modal opened={opened} onClose={() => setOpened(false)} title={`Create ${tabLabels[activeTab].replace(/s$/, '')}`} size="lg" centered>
         <Stack gap="sm">
