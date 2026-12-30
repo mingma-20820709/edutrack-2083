@@ -77,6 +77,29 @@ describe('GkComparisonService', () => {
     expect(snapshot.rankedEntities.every((item: any) => item.knowledgeRecordIds.length === 1)).toBe(true);
   });
 
+  it('refuses to publish a snapshot when any ranked entity is no longer verified and published', async () => {
+    const entityId = new Types.ObjectId();
+    const recordId = new Types.ObjectId();
+    const snapshot: any = {
+      rankedEntities: [{ entityId, knowledgeRecordIds: [recordId] }],
+      entityType: 'COUNTRY',
+      metric: 'AREA',
+      referenceDate: new Date('2026-01-01T00:00:00.000Z'),
+      save: vi.fn(),
+    };
+    snapshotModel.findById.mockResolvedValue(snapshot);
+    entityModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([]) }),
+    });
+    knowledgeModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([{ _id: recordId, sources: [{ url: 'https://example.org/fact' }] }]) }),
+    });
+
+    await expect(service.reviewSnapshot(String(new Types.ObjectId()), { status: 'approved' }, String(new Types.ObjectId())))
+      .rejects.toThrow(/entity must still be active, verified and published/);
+    expect(snapshot.save).not.toHaveBeenCalled();
+  });
+
   it('rejects mixed measurement units instead of comparing incompatible values', async () => {
     const entityIds = [new Types.ObjectId(), new Types.ObjectId()];
     const definitionId = new Types.ObjectId();
