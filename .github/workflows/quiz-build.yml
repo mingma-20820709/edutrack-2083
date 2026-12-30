@@ -116,27 +116,34 @@ jobs:
             src/database/seeds/data/cdc/grade10-optional-computer-science-curriculum-2081.dataset.json; do
             npm run seed:cdc:master -- --dry-run --strict --dataset "$dataset"
           done
-          for dataset in \
-            src/database/seeds/data/cdc/grade9-english-2078.dataset.json \
-            src/database/seeds/data/cdc/grade10-english-2078.dataset.json \
-            src/database/seeds/data/cdc/grade10-science-technology-textbook-2080.dataset.json \
-            src/database/seeds/data/cdc/grade10-mathematics-textbook-2080.dataset.json \
-            src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json \
-            src/database/seeds/data/cdc/grade10-health-physical-education-curriculum-2082.dataset.json; do
-            npm run seed:cdc:master -- --apply --dataset "$dataset"
+          if npm run seed:cdc:master -- --dry-run --strict-provenance --dataset src/database/seeds/data/cdc/grade9-english-2078.dataset.json; then
+            echo "Expected incomplete CDC-NCF provenance to block strict provenance validation"
+            exit 1
+          else
+            echo "Correctly blocked a dataset with catalogue-only source evidence"
+          fi
+          for entry in \
+            "src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json|CDC-SEC-2082-G10-SOCIAL-CURRICULUM" \
+            "src/database/seeds/data/cdc/grade10-health-physical-education-curriculum-2082.dataset.json|CDC-SEC-2082-G10-HEALTH-PHYSICAL-EDUCATION-CURRICULUM" \
+            "src/database/seeds/data/cdc/grade10-optional-computer-science-curriculum-2081.dataset.json|CDC-SEC-2081-G10-OPTIONAL-COMPUTER-SCIENCE-CURRICULUM"; do
+            IFS='|' read -r dataset dataset_code <<< "$entry"
+            npm run seed:cdc:master -- --apply --dataset "$dataset" --confirm-dataset-code "$dataset_code"
           done
-          npm run seed:cdc:master -- --apply --dataset src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json
+          npm run seed:cdc:master -- --apply --dataset src/database/seeds/data/cdc/grade10-social-studies-curriculum-2082.dataset.json --confirm-dataset-code CDC-SEC-2082-G10-SOCIAL-CURRICULUM
           node --input-type=module -e '
             import mongoose from "mongoose";
             await mongoose.connect(process.env.MONGODB_URI);
             const db = mongoose.connection.db;
             const records = await db.collection("cdc_catalogue_records").countDocuments({});
-            if (records !== 12) throw new Error("Expected 12 normalized catalogue records, got " + records);
+            if (records !== 9) throw new Error("Expected 9 normalized catalogue records from verified-provenance datasets, got " + records);
             const grade10 = await db.collection("cdc_catalogue_records").findOne({ identityKey: "cdc_grades:G10" });
-            if (!grade10 || grade10.sourceDatasets.length !== 5) throw new Error("Grade 10 provenance should include five source datasets");
+            if (!grade10 || grade10.sourceDatasets.length !== 3) throw new Error("Grade 10 provenance should include three eligible source datasets");
             const framework = await db.collection("cdc_catalogue_records").findOne({ identityKey: "cdc_curriculum_frameworks:NCF-2076" });
-            if (!framework || framework.sourceDatasets.length !== 5) throw new Error("Framework provenance should include five distinct dataset versions");
-            console.log("Normalized CDC catalogue import and provenance checks passed.");
+            if (!framework || framework.sourceDatasets.length !== 3) throw new Error("Framework provenance should include three distinct dataset versions");
+            const imports = await db.collection("cdc_dataset_imports").find({ status: "completed" }).toArray();
+            if (imports.length !== 3) throw new Error("Expected three completed CDC import manifests, got " + imports.length);
+            if (imports.some(x => !x.contentHash || !x.actualCounts)) throw new Error("CDC import manifests must retain content hashes and reconciled counts");
+            console.log("Normalized CDC catalogue, verified provenance, import-history and reconciliation checks passed.");
             await mongoose.disconnect();
           '
 
