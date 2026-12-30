@@ -150,6 +150,18 @@ async function main() {
   const relationshipCollection = db.collection('gk_entity_relationships');
   const existingSources = await sourceCollection.find({ sourceCode: { $in: sources.map((item) => item.sourceCode) } }).toArray();
   const existingEntities = await entityCollection.find({ entityCode: { $in: entities.map((item) => item.entityCode) } }).toArray();
+  const sourceDefinitions = new Map(sources.map((item) => [item.sourceCode, item]));
+  const incompatibleSources = existingSources.filter((row) => {
+    const expected = sourceDefinitions.get(row.sourceCode);
+    return expected && (row.url !== expected.url || row.publisher !== expected.publisher || row.sourceType !== expected.sourceType);
+  });
+  if (incompatibleSources.length) throw new Error('Existing source codes have conflicting canonical metadata: ' + incompatibleSources.map((row) => row.sourceCode).join(', '));
+  const entityDefinitions = new Map(entities.map((item) => [item.entityCode, item]));
+  const incompatibleEntities = existingEntities.filter((row) => {
+    const expected = entityDefinitions.get(row.entityCode);
+    return expected && (row.slug !== expected.slug || row.entityType !== expected.entityType || row.knowledgeScope !== expected.knowledgeScope || row.names?.primary !== expected.names.primary);
+  });
+  if (incompatibleEntities.length) throw new Error('Existing entity codes have conflicting canonical metadata: ' + incompatibleEntities.map((row) => row.entityCode).join(', '));
   const sourceIds = new Map<string, Types.ObjectId>(existingSources.map((item) => [item.sourceCode, item._id as Types.ObjectId]));
   const entityIds = new Map<string, Types.ObjectId>(existingEntities.map((item) => [item.entityCode, item._id as Types.ObjectId]));
   for (const source of sources) if (!sourceIds.has(source.sourceCode)) sourceIds.set(source.sourceCode, new Types.ObjectId());
