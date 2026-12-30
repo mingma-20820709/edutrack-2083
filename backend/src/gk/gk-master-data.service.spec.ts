@@ -52,6 +52,21 @@ describe('GkMasterDataService', () => {
     } as any, String(new Types.ObjectId()))).rejects.toBeInstanceOf(BadRequestException);
   });
 
+  it('validates national-symbol relationship entity types', () => {
+    const validate = (service as any).assertRelationshipEntityTypes.bind(service);
+    expect(() => validate('HAS_NATIONAL_ANIMAL', 'COUNTRY', 'SPECIES')).not.toThrow();
+    expect(() => validate('HAS_NATIONAL_ANIMAL', 'COUNTRY', 'CITY'))
+      .toThrow(/requires COUNTRY → SPECIES/);
+    expect(() => validate('HAS_NATIONAL_ANTHEM', 'COUNTRY', 'SONG')).not.toThrow();
+  });
+
+  it('validates country capital and currency relationship direction', () => {
+    const validate = (service as any).assertRelationshipEntityTypes.bind(service);
+    expect(() => validate('HAS_CAPITAL', 'COUNTRY', 'CITY')).not.toThrow();
+    expect(() => validate('USES_CURRENCY', 'COUNTRY', 'CURRENCY')).not.toThrow();
+    expect(() => validate('HAS_CAPITAL', 'CITY', 'COUNTRY')).toThrow(/requires COUNTRY → CITY/);
+  });
+
   it('does not approve entities without traceable source references', async () => {
     const entity: any = {
       sourceIds: [],
