@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Logger, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
@@ -38,6 +38,17 @@ const gkReaderRoles = [
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class GkController {
   constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService, private readonly questionGeneration: GkQuestionGenerationService, private readonly countryData: GkCountryDataService, private readonly geographicData: GkGeographicDataService, private readonly communityData: GkCommunityDataService, private readonly notes: GkNotesService) {}
+
+  private async auditNotesAfterMutation<T>(operation: Promise<T>): Promise<T> {
+    const result = await operation;
+    try {
+      await this.notes.auditPublishedDependencies();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.logger.error(`GK mutation succeeded but published-note dependency audit failed: ${message}`);
+    }
+    return result;
+  }
 
   @Get('notes')
   @Roles(...gkReaderRoles)
@@ -90,7 +101,7 @@ export class GkController {
   @Patch('entities/:id/review')
   @Roles(UserRole.PLATFORM_ADMIN)
   reviewEntity(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
-    return this.masterData.reviewEntity(id, dto, reviewerId);
+    return this.auditNotesAfterMutation(this.masterData.reviewEntity(id, dto, reviewerId));
   }
 
   @Get('entity-relationships')
@@ -108,7 +119,7 @@ export class GkController {
   @Patch('entity-relationships/:id/review')
   @Roles(UserRole.PLATFORM_ADMIN)
   reviewEntityRelationship(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
-    return this.masterData.reviewRelationship(id, dto, reviewerId);
+    return this.auditNotesAfterMutation(this.masterData.reviewRelationship(id, dto, reviewerId));
   }
 
   @Get('sources')
@@ -162,7 +173,7 @@ export class GkController {
   @Patch('community-profiles/:id/review')
   @Roles(UserRole.PLATFORM_ADMIN)
   reviewCommunityProfile(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
-    return this.communityData.reviewProfile(id, dto, reviewerId);
+    return this.auditNotesAfterMutation(this.communityData.reviewProfile(id, dto, reviewerId));
   }
 
   @Get('geographic-profiles')
@@ -180,7 +191,7 @@ export class GkController {
   @Patch('geographic-profiles/:id/review')
   @Roles(UserRole.PLATFORM_ADMIN)
   reviewGeographicProfile(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
-    return this.geographicData.reviewProfile(id, dto, reviewerId);
+    return this.auditNotesAfterMutation(this.geographicData.reviewProfile(id, dto, reviewerId));
   }
 
   @Get('administrative-area-profiles')
@@ -308,7 +319,7 @@ export class GkController {
   @Patch('comparisons/snapshots/:id/review')
   @Roles(UserRole.PLATFORM_ADMIN)
   reviewComparisonSnapshot(@Param('id') id: string, @Body() dto: ReviewGkComparisonSnapshotDto, @CurrentUser('userId') reviewerId: string) {
-    return this.comparisons.reviewSnapshot(id, dto, reviewerId);
+    return this.auditNotesAfterMutation(this.comparisons.reviewSnapshot(id, dto, reviewerId));
   }
 
   @Get('questions')
@@ -370,13 +381,13 @@ export class GkController {
   @Patch('knowledge-records/:id')
   @Roles(UserRole.PLATFORM_ADMIN)
   updateKnowledgeRecord(@Param('id') id: string, @Body() dto: UpdateGkKnowledgeRecordDto) {
-    return this.gk.updateKnowledgeRecord(id, dto);
+    return this.auditNotesAfterMutation(this.gk.updateKnowledgeRecord(id, dto));
   }
 
   @Patch('knowledge-records/:id/review')
   @Roles(UserRole.PLATFORM_ADMIN)
   reviewKnowledgeRecord(@Param('id') id: string, @Body() dto: ReviewGkKnowledgeRecordDto, @CurrentUser('userId') reviewerId: string) {
-    return this.gk.reviewKnowledgeRecord(id, dto, reviewerId);
+    return this.auditNotesAfterMutation(this.gk.reviewKnowledgeRecord(id, dto, reviewerId));
   }
 
   @Post('questions/generate-from-knowledge')
@@ -406,7 +417,7 @@ export class GkController {
   @Patch('questions/:id')
   @Roles(UserRole.PLATFORM_ADMIN)
   update(@Param('id') id: string, @Body() dto: UpdateGkQuestionDto) {
-    return this.gk.update(id, dto);
+    return this.auditNotesAfterMutation(this.gk.update(id, dto));
   }
 
   @Patch('questions/:id/review')
@@ -416,12 +427,12 @@ export class GkController {
     @Body() dto: ReviewGkQuestionDto,
     @CurrentUser('userId') reviewerId: string,
   ) {
-    return this.gk.review(id, dto, reviewerId);
+    return this.auditNotesAfterMutation(this.gk.review(id, dto, reviewerId));
   }
 
   @Delete('questions/:id')
   @Roles(UserRole.PLATFORM_ADMIN)
   remove(@Param('id') id: string) {
-    return this.gk.remove(id);
+    return this.auditNotesAfterMutation(this.gk.remove(id));
   }
 }
