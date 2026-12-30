@@ -115,4 +115,4 @@ Do not run bulk GK seed imports until the schema and migration review is complet
 - `gk_question_templates`: implemented Platform Admin create and reader list endpoints.
 - `gk_question_generation_jobs`: implemented generation history and audit status.
 
-Comparison-based MCQ generation is implemented behind the Platform Admin endpoint. The Platform Admin and school-facing management screens, broader question formats, and specialized profile schemas remain future work.
+Comparison-based MCQ generation is implemented behind the Platform Admin endpoint. The Platform Admin country/organization and comparison/generation workspaces are connected to the new APIs. A school-facing read-only country reference page now consumes only published profiles and relations. Broader question formats and specialized geographic/community profiles remain future work.
