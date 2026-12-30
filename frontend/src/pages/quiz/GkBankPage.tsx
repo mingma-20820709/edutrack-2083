@@ -58,6 +58,10 @@ export function GkBankPage() {
   const [reportReason, setReportReason] = useState('incorrect_fact');
   const [reportDetails, setReportDetails] = useState('');
   const [reportSaving, setReportSaving] = useState(false);
+  const [linkedNotesOpened, setLinkedNotesOpened] = useState(false);
+  const [linkedNotesLoading, setLinkedNotesLoading] = useState(false);
+  const [linkedQuestionText, setLinkedQuestionText] = useState('');
+  const [linkedNotes, setLinkedNotes] = useState<Array<{ _id: string; title: string; titleNepali?: string; summary?: string; summaryNepali?: string }>>([]);
 
   const parents = useMemo(() => categories.filter((item) => !item.parentId && (!scopeFilter || item.knowledgeScope === scopeFilter)), [categories, scopeFilter]);
   const children = useMemo(() => categories.filter((item) => item.parentId === form.categoryId), [categories, form.categoryId]);
@@ -215,6 +219,23 @@ export function GkBankPage() {
     }
   };
 
+  const openLinkedNotes = async (question: GkQuestion) => {
+    setLinkedQuestionText(question.text);
+    setLinkedNotesOpened(true);
+    setLinkedNotesLoading(true);
+    setLinkedNotes([]);
+    try {
+      const response = await api.get<{ items: Array<{ _id: string; title: string; titleNepali?: string; summary?: string; summaryNepali?: string }> }>('/gk/notes', {
+        params: { questionId: question._id, page: 1, limit: 100 },
+      });
+      setLinkedNotes(response.data.items || []);
+    } catch {
+      notifications.show({ title: 'Linked notes unavailable', message: 'Could not retrieve GK Notes for this question.', color: 'red' });
+    } finally {
+      setLinkedNotesLoading(false);
+    }
+  };
+
   const submitQuestionReport = async () => {
     if (!reportQuestion || !reportDetails.trim()) {
       notifications.show({ title: 'Please describe the issue', message: 'Add enough detail for the GK team to investigate.', color: 'yellow' });
@@ -290,8 +311,8 @@ export function GkBankPage() {
                   <Table.Td><Badge variant="light" color={question.difficulty === 'hard' ? 'red' : question.difficulty === 'easy' ? 'teal' : 'blue'}>{question.difficulty}</Badge></Table.Td>
                   <Table.Td>{question.language}</Table.Td>
                   <Table.Td>{canManage ? <Stack gap={4}><Badge color={question.status === 'approved' ? 'green' : question.status === 'rejected' ? 'red' : 'yellow'}>{question.status}</Badge><Badge variant="outline" color={question.verificationStatus === 'verified' ? 'teal' : 'gray'}>{question.verificationStatus || 'unverified'}</Badge></Stack> : <Badge color="green">Published</Badge>}</Table.Td>
-                  {canManage && <Table.Td><Group gap={6} wrap="nowrap">{['pending', 'draft'].includes(question.status) && question.verificationStatus !== 'verified' && <Button size="xs" color="teal" variant="light" onClick={() => void verifyQuestion(question)}>Verify</Button>}{['pending', 'draft'].includes(question.status) && question.verificationStatus === 'verified' && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></Group></Table.Td>}
-                  {!canManage && <Table.Td><Button size="xs" variant="light" color="orange" leftSection={<IconFlag size={14} />} onClick={() => { setReportQuestion(question); setReportReason('incorrect_fact'); setReportDetails(''); setReportOpened(true); }}>Report issue</Button></Table.Td>}
+                  {canManage && <Table.Td><Group gap={6} wrap="nowrap"><Button size="xs" variant="default" onClick={() => void openLinkedNotes(question)}>Notes</Button>{['pending', 'draft'].includes(question.status) && question.verificationStatus !== 'verified' && <Button size="xs" color="teal" variant="light" onClick={() => void verifyQuestion(question)}>Verify</Button>}{['pending', 'draft'].includes(question.status) && question.verificationStatus === 'verified' && <Button size="xs" color="green" variant="light" onClick={() => void review(question, 'approved')}>Approve</Button>}{question.status !== 'rejected' && <Button size="xs" color="orange" variant="subtle" onClick={() => void review(question, 'rejected')}>Reject</Button>}<Button size="xs" variant="subtle" leftSection={<IconEdit size={14} />} onClick={() => openEdit(question)}>Edit</Button><Button size="xs" color="red" variant="subtle" leftSection={<IconTrash size={14} />} onClick={() => void remove(question)}>Delete</Button></Group></Table.Td>}
+                  {!canManage && <Table.Td><Group gap={5}><Button size="xs" variant="default" onClick={() => void openLinkedNotes(question)}>Notes</Button><Button size="xs" variant="light" color="orange" leftSection={<IconFlag size={14} />} onClick={() => { setReportQuestion(question); setReportReason('incorrect_fact'); setReportDetails(''); setReportOpened(true); }}>Report issue</Button></Group></Table.Td>}
                 </Table.Tr>
               ))}
               {!questions.length && <Table.Tr><Table.Td colSpan={canManage ? 6 : 6}><Text ta="center" c="dimmed" py="lg">{loading ? 'Loading questions…' : 'No independent GK questions found.'}</Text></Table.Td></Table.Tr>}
@@ -370,6 +391,20 @@ export function GkBankPage() {
             <MultiSelect label="Compatible round formats" placeholder="Choose formats (leave empty for any format)" searchable clearable value={form.compatibleRoundFormats} onChange={(value) => setForm((old) => ({ ...old, compatibleRoundFormats: value }))} data={['standard_qa', 'direct_answer', 'mcq', 'written', 'true_false', 'fill_blank', 'one_word', 'matching', 'buzzer', 'early_buzzer', 'rapid_fire', 'fastest_finger', 'picture', 'audio', 'video', 'riddle', 'sequence', 'logical_reasoning', 'team_consensus', 'general_knowledge', 'current_affairs', 'geography', 'history', 'science', 'technology', 'sports', 'literature_language', 'culture_heritage', 'local_knowledge'].map((value) => ({ value, label: value.replaceAll('_', ' ') }))} />
           </SimpleGrid>
           <Group justify="flex-end"><Button variant="default" onClick={() => setOpened(false)}>Cancel</Button><Button loading={saving} onClick={() => void save()}>{editingId ? 'Save changes' : 'Save GK question'}</Button></Group>
+        </Stack>
+      </Modal>
+
+      <Modal opened={linkedNotesOpened} onClose={() => setLinkedNotesOpened(false)} title="GK Notes linked to question" size="lg">
+        <Stack gap="sm">
+          <Text size="sm" fw={600}>{linkedQuestionText}</Text>
+          {linkedNotesLoading ? <Text size="sm" c="dimmed">Loading linked notes…</Text> : linkedNotes.length ? linkedNotes.map((note) => (
+            <Card key={note._id} withBorder radius="md" p="sm">
+              <Text fw={600}>{note.title}</Text>
+              {note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>}
+              {note.summary && <Text size="sm" mt={5}>{note.summary}</Text>}
+              {note.summaryNepali && <Text size="sm" c="dimmed">{note.summaryNepali}</Text>}
+            </Card>
+          )) : <Text size="sm" c="dimmed">No published GK Notes currently reference this question.</Text>}
         </Stack>
       </Modal>
 
