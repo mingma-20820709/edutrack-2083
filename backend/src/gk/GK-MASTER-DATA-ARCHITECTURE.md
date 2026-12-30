@@ -79,7 +79,7 @@ The original typed attributes and embedded sources remain supported for backward
 - `GET /api/gk/comparisons/definitions` and `POST /api/gk/comparisons/definitions`: comparison rule library.
 - `POST /api/gk/comparisons/snapshots/calculate`, `GET /api/gk/comparisons/snapshots` and `PATCH /api/gk/comparisons/snapshots/:id/review`: calculate, browse and review comparison snapshots.
 - `GET /api/gk/question-templates` and `POST /api/gk/question-templates`: browse and create Platform Admin question templates.
-- `POST /api/gk/questions/generate-from-comparison`: create pending MCQs from an approved comparison snapshot.
+- `POST /api/gk/questions/generate-from-comparison`: create pending MCQs from an approved comparison snapshot, assigning the selected global category and optional subcategory/topic.
 - `GET /api/gk/question-generation-jobs`: inspect Platform Admin generation history.
 
 ## Next architecture stages
