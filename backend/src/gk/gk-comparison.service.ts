@@ -206,15 +206,47 @@ export class GkComparisonService {
     const snapshot = await this.snapshotModel.findById(id);
     if (!snapshot) throw new NotFoundException('GK comparison snapshot not found');
     if (dto.status === 'approved') {
-      if (!snapshot.rankedEntities?.length) throw new BadRequestException('An empty comparison snapshot cannot be published');
-      const recordIds = snapshot.rankedEntities.flatMap((item: any) => item.knowledgeRecordIds || []);
-      const verifiedRecords = await this.knowledgeModel.find({
-        _id: { $in: recordIds },
-        status: 'approved',
-        verificationStatus: 'verified',
-      }).select('_id').lean();
-      if (verifiedRecords.length !== recordIds.length) {
-        throw new BadRequestException('Every ranked result must still have an approved and verified source fact');
+      const ranked = snapshot.rankedEntities || [];
+      if (!ranked.length) throw new BadRequestException('An empty comparison snapshot cannot be published');
+      if (ranked.some((item: any) => !item.knowledgeRecordIds?.length)) {
+        throw new BadRequestException('Every ranked result must reference at least one source fact');
+      }
+      const recordIds = ranked.flatMap((item: any) => item.knowledgeRecordIds.map(String));
+      const uniqueRecordIds = [...new Set(recordIds)];
+      if (uniqueRecordIds.length !== recordIds.length) {
+        throw new BadRequestException('A source fact cannot be reused for multiple ranked entities');
+      }
+      const entityIds = [...new Set(ranked.map((item: any) => String(item.entityId)))];
+      const [verifiedEntities, verifiedRecords] = await Promise.all([
+        this.entityModel.find({
+          _id: { $in: entityIds },
+          entityType: snapshot.entityType,
+          lifecycleStatus: 'active',
+          verificationStatus: 'verified',
+          publicationStatus: 'published',
+        }).select('_id').lean(),
+        this.knowledgeModel.find({
+          _id: { $in: uniqueRecordIds },
+          scope: 'global',
+          status: 'approved',
+          verificationStatus: 'verified',
+          'measurement.metric': snapshot.metric,
+          $and: [
+            { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: snapshot.referenceDate } }] },
+            { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: snapshot.referenceDate } }] },
+          ],
+        }).select('_id sources').lean(),
+      ]);
+      if (verifiedEntities.length !== entityIds.length) {
+        throw new BadRequestException('Every ranked entity must still be active, verified and published');
+      }
+      if (verifiedRecords.length !== uniqueRecordIds.length) {
+        throw new BadRequestException('Every ranked result must still have an approved, verified and date-valid fact matching the comparison metric');
+      }
+      if (verifiedRecords.some((record: any) => !record.sources?.some((source: any) =>
+        (source.url && /^https?:\\/\\//i.test(source.url)) || source.locator?.trim(),
+      ))) {
+        throw new BadRequestException('Every ranked fact must retain a traceable source before publication');
       }
       snapshot.verificationStatus = 'verified';
       snapshot.publicationStatus = 'published';
@@ -225,5 +257,4 @@ export class GkComparisonService {
     snapshot.reviewedBy = new Types.ObjectId(reviewerId);
     snapshot.reviewedAt = new Date();
     return snapshot.save();
-  }
-}
+  }}
