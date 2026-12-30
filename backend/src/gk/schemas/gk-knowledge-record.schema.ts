@@ -104,6 +104,11 @@ export const GkKnowledgeGeographicScopeSchema = SchemaFactory.createForClass(GkK
 export class GkKnowledgeRecord {
   @Prop({ type: String, enum: ['global'], default: 'global', required: true }) scope: 'global';
   @Prop({ type: String, required: true, enum: GK_KNOWLEDGE_SCOPES }) knowledgeScope: typeof GK_KNOWLEDGE_SCOPES[number];
+  @Prop({ type: Types.ObjectId, ref: 'GkEntity', index: true }) subjectEntityId?: Types.ObjectId;
+  @Prop({ trim: true, uppercase: true, maxlength: 100, index: true }) predicate?: string;
+  @Prop({ type: Types.ObjectId, ref: 'GkEntity', index: true }) objectEntityId?: Types.ObjectId;
+  @Prop({ type: GkKnowledgeMeasurementSchema }) measurement?: GkKnowledgeMeasurement;
+  @Prop({ type: GkKnowledgeGeographicScopeSchema }) geographicScope?: GkKnowledgeGeographicScope;
   @Prop({ type: Types.ObjectId, ref: 'GkCategory', required: true }) categoryId: Types.ObjectId;
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' }) subcategoryId?: Types.ObjectId;
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' }) topicId?: Types.ObjectId;
@@ -131,6 +136,8 @@ export const GkKnowledgeRecordSchema = SchemaFactory.createForClass(GkKnowledgeR
 skipSchoolTenant(GkKnowledgeRecordSchema);
 GkKnowledgeRecordSchema.index({ knowledgeScope: 1, categoryId: 1, subcategoryId: 1, topicId: 1, status: 1 });
 GkKnowledgeRecordSchema.index({ recordType: 1, title: 1 });
+GkKnowledgeRecordSchema.index({ subjectEntityId: 1, predicate: 1, status: 1, verificationStatus: 1 });
+GkKnowledgeRecordSchema.index({ objectEntityId: 1, predicate: 1, status: 1, verificationStatus: 1 });
 GkKnowledgeRecordSchema.index({ subjectEntityId: 1, predicate: 1, status: 1, verificationStatus: 1 });
 GkKnowledgeRecordSchema.index({ objectEntityId: 1, predicate: 1, status: 1, verificationStatus: 1 });
 GkKnowledgeRecordSchema.index({ status: 1, verificationStatus: 1, updatedAt: -1 });
