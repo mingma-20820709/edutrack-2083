@@ -43,6 +43,9 @@ Connects canonical entities using typed relationships such as `PART_OF`, `LOCATE
 - `gk_question_templates`: reusable bilingual question patterns linked to entity types, answer predicates, comparison definitions, question formats and distractor strategies.
 - `gk_question_generation_jobs`: auditable requests with scope, taxonomy filters, comparison codes, requested count, difficulty distribution, result question IDs and warnings.
 - Generated questions continue to be stored in the existing `gk_questions` collection and require independent review before publication.
+- Comparison generation currently supports single-answer MCQ templates with `ENTITY_NAME` answers. The English pattern must contain `{rank}` or `{value}`; supported substitutions are `{rank}`, `{metric}`, `{scope}`, `{entityType}`, `{value}` and `{unit}`.
+- Each generated option is grounded in a canonical entity from the same comparison snapshot. The job retains all ranked knowledge-record IDs as provenance; questions are created as `pending + needs_review` and are never auto-published.
+- Generation revalidates snapshot publication, entity lifecycle/publication, source traceability, fact verification, metric compatibility and fact validity at the snapshot reference date. Requests are capped to the number of usable ranked entities; at least four are required for four-option MCQs.
 
 ## Knowledge record extensions
 
@@ -73,24 +76,27 @@ The original typed attributes and embedded sources remain supported for backward
 - `POST /api/gk/entity-relationships`: Platform Admin creates a relationship.
 - `PATCH /api/gk/entity-relationships/:id/review`: Platform Admin approves or rejects a relationship.
 - `GET /api/gk/sources` and `POST /api/gk/sources`: Platform Admin source register.
+- `GET /api/gk/comparisons/definitions` and `POST /api/gk/comparisons/definitions`: comparison rule library.
+- `POST /api/gk/comparisons/snapshots/calculate`, `GET /api/gk/comparisons/snapshots` and `PATCH /api/gk/comparisons/snapshots/:id/review`: calculate, browse and review comparison snapshots.
+- `GET /api/gk/question-templates` and `POST /api/gk/question-templates`: browse and create Platform Admin question templates.
+- `POST /api/gk/questions/generate-from-comparison`: create pending MCQs from an approved comparison snapshot.
+- `GET /api/gk/question-generation-jobs`: inspect Platform Admin generation history.
 
 ## Next architecture stages
 
 1. Specialized country, administrative-area, language, currency, organization, geographic and celestial profiles.
 2. Measurement catalog and unit normalization registry.
-3. Comparison definitions and historical ranking snapshots.
-4. Question templates, generation jobs, provenance and quality checks.
-5. Platform Admin tables, profile accordions, edit/review modals and school-facing published data pages.
-6. Controlled source-backed seed batches with preview/dry-run before apply.
+3. Platform Admin tables, profile accordions, edit/review modals and school-facing published data pages.
+4. Controlled source-backed seed batches with preview/dry-run before apply.
 
 Do not run bulk GK seed imports until the schema and migration review is complete.
 
 
-## Additional collections registered
+## Additional collections and current implementation status
 
-- `gk_comparison_definitions`
-- `gk_comparison_snapshots`
-- `gk_question_templates`
-- `gk_question_generation_jobs`
+- `gk_comparison_definitions`: implemented create/list and validated comparison configuration.
+- `gk_comparison_snapshots`: implemented calculation, list and Platform Admin review. Publication rechecks every ranked entity, source fact, metric and validity window.
+- `gk_question_templates`: implemented Platform Admin create and reader list endpoints.
+- `gk_question_generation_jobs`: implemented generation history and audit status.
 
-These are schema foundations only at this stage. Comparison calculation, template execution, job orchestration and the corresponding management screens remain future implementation tasks.
+Comparison-based MCQ generation is implemented behind the Platform Admin endpoint. The Platform Admin and school-facing management screens, broader question formats, and specialized profile schemas remain future work.
