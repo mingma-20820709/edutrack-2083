@@ -186,6 +186,7 @@ export class GkQuestionGenerationService {
       initiatedBy: new Types.ObjectId(userId),
       knowledgeScope: category.knowledgeScope,
       categoryIds: [category._id],
+      topicIds: topic ? [topic._id] : [],
       comparisonCodes: [snapshot.comparisonCode],
       questionTypes: ['mcq'],
       difficulties: dto.difficulty ? [dto.difficulty] : template.allowedDifficulties,
