@@ -237,6 +237,16 @@ describe('GkService', () => {
     expect(knowledgeModel.find).not.toHaveBeenCalled();
   });
 
+  it('rejects bulk knowledge imports without a traceable source URL or locator', async () => {
+    const item = {
+      knowledgeScope: 'NEPAL', categoryId: new Types.ObjectId().toString(), recordType: 'PLACE', title: 'Pokhara',
+      sources: [{ name: 'Official source' }],
+    };
+    await expect(service.importKnowledgeRecords([item] as any, 'preview', String(new Types.ObjectId())))
+      .rejects.toThrow(/source URL or precise source locator/);
+    expect(knowledgeModel.find).not.toHaveBeenCalled();
+  });
+
   it('previews valid knowledge imports without writing records', async () => {
     const categoryId = new Types.ObjectId();
     const item = {
