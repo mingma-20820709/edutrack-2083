@@ -118,11 +118,14 @@ Review the candidate count and sample question/category references before consid
 ## Seed order
 
 1. Finalize taxonomy and hierarchy compatibility.
-2. Prepare and review sourced knowledge-record batches.
-3. Preview/apply knowledge records in small batches.
-4. Prepare questions linked to those records.
-5. Preview/apply questions in small batches.
-6. Verify and publish through the Platform Admin review workflow.
+2. Prepare and preview canonical source, entity and relationship master data; apply only after review.
+3. Prepare and review knowledge-record batches linked to canonical entities and source evidence.
+4. Preview/apply knowledge records in small batches.
+5. Prepare questions linked to those records.
+6. Preview/apply questions in small batches.
+7. Verify and publish through the Platform Admin review workflow.
+
+For comparative facts, populate `subjectEntityId`, a typed `measurement` with `measuredAt`, and the relevant `geographicScope` fields. A numeric attribute alone is not sufficient input for the comparison engine.
 
 ## Import interfaces
 
