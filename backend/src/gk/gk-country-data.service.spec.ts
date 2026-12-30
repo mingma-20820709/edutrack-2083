@@ -100,6 +100,21 @@ describe('GkCountryDataService', () => {
     expect(languageModel).not.toHaveBeenCalled();
   });
 
+  it('requires an end date for a former currency relation', async () => {
+    const countryId = new Types.ObjectId();
+    const currencyId = new Types.ObjectId();
+    entityModel.findOne
+      .mockReturnValueOnce(selectLean({ _id: countryId }))
+      .mockReturnValueOnce(selectLean({ _id: currencyId }));
+
+    await expect(service.createCountryCurrencyRelation({
+      countryEntityId: String(countryId),
+      currencyEntityId: String(currencyId),
+      usageType: 'FORMER',
+    }, String(new Types.ObjectId()))).rejects.toThrow(/must include the date they ceased to be used/);
+    expect(currencyModel).not.toHaveBeenCalled();
+  });
+
   it('rejects invalid historical validity windows', async () => {
     const countryId = new Types.ObjectId();
     const currencyId = new Types.ObjectId();
