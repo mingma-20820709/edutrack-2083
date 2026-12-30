@@ -1,6 +1,7 @@
 import { Type } from 'class-transformer';
 import { ArrayMaxSize, IsArray, IsDate, IsEnum, IsMongoId, IsNotEmpty, IsNumber, IsOptional, IsString, IsUrl, MaxLength, ValidateNested } from 'class-validator';
-import { GK_ENTITY_RELATION_TYPES, GK_ENTITY_SCOPES, GK_ENTITY_TYPES } from '../schemas/gk-entity.schema.js';
+import { GK_ENTITY_SCOPES, GK_ENTITY_TYPES } from '../schemas/gk-entity.schema.js';
+import { GK_ENTITY_RELATION_TYPES } from '../schemas/gk-entity-relationship.schema.js';
 import { GK_SOURCE_TYPES } from '../schemas/gk-source.schema.js';
 
 export class CreateGkEntityNamesDto {
