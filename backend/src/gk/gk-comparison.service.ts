@@ -283,16 +283,21 @@ export class GkComparisonService {
     if (dto.status === 'approved') {
       const ranked = snapshot.rankedEntities || [];
       if (!ranked.length) throw new BadRequestException('An empty comparison snapshot cannot be published');
-      if (ranked.some((item: any) => !item.knowledgeRecordIds?.length)) {
-        throw new BadRequestException('Every ranked result must reference at least one source fact');
+      if (ranked.some((item: any) => !item.knowledgeRecordIds?.length && !item.geographicProfileIds?.length)) {
+        throw new BadRequestException('Every ranked result must reference at least one knowledge record or geographic profile');
       }
-      const recordIds = ranked.flatMap((item: any) => item.knowledgeRecordIds.map(String));
+      const recordIds = ranked.flatMap((item: any) => (item.knowledgeRecordIds || []).map(String));
+      const profileIds = [...new Set(ranked.flatMap((item: any) => (item.geographicProfileIds || []).map(String)))];
+      const rawProfileIds = ranked.flatMap((item: any) => (item.geographicProfileIds || []).map(String));
+      if (profileIds.length !== rawProfileIds.length) {
+        throw new BadRequestException('A geographic profile cannot be reused for multiple ranked entities');
+      }
       const uniqueRecordIds = [...new Set(recordIds)];
       if (uniqueRecordIds.length !== recordIds.length) {
         throw new BadRequestException('A source fact cannot be reused for multiple ranked entities');
       }
       const entityIds = [...new Set(ranked.map((item: any) => String(item.entityId)))];
-      const [verifiedEntities, verifiedRecords] = await Promise.all([
+      const [verifiedEntities, verifiedRecords, verifiedProfiles] = await Promise.all([
         this.entityModel.find({
           _id: { $in: entityIds },
           entityType: snapshot.entityType,
@@ -312,6 +317,13 @@ export class GkComparisonService {
             { $or: [{ 'measurement.measuredAt': { $exists: false } }, { 'measurement.measuredAt': null }, { 'measurement.measuredAt': { $lte: snapshot.referenceDate } }] },
           ],
         }).select('_id sources').lean(),
+        profileIds.length ? this.geographicProfileModel.find({
+          _id: { $in: profileIds },
+          verificationStatus: 'verified',
+          publicationStatus: 'published',
+          'measurements.metric': snapshot.metric,
+          sourceIds: { $exists: true, $not: { $size: 0 } },
+        }).select('_id featureEntityId measurements sourceIds').lean() : Promise.resolve([]),
       ]);
       if (verifiedEntities.length !== entityIds.length) {
         throw new BadRequestException('Every ranked entity must still be active, verified and published');
@@ -323,6 +335,20 @@ export class GkComparisonService {
         (source.url && /^https?:\/\//i.test(source.url)) || source.locator?.trim(),
       ))) {
         throw new BadRequestException('Every ranked fact must retain a traceable source before publication');
+      }
+      if (verifiedProfiles.length !== profileIds.length) {
+        throw new BadRequestException('Every geographic profile must still be verified, published and contain the comparison metric with source references');
+      }
+      for (const item of ranked) {
+        for (const profileId of item.geographicProfileIds || []) {
+          const profile: any = verifiedProfiles.find((candidate: any) => String(candidate._id) === String(profileId));
+          if (!profile || String(profile.featureEntityId) !== String(item.entityId) ||
+              !profile.measurements?.some((measurement: any) => measurement.metric === snapshot.metric &&
+                Number.isFinite(measurement.normalizedValue ?? measurement.value) &&
+                (!measurement.measuredAt || new Date(measurement.measuredAt) <= new Date(snapshot.referenceDate)))) {
+            throw new BadRequestException('A geographic profile no longer supports its ranked entity and metric');
+          }
+        }
       }
       snapshot.verificationStatus = 'verified';
       snapshot.publicationStatus = 'published';
