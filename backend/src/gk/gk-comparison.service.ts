@@ -416,7 +416,7 @@ export class GkComparisonService {
           },
           {
             $set: { status: 'rejected', verificationStatus: 'needs_review' },
-            $unset: { reviewedBy: 1, reviewedAt: 1, verifiedAt: 1 },
+            $unset: { reviewedBy: 1, reviewedAt: 1, verifiedAt: 1, generationKey: 1 },
           },
         );
         invalidatedQuestions += questions.modifiedCount || 0;
