@@ -294,7 +294,7 @@ export function PlatformGkMasterDataPage() {
           <Table.Tbody>
             {data.map((row) => {
               const cells = activeTab === 'entities'
-                ? [entityName(row._id), row.entityType, row.knowledgeScope, row.entityCode, row.slug]
+                ? [entityName({ _id: row._id, names: row.names }), row.entityType, row.knowledgeScope, row.entityCode, row.slug]
                 : activeTab === 'profiles'
                 ? [entityName(row.countryEntityId), [row.iso3166Alpha2, row.iso3166Alpha3, row.iso3166NumericCode].filter(Boolean).join(' / ') || '—', (row.callingCodes || []).join(', ') || '—', (row.timeZones || []).join(', ') || '—']
                 : activeTab === 'areas'
