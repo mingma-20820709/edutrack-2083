@@ -30,6 +30,13 @@ export class QueryGkEntitiesDto {
   @IsOptional() @Type(() => Number) @IsNumber() limit = 20;
 }
 
+export class GkSourceLocatorDto {
+  @IsOptional() @IsString() @MaxLength(120) page?: string;
+  @IsOptional() @IsString() @MaxLength(160) table?: string;
+  @IsOptional() @IsString() @MaxLength(240) section?: string;
+  @IsOptional() @IsString() @MaxLength(1000) detail?: string;
+}
+
 export class CreateGkSourceDto {
   @IsString() @IsNotEmpty() @MaxLength(80) sourceCode: string;
   @IsString() @IsNotEmpty() @MaxLength(300) title: string;
@@ -39,7 +46,7 @@ export class CreateGkSourceDto {
   @IsOptional() @Type(() => Date) @IsDate() publicationDate?: Date;
   @IsOptional() @IsString() @MaxLength(20) language?: string;
   @IsOptional() @IsEnum(['PRIMARY', 'SECONDARY', 'TERTIARY']) reliabilityLevel?: 'PRIMARY' | 'SECONDARY' | 'TERTIARY';
-  @IsOptional() @IsString() @MaxLength(1000) locator?: string;
+  @IsOptional() @ValidateNested() @Type(() => GkSourceLocatorDto) locator?: GkSourceLocatorDto;
   @IsOptional() @IsString() @MaxLength(1000) copyrightNotes?: string;
 }
 
