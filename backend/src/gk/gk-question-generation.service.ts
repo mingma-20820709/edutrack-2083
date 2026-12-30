@@ -138,17 +138,19 @@ export class GkQuestionGenerationService {
         : String(item.normalizedValue ?? item.measuredValue);
       answerKeyCounts.set(answerKey, (answerKeyCounts.get(answerKey) || 0) + 1);
     }
-    const eligibleTargets = ranked.filter((item: any) => {
+    const namedRows = ranked.filter((item: any) => {
       const entity: any = entityById.get(String(item.entityId));
-      const name = entity?.names?.english || entity?.names?.primary;
+      return Boolean(entity?.names?.english || entity?.names?.primary);
+    });
+    const eligibleTargets = namedRows.filter((item: any) => {
       const answerKey = usesRankAsAnswerKey
         ? String(item.rank)
         : String(item.normalizedValue ?? item.measuredValue);
-      // A tied rank/value would make a single-answer MCQ ambiguous, so skip it.
-      return Boolean(name) && answerKeyCounts.get(answerKey) === 1;
+      // A tied rank/value would make a single-answer MCQ ambiguous, so skip it as a target.
+      return answerKeyCounts.get(answerKey) === 1;
     });
     const requestedTargets = eligibleTargets.slice(0, dto.requestedCount);
-    if (!requestedTargets.length) throw new BadRequestException('No ranked entity has a usable display name');
+    if (!requestedTargets.length) throw new BadRequestException('No unambiguous ranked entity has a usable display name');
     const generationKeys = requestedTargets.map((item: any) =>
       `comparison:${snapshot._id}:template:${template._id}:category:${category._id}:entity:${item.entityId}`,
     );
@@ -182,7 +184,7 @@ export class GkQuestionGenerationService {
         const targetName = targetEntity.names.english || targetEntity.names.primary;
         const targetNameNepali = targetEntity.names.nepali;
         const difficulty = dto.difficulty || template.allowedDifficulties[index % template.allowedDifficulties.length];
-        const distractorRows = eligibleTargets.filter((item: any) => String(item.entityId) !== String(target.entityId))
+        const distractorRows = namedRows.filter((item: any) => String(item.entityId) !== String(target.entityId))
           .slice(0, 3);
         if (distractorRows.length < 3) continue;
         const replacements: Record<string, string> = {
