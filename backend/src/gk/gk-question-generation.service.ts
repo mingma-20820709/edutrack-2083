@@ -130,9 +130,22 @@ export class GkQuestionGenerationService {
       throw new BadRequestException('Every comparison fact must retain a traceable source before question generation');
     }
 
+    const usesRankAsAnswerKey = template.questionPattern.english.includes('{rank}');
+    const answerKeyCounts = new Map<string, number>();
+    for (const item of ranked) {
+      const answerKey = usesRankAsAnswerKey
+        ? String(item.rank)
+        : String(item.normalizedValue ?? item.measuredValue);
+      answerKeyCounts.set(answerKey, (answerKeyCounts.get(answerKey) || 0) + 1);
+    }
     const eligibleTargets = ranked.filter((item: any) => {
-      const name = entityById.get(String(item.entityId))?.names?.english || entityById.get(String(item.entityId))?.names?.primary;
-      return Boolean(name);
+      const entity: any = entityById.get(String(item.entityId));
+      const name = entity?.names?.english || entity?.names?.primary;
+      const answerKey = usesRankAsAnswerKey
+        ? String(item.rank)
+        : String(item.normalizedValue ?? item.measuredValue);
+      // A tied rank/value would make a single-answer MCQ ambiguous, so skip it.
+      return Boolean(name) && answerKeyCounts.get(answerKey) === 1;
     });
     const requestedTargets = eligibleTargets.slice(0, dto.requestedCount);
     if (!requestedTargets.length) throw new BadRequestException('No ranked entity has a usable display name');
