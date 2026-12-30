@@ -10,7 +10,7 @@ describe('GkCountryDataService', () => {
       Object.assign(this, data);
       this.save = vi.fn().mockResolvedValue(this);
     }),
-    { find: vi.fn(), findById: vi.fn() },
+    { find: vi.fn(), findOne: vi.fn(), findById: vi.fn() },
   );
   const profileModel: any = makeModel();
   const languageModel: any = makeModel();
