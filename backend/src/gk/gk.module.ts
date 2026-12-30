@@ -15,6 +15,11 @@ import { GkQuestionTemplate, GkQuestionTemplateSchema } from './schemas/gk-quest
 import { GkQuestionGenerationJob, GkQuestionGenerationJobSchema } from './schemas/gk-question-generation-job.schema.js';
 import { GkComparisonService } from './gk-comparison.service.js';
 import { GkQuestionGenerationService } from './gk-question-generation.service.js';
+import { GkCountryProfile, GkCountryProfileSchema } from './schemas/gk-country-profile.schema.js';
+import { GkCountryLanguageRelation, GkCountryLanguageRelationSchema } from './schemas/gk-country-language.schema.js';
+import { GkCountryCurrencyRelation, GkCountryCurrencyRelationSchema } from './schemas/gk-country-currency.schema.js';
+import { GkOrganizationMembership, GkOrganizationMembershipSchema } from './schemas/gk-organization-membership.schema.js';
+import { GkCountryDataService } from './gk-country-data.service.js';
 
 @Module({
   imports: [MongooseModule.forFeature([
@@ -29,9 +34,13 @@ import { GkQuestionGenerationService } from './gk-question-generation.service.js
     { name: GkComparisonSnapshot.name, schema: GkComparisonSnapshotSchema },
     { name: GkQuestionTemplate.name, schema: GkQuestionTemplateSchema },
     { name: GkQuestionGenerationJob.name, schema: GkQuestionGenerationJobSchema },
+    { name: GkCountryProfile.name, schema: GkCountryProfileSchema },
+    { name: GkCountryLanguageRelation.name, schema: GkCountryLanguageRelationSchema },
+    { name: GkCountryCurrencyRelation.name, schema: GkCountryCurrencyRelationSchema },
+    { name: GkOrganizationMembership.name, schema: GkOrganizationMembershipSchema },
   ])],
   controllers: [GkController],
-  providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService],
+  providers: [GkService, GkMasterDataService, GkComparisonService, GkQuestionGenerationService, GkCountryDataService],
   exports: [GkService],
 })
 export class GkModule {}
