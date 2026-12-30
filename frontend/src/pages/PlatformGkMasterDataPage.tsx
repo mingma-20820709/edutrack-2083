@@ -179,6 +179,70 @@ export function PlatformGkMasterDataPage() {
     }
   };
 
+  const saveEntity = async () => {
+    if (!entityForm.entityCode.trim() || !entityForm.slug.trim() || !entityForm.primary.trim() || !entityForm.sourceIds.length) {
+      notifications.show({ title: 'Required information missing', message: 'Entity code, slug, primary name and at least one source are required.', color: 'yellow' });
+      return;
+    }
+    setSaving(true);
+    try {
+      await api.post('/gk/entities', {
+        entityCode: entityForm.entityCode,
+        slug: entityForm.slug,
+        entityType: entityForm.entityType,
+        knowledgeScope: entityForm.knowledgeScope,
+        names: {
+          primary: entityForm.primary,
+          english: optional(entityForm.english),
+          nepali: optional(entityForm.nepali),
+          aliases: splitList(entityForm.aliases),
+        },
+        description: optional(entityForm.description),
+        sourceIds: entityForm.sourceIds,
+      });
+      notifications.show({ title: 'Canonical entity created', message: 'The entity is pending Platform Admin verification.', color: 'green' });
+      setEntityOpened(false);
+      await load();
+    } catch (err: any) {
+      const message = err?.response?.data?.message;
+      notifications.show({ title: 'Could not create entity', message: Array.isArray(message) ? message.join(', ') : message || 'Check the entity fields and source references.', color: 'red' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const saveSource = async () => {
+    if (!sourceForm.sourceCode.trim() || !sourceForm.title.trim() || !sourceForm.publisher.trim() || !sourceForm.url.trim()) {
+      notifications.show({ title: 'Required information missing', message: 'Source code, title, publisher and URL are required.', color: 'yellow' });
+      return;
+    }
+    setSaving(true);
+    try {
+      await api.post('/gk/sources', {
+        sourceCode: sourceForm.sourceCode,
+        title: sourceForm.title,
+        publisher: sourceForm.publisher,
+        sourceType: sourceForm.sourceType,
+        url: sourceForm.url,
+        publicationDate: optional(sourceForm.publicationDate),
+        language: sourceForm.language,
+        reliabilityLevel: sourceForm.reliabilityLevel,
+        locator: {
+          page: optional(sourceForm.page), table: optional(sourceForm.table),
+          section: optional(sourceForm.section), detail: optional(sourceForm.detail),
+        },
+      });
+      notifications.show({ title: 'Source registered', message: 'The source is available for attaching to GK records.', color: 'green' });
+      setSourceOpened(false);
+      await load();
+    } catch (err: any) {
+      const message = err?.response?.data?.message;
+      notifications.show({ title: 'Could not register source', message: Array.isArray(message) ? message.join(', ') : message || 'Check the source details.', color: 'red' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const review = async (tab: TabKey, row: RecordRow, status: 'approved' | 'rejected') => {
     const endpoints: Record<TabKey, string> = {
       entities: 'entities', profiles: 'country-profiles', areas: 'administrative-area-profiles',
@@ -333,6 +397,61 @@ export function PlatformGkMasterDataPage() {
           <Group justify="flex-end" mt="md">
             <Button variant="default" onClick={() => setOpened(false)}>Cancel</Button>
             <Button loading={saving} onClick={() => void save()}>Save as pending</Button>
+          </Group>
+        </Stack>
+      </Modal>
+
+      <Modal opened={entityOpened} onClose={() => setEntityOpened(false)} title="Create canonical GK entity" size="lg" centered>
+        <Stack gap="sm">
+          <Group grow>
+            <TextInput label="Entity code" placeholder="COUNTRY-NPL" value={entityForm.entityCode} onChange={(e) => setEntityForm((v) => ({ ...v, entityCode: e.currentTarget.value }))} required />
+            <TextInput label="Stable slug" placeholder="nepal" value={entityForm.slug} onChange={(e) => setEntityForm((v) => ({ ...v, slug: e.currentTarget.value }))} required />
+          </Group>
+          <Group grow>
+            <Select label="Entity type" searchable data={['CONTINENT', 'COUNTRY', 'TERRITORY', 'ADMINISTRATIVE_AREA', 'CITY', 'LANGUAGE', 'CURRENCY', 'ORGANIZATION', 'RIVER', 'LAKE', 'MOUNTAIN', 'DESERT', 'ISLAND', 'OCEAN', 'SEA', 'WATERFALL', 'GLACIER', 'NATIONAL_PARK', 'TEMPLE', 'HERITAGE_SITE', 'COMMUNITY', 'PERSON', 'HISTORICAL_EVENT', 'SCIENTIFIC_ENTITY', 'PLANET', 'STAR', 'GALAXY', 'MOON', 'SPACE_MISSION', 'SPECIES', 'FOOD', 'SONG', 'NATIONAL_SYMBOL', 'SPORT', 'TEAM', 'TOURNAMENT', 'AWARD', 'INVENTION', 'OTHER'].map((v) => ({ value: v, label: v.replace(/_/g, ' ') }))} value={entityForm.entityType} onChange={(v) => setEntityForm((x) => ({ ...x, entityType: v || 'OTHER' }))} />
+            <Select label="Knowledge scope" data={['NEPAL', 'WORLD', 'IQ']} value={entityForm.knowledgeScope} onChange={(v) => setEntityForm((x) => ({ ...x, knowledgeScope: v || 'WORLD' }))} />
+          </Group>
+          <TextInput label="Primary name" value={entityForm.primary} onChange={(e) => setEntityForm((v) => ({ ...v, primary: e.currentTarget.value }))} required />
+          <Group grow>
+            <TextInput label="English name" value={entityForm.english} onChange={(e) => setEntityForm((v) => ({ ...v, english: e.currentTarget.value }))} />
+            <TextInput label="Nepali name" value={entityForm.nepali} onChange={(e) => setEntityForm((v) => ({ ...v, nepali: e.currentTarget.value }))} />
+          </Group>
+          <TextInput label="Aliases" description="Comma-separated alternative names" value={entityForm.aliases} onChange={(e) => setEntityForm((v) => ({ ...v, aliases: e.currentTarget.value }))} />
+          <Textarea label="Description" value={entityForm.description} onChange={(e) => setEntityForm((v) => ({ ...v, description: e.currentTarget.value }))} />
+          <MultiSelect label="Source references" searchable data={sourceOptions} value={entityForm.sourceIds} onChange={(v) => setEntityForm((x) => ({ ...x, sourceIds: v }))} required />
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setEntityOpened(false)}>Cancel</Button>
+            <Button loading={saving} onClick={() => void saveEntity()}>Create pending entity</Button>
+          </Group>
+        </Stack>
+      </Modal>
+
+      <Modal opened={sourceOpened} onClose={() => setSourceOpened(false)} title="Register a GK source" size="lg" centered>
+        <Stack gap="sm">
+          <Group grow>
+            <TextInput label="Source code" placeholder="NSO-CENSUS-2021" value={sourceForm.sourceCode} onChange={(e) => setSourceForm((v) => ({ ...v, sourceCode: e.currentTarget.value }))} required />
+            <Select label="Source type" data={['GOVERNMENT_PUBLICATION', 'OFFICIAL_ORGANIZATION', 'CENSUS', 'SCIENTIFIC_PAPER', 'RESEARCH_INSTITUTION', 'EDUCATIONAL_PUBLICATION', 'HISTORICAL_ARCHIVE', 'REFERENCE_PUBLICATION', 'OTHER'].map((v) => ({ value: v, label: v.replace(/_/g, ' ') }))} value={sourceForm.sourceType} onChange={(v) => setSourceForm((x) => ({ ...x, sourceType: v || 'OTHER' }))} />
+          </Group>
+          <TextInput label="Source title" value={sourceForm.title} onChange={(e) => setSourceForm((v) => ({ ...v, title: e.currentTarget.value }))} required />
+          <Group grow>
+            <TextInput label="Publisher / institution" value={sourceForm.publisher} onChange={(e) => setSourceForm((v) => ({ ...v, publisher: e.currentTarget.value }))} required />
+            <TextInput label="Publication date" type="date" value={sourceForm.publicationDate} onChange={(e) => setSourceForm((v) => ({ ...v, publicationDate: e.currentTarget.value }))} />
+          </Group>
+          <TextInput label="HTTPS or HTTP source URL" value={sourceForm.url} onChange={(e) => setSourceForm((v) => ({ ...v, url: e.currentTarget.value }))} required />
+          <Group grow>
+            <Select label="Language" data={[{ value: 'en', label: 'English' }, { value: 'ne', label: 'Nepali' }, { value: 'other', label: 'Other' }]} value={sourceForm.language} onChange={(v) => setSourceForm((x) => ({ ...x, language: v || 'en' }))} />
+            <Select label="Reliability" data={['PRIMARY', 'SECONDARY', 'TERTIARY']} value={sourceForm.reliabilityLevel} onChange={(v) => setSourceForm((x) => ({ ...x, reliabilityLevel: v || 'SECONDARY' }))} />
+          </Group>
+          <Text fw={600} size="sm">Precise locator (optional)</Text>
+          <Group grow>
+            <TextInput label="Page" value={sourceForm.page} onChange={(e) => setSourceForm((v) => ({ ...v, page: e.currentTarget.value }))} />
+            <TextInput label="Table" value={sourceForm.table} onChange={(e) => setSourceForm((v) => ({ ...v, table: e.currentTarget.value }))} />
+          </Group>
+          <TextInput label="Section" value={sourceForm.section} onChange={(e) => setSourceForm((v) => ({ ...v, section: e.currentTarget.value }))} />
+          <Textarea label="Detail / locator note" value={sourceForm.detail} onChange={(e) => setSourceForm((v) => ({ ...v, detail: e.currentTarget.value }))} />
+          <Group justify="flex-end">
+            <Button variant="default" onClick={() => setSourceOpened(false)}>Cancel</Button>
+            <Button loading={saving} onClick={() => void saveSource()}>Register source</Button>
           </Group>
         </Stack>
       </Modal>
