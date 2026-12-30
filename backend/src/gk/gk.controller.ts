@@ -23,7 +23,7 @@ import { GkCommunityDataService } from './gk-community-data.service.js';
 import { CreateGkCommunityProfileDto, QueryGkCommunityProfilesDto } from './dto/gk-community-profile.dto.js';
 import { CreateGkCountryProfileDto, CreateGkCountryLanguageRelationDto, CreateGkCountryCurrencyRelationDto, CreateGkOrganizationMembershipDto, CreateGkAdministrativeAreaProfileDto } from './dto/gk-country-data.dto.js';
 import { GkNotesService } from './gk-notes.service.js';
-import { CreateGkNoteDto, QueryGkNotesDto, ReviewGkNoteDto } from './dto/gk-note.dto.js';
+import { CreateGkNoteDto, QueryGkNotesDto, ReviewGkNoteDto, UpdateGkNoteDto } from './dto/gk-note.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -49,6 +49,12 @@ export class GkController {
   @Roles(UserRole.PLATFORM_ADMIN)
   createNote(@Body() dto: CreateGkNoteDto, @CurrentUser('userId') userId: string) {
     return this.notes.create(dto, userId);
+  }
+
+  @Patch('notes/:id')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  updateNote(@Param('id') id: string, @Body() dto: UpdateGkNoteDto) {
+    return this.notes.update(id, dto);
   }
 
   @Patch('notes/:id/review')
