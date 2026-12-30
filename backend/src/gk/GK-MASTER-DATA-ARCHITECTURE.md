@@ -47,6 +47,16 @@ Connects canonical entities using typed relationships such as `PART_OF`, `LOCATE
 - Each generated option is grounded in a canonical entity from the same comparison snapshot. Tied rank/value rows are excluded as answer targets so a single-answer MCQ cannot have multiple correct entities; they may still be used as distractors. Deterministic generation keys prevent duplicate questions for the same snapshot/template/category/entity combination. The job retains all ranked knowledge-record IDs as provenance; questions are created as `pending + needs_review` and are never auto-published.
 - Generation revalidates snapshot publication, entity lifecycle/publication, source traceability, fact verification, metric compatibility and fact validity at the snapshot reference date. Requests are capped to the number of usable ranked entities; at least four are required for four-option MCQs.
 
+## Country and organization data
+
+- `gk_country_profiles` stores stable country identifiers and operational metadata: ISO 3166 alpha-2/alpha-3/numeric codes, calling codes, internet domains, time zones, driving side, week start, date/postal formats and emergency numbers.
+- `gk_country_language_relations` records language recognition (official, national, working, recognized, minority or sign language), national/provincial/regional/local scope, optional administrative-area reference and historical validity dates.
+- `gk_country_currency_relations` records official, legal-tender, accounting, parallel and former currency use with validity dates.
+- `gk_organization_memberships` records country membership in organizations, including associate membership, observer, suspended and withdrawn states with validity dates.
+- Language, currency and membership history is represented as separate records, not overwritten fields on the country. All four collections retain source IDs and a pending/unverified review lifecycle.
+
+Platform Admin creates and reviews these records. School readers receive only verified and published records. Review revalidates the referenced country/language/currency/organization entities and requires active traceable sources.
+
 ## Knowledge record extensions
 
 Existing knowledge records now support:
@@ -81,6 +91,10 @@ The original typed attributes and embedded sources remain supported for backward
 - `GET /api/gk/question-templates` and `POST /api/gk/question-templates`: browse and create Platform Admin question templates.
 - `POST /api/gk/questions/generate-from-comparison`: create pending MCQs from an approved comparison snapshot, assigning the selected global category and optional subcategory/topic.
 - `GET /api/gk/question-generation-jobs`: inspect Platform Admin generation history.
+- `GET/POST /api/gk/country-profiles` and `PATCH /api/gk/country-profiles/:id/review`: stable country profile data.
+- `GET/POST /api/gk/country-language-relations` and `PATCH /api/gk/country-language-relations/:id/review`: source-backed historical language status.
+- `GET/POST /api/gk/country-currency-relations` and `PATCH /api/gk/country-currency-relations/:id/review`: source-backed currency history.
+- `GET/POST /api/gk/organization-memberships` and `PATCH /api/gk/organization-memberships/:id/review`: source-backed membership history.
 
 ## Next architecture stages
 
