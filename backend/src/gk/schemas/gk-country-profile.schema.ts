@@ -13,13 +13,13 @@ export const GkCountryEmergencyNumbersSchema = SchemaFactory.createForClass(GkCo
 
 @Schema({ timestamps: true, collection: 'gk_country_profiles' })
 export class GkCountryProfile {
-  @Prop({ type: Types.ObjectId, ref: 'GkEntity', required: true, unique: true, index: true })
+  @Prop({ type: Types.ObjectId, ref: 'GkEntity', required: true, unique: true })
   countryEntityId: Types.ObjectId;
 
-  @Prop({ trim: true, uppercase: true, minlength: 2, maxlength: 2, sparse: true, unique: true })
+  @Prop({ trim: true, uppercase: true, minlength: 2, maxlength: 2 })
   iso3166Alpha2?: string;
 
-  @Prop({ trim: true, uppercase: true, minlength: 3, maxlength: 3, sparse: true, unique: true })
+  @Prop({ trim: true, uppercase: true, minlength: 3, maxlength: 3 })
   iso3166Alpha3?: string;
 
   // Keep numeric ISO codes as strings so leading zeroes are preserved.
