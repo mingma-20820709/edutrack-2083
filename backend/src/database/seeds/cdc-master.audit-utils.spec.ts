@@ -103,6 +103,21 @@ describe('CDC master audit utilities', () => {
       expect(result.blockedReasons).toContain('structural or reference validation errors exist');
     });
 
+
+    it('blocks import readiness when source provenance is incomplete', () => {
+      const result = getImportReadiness({
+        datasetStatus: 'verified',
+        recordVerificationStatus: { verified: 4 },
+        sourceRecordsHaveCodes: true,
+        hasValidationErrors: false,
+        hasSourceProvenanceErrors: true,
+      });
+      expect(result.importerEligible).toBe(false);
+      expect(result.blockedReasons).toContain(
+        'one or more source records are missing from the verified source register',
+      );
+    });
+
     it('does not treat an empty dataset as importable', () => {
       expect(
         getImportReadiness({
