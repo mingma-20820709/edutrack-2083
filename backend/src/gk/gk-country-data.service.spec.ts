@@ -16,6 +16,7 @@ describe('GkCountryDataService', () => {
   const languageModel: any = makeModel();
   const currencyModel: any = makeModel();
   const membershipModel: any = makeModel();
+  const administrativeAreaModel: any = makeModel();
   let service: GkCountryDataService;
 
   const selectLean = (value: any) => ({
@@ -25,8 +26,39 @@ describe('GkCountryDataService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     service = new GkCountryDataService(
-      entityModel, sourceModel, profileModel, languageModel, currencyModel, membershipModel,
+      entityModel, sourceModel, profileModel, languageModel, currencyModel, membershipModel, administrativeAreaModel,
     );
+  });
+
+  it('creates a pending hierarchical administrative area profile with canonical entity references', async () => {
+    const areaId = new Types.ObjectId();
+    const countryId = new Types.ObjectId();
+    const userId = new Types.ObjectId();
+    entityModel.findOne
+      .mockReturnValueOnce(selectLean({ _id: areaId }))
+      .mockReturnValueOnce(selectLean({ _id: countryId }));
+
+    const profile = await service.createAdministrativeAreaProfile({
+      administrativeAreaEntityId: String(areaId),
+      countryEntityId: String(countryId),
+      administrativeLevel: 'PROVINCE',
+      officialCode: 'NP-P1',
+    }, String(userId));
+
+    expect(administrativeAreaModel).toHaveBeenCalledWith(expect.objectContaining({
+      administrativeAreaEntityId: areaId, countryEntityId: countryId,
+      administrativeLevel: 'PROVINCE', verificationStatus: 'unverified',
+      publicationStatus: 'pending', createdBy: userId,
+    }));
+    expect(profile.publicationStatus).toBe('pending');
+  });
+
+  it('enforces valid parent levels in the administrative hierarchy', () => {
+    const validate = (service as any).assertAdministrativeHierarchy.bind(service);
+    expect(() => validate('DISTRICT', 'PROVINCE')).not.toThrow();
+    expect(() => validate('RURAL_MUNICIPALITY', 'DISTRICT')).not.toThrow();
+    expect(() => validate('WARD', 'MUNICIPALITY')).not.toThrow();
+    expect(() => validate('DISTRICT', 'MUNICIPALITY')).toThrow(/must be nested under/);
   });
 
   it('creates a pending country profile only against an active country entity', async () => {
