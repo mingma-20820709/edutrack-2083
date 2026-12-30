@@ -67,6 +67,29 @@ describe('GkMasterDataService', () => {
     expect(() => validate('HAS_CAPITAL', 'CITY', 'COUNTRY')).toThrow(/requires COUNTRY → CITY/);
   });
 
+  it('does not publish a relationship after either referenced entity becomes unpublished', async () => {
+    const sourceId = new Types.ObjectId();
+    const relationship: any = {
+      fromEntityId: new Types.ObjectId(),
+      toEntityId: new Types.ObjectId(),
+      relationshipType: 'HAS_CAPITAL',
+      sourceIds: [sourceId],
+      save: vi.fn(),
+    };
+    relationshipModel.findById.mockResolvedValue(relationship);
+    sourceModel.find.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue([{ _id: sourceId }]) }),
+    });
+    entityModel.findOne.mockReturnValue({
+      select: vi.fn().mockReturnValue({ lean: vi.fn().mockResolvedValue(null) }),
+    });
+
+    await expect(service.reviewRelationship(
+      String(new Types.ObjectId()), { status: 'approved' }, String(new Types.ObjectId()),
+    )).rejects.toThrow(/Both relationship entities must still be published and verified/);
+    expect(relationship.save).not.toHaveBeenCalled();
+  });
+
   it('does not approve entities without traceable source references', async () => {
     const entity: any = {
       sourceIds: [],
