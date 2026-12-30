@@ -18,6 +18,7 @@ type CurrencyRelation = { currencyEntityId: string; usageType: string; validFrom
 type AreaProfile = { administrativeAreaEntityId: string; administrativeLevel: string; parentAreaEntityId?: string; administrativeCenterEntityId?: string; officialCode?: string; shortCode?: string };
 type MembershipRelation = { organizationEntityId: string; membershipStatus: string; validFrom?: string; validUntil?: string };
 type EntityRelationship = { _id: string; fromEntityId: string; toEntityId: string; relationshipType: string; validFrom?: string; validUntil?: string };
+type GeographicProfile = { featureEntityId: string; featureType: string; measurements: Array<{ metric: string; value: number; unit: string; normalizedValue?: number; normalizedUnit?: string; measurementContext?: string }>; locationPoints?: Array<{ label: string; latitude: number; longitude: number }>; flowDirection?: string; elevationReference?: string };
 
 async function fetchAllPages<T>(url: string, params: Record<string, string | number> = {}) {
   const first = await api.get<{ items: T[]; pages: number }>(url, { params: { ...params, page: 1, limit: 100 } });
@@ -36,6 +37,7 @@ export function GkWorldDataPage() {
   const [organizations, setOrganizations] = useState<Entity[]>([]);
   const [symbolEntities, setSymbolEntities] = useState<Entity[]>([]);
   const [cities, setCities] = useState<Entity[]>([]);
+  const [geographicEntities, setGeographicEntities] = useState<Entity[]>([]);
   const [selectedCountryId, setSelectedCountryId] = useState('');
   const [profile, setProfile] = useState<CountryProfile | null>(null);
   const [languageRelations, setLanguageRelations] = useState<LanguageRelation[]>([]);
@@ -43,6 +45,7 @@ export function GkWorldDataPage() {
   const [areaProfiles, setAreaProfiles] = useState<AreaProfile[]>([]);
   const [membershipRelations, setMembershipRelations] = useState<MembershipRelation[]>([]);
   const [entityRelationships, setEntityRelationships] = useState<EntityRelationship[]>([]);
+  const [geographicProfiles, setGeographicProfiles] = useState<GeographicProfile[]>([]);
   const [search, setSearch] = useState('');
   const [loadingCountries, setLoadingCountries] = useState(true);
   const [loadingDetails, setLoadingDetails] = useState(false);
@@ -52,7 +55,8 @@ export function GkWorldDataPage() {
     setLoadingCountries(true);
     setError('');
     try {
-      const [countryList, languageList, currencyList, areaList, organizationList, symbolList, cityList] = await Promise.all([
+      const geographicTypes = ['RIVER', 'LAKE', 'MOUNTAIN', 'DESERT', 'ISLAND', 'OCEAN', 'SEA', 'WATERFALL', 'GLACIER', 'NATIONAL_PARK', 'TEMPLE', 'HERITAGE_SITE'];
+      const [countryList, languageList, currencyList, areaList, organizationList, symbolList, cityList, geographicList] = await Promise.all([
         fetchAllPages<Entity>('/gk/entities', { entityType: 'COUNTRY' }),
         fetchAllPages<Entity>('/gk/entities', { entityType: 'LANGUAGE' }),
         fetchAllPages<Entity>('/gk/entities', { entityType: 'CURRENCY' }),
@@ -60,6 +64,7 @@ export function GkWorldDataPage() {
         fetchAllPages<Entity>('/gk/entities', { entityType: 'ORGANIZATION' }),
         Promise.all(['NATIONAL_SYMBOL', 'SONG', 'SPECIES', 'SPORT', 'FOOD', 'HISTORICAL_EVENT'].map((entityType) => fetchAllPages<Entity>('/gk/entities', { entityType }))).then((lists) => lists.flat()),
         fetchAllPages<Entity>('/gk/entities', { entityType: 'CITY' }),
+        Promise.all(geographicTypes.map((entityType) => fetchAllPages<Entity>('/gk/entities', { entityType }))).then((lists) => lists.flat()),
       ]);
       setCountries(countryList);
       setLanguages(languageList);
@@ -68,6 +73,7 @@ export function GkWorldDataPage() {
       setOrganizations(organizationList);
       setSymbolEntities(symbolList);
       setCities(cityList);
+      setGeographicEntities(geographicList);
       if (countryList.length) setSelectedCountryId((current) => current || countryList[0]._id);
     } catch {
       setError('Global GK reference data is currently unavailable.');
@@ -86,17 +92,19 @@ export function GkWorldDataPage() {
       setAreaProfiles([]);
       setMembershipRelations([]);
       setEntityRelationships([]);
+      setGeographicProfiles([]);
       return;
     }
     setLoadingDetails(true);
     try {
-      const [profileResponse, languageResponse, currencyResponse, areaResponse, membershipResponse, relationshipResponse] = await Promise.all([
+      const [profileResponse, languageResponse, currencyResponse, areaResponse, membershipResponse, relationshipResponse, geographicResponse] = await Promise.all([
         api.get<CountryProfile[]>('/gk/country-profiles', { params: { countryEntityId: selectedCountryId } }),
         api.get<LanguageRelation[]>('/gk/country-language-relations', { params: { countryEntityId: selectedCountryId } }),
         api.get<CurrencyRelation[]>('/gk/country-currency-relations', { params: { countryEntityId: selectedCountryId } }),
         api.get<AreaProfile[]>('/gk/administrative-area-profiles', { params: { countryEntityId: selectedCountryId } }),
         api.get<MembershipRelation[]>('/gk/organization-memberships', { params: { memberEntityId: selectedCountryId } }),
         fetchAllPages<EntityRelationship>('/gk/entity-relationships', { fromEntityId: selectedCountryId }),
+        api.get<GeographicProfile[]>('/gk/geographic-profiles', { params: { countryEntityId: selectedCountryId } }),
       ]);
       setProfile(profileResponse.data[0] || null);
       setLanguageRelations(languageResponse.data || []);
@@ -104,6 +112,7 @@ export function GkWorldDataPage() {
       setAreaProfiles(areaResponse.data || []);
       setMembershipRelations(membershipResponse.data || []);
       setEntityRelationships(relationshipResponse);
+      setGeographicProfiles(geographicResponse.data || []);
     } catch {
       setError('Could not load published country details. Please refresh and try again.');
     } finally {
@@ -115,7 +124,7 @@ export function GkWorldDataPage() {
 
   const entityName = (id?: string) => {
     if (!id) return '—';
-    const entity = [...countries, ...languages, ...currencies, ...areas, ...organizations, ...symbolEntities, ...cities].find((item) => item._id === id);
+    const entity = [...countries, ...languages, ...currencies, ...areas, ...organizations, ...symbolEntities, ...cities, ...geographicEntities].find((item) => item._id === id);
     return entity?.names.english || entity?.names.primary || id;
   };
   const selectedCountry = countries.find((item) => item._id === selectedCountryId);
@@ -164,6 +173,7 @@ export function GkWorldDataPage() {
               <Tabs.Tab value="currencies">Currencies ({currencyRelations.length})</Tabs.Tab>
               <Tabs.Tab value="organizations">Organizations ({membershipRelations.length})</Tabs.Tab>
               <Tabs.Tab value="symbols">National symbols ({entityRelationships.length})</Tabs.Tab>
+              <Tabs.Tab value="geography">Geographic features ({geographicProfiles.length})</Tabs.Tab>
             </Tabs.List>
 
             <Tabs.Panel value="overview">
@@ -274,6 +284,22 @@ export function GkWorldDataPage() {
                     <Table.Td>{[item.validFrom?.slice(0, 10), item.validUntil?.slice(0, 10)].filter(Boolean).join(' → ') || 'Current'}</Table.Td>
                   </Table.Tr>)}
                   {!entityRelationships.length && <Table.Tr><Table.Td colSpan={3}><Text c="dimmed" ta="center" py="lg">No published national symbols or country relationships.</Text></Table.Td></Table.Tr>}
+                </Table.Tbody>
+              </Table></Table.ScrollContainer>
+            </Tabs.Panel>
+
+            <Tabs.Panel value="geography">
+              <Table.ScrollContainer minWidth={850}><Table striped highlightOnHover>
+                <Table.Thead><Table.Tr><Table.Th>Feature</Table.Th><Table.Th>Type</Table.Th><Table.Th>Measurements</Table.Th><Table.Th>Location points</Table.Th><Table.Th>Additional details</Table.Th></Table.Tr></Table.Thead>
+                <Table.Tbody>
+                  {geographicProfiles.map((item) => <Table.Tr key={item.featureEntityId}>
+                    <Table.Td>{entityName(item.featureEntityId)}</Table.Td>
+                    <Table.Td>{item.featureType.replaceAll('_', ' ')}</Table.Td>
+                    <Table.Td>{item.measurements?.map((measurement) => `${measurement.metric}: ${measurement.value} ${measurement.unit}`).join('; ') || '—'}</Table.Td>
+                    <Table.Td>{item.locationPoints?.map((point) => `${point.label} (${point.latitude}, ${point.longitude})`).join('; ') || '—'}</Table.Td>
+                    <Table.Td>{[item.flowDirection, item.elevationReference].filter(Boolean).join(' · ') || '—'}</Table.Td>
+                  </Table.Tr>)}
+                  {!geographicProfiles.length && <Table.Tr><Table.Td colSpan={5}><Text c="dimmed" ta="center" py="lg">No published geographic feature profiles.</Text></Table.Td></Table.Tr>}
                 </Table.Tbody>
               </Table></Table.ScrollContainer>
             </Tabs.Panel>
