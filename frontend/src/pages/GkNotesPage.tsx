@@ -13,6 +13,11 @@ type Note = {
 type Category = { _id: string; name: string; knowledgeScope?: string; parentId?: string | null };
 type Entity = { _id: string; entityType: string; names: { primary: string; english?: string } };
 type Fact = { _id: string; title: string; knowledgeScope: string };
+type Source = { _id: string; title: string; publisher?: string; sourceCode?: string };
+type GeographicProfile = { _id: string; featureEntityId: string | { _id: string }; featureType: string };
+type CommunityProfile = { _id: string; communityEntityId: string | { _id: string } };
+type ComparisonSnapshot = { _id: string; comparisonCode: string; scope: string; entityType: string; referenceDate: string };
+type Question = { _id: string; text: string; textNepali?: string; type: string; status: string };
 
 export function GkNotesPage() {
   const { user } = useAuth();
@@ -21,6 +26,11 @@ export function GkNotesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [entities, setEntities] = useState<Entity[]>([]);
   const [facts, setFacts] = useState<Fact[]>([]);
+  const [sources, setSources] = useState<Source[]>([]);
+  const [geographicProfiles, setGeographicProfiles] = useState<GeographicProfile[]>([]);
+  const [communityProfiles, setCommunityProfiles] = useState<CommunityProfile[]>([]);
+  const [comparisonSnapshots, setComparisonSnapshots] = useState<ComparisonSnapshot[]>([]);
+  const [questions, setQuestions] = useState<Question[]>([]);
   const [scope, setScope] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
@@ -32,21 +42,33 @@ export function GkNotesPage() {
     title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '',
     knowledgeScope: 'NEPAL' as 'NEPAL' | 'WORLD' | 'IQ',
     categoryIds: [] as string[], entityIds: [] as string[], knowledgeRecordIds: [] as string[],
+    sourceIds: [] as string[], geographicProfileIds: [] as string[], communityProfileIds: [] as string[],
+    comparisonSnapshotIds: [] as string[], questionIds: [] as string[],
   });
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [noteResponse, categoryResponse, entityResponse, factResponse] = await Promise.all([
+      const [noteResponse, categoryResponse, entityResponse, factResponse, sourceResponse, geographicResponse, communityResponse, comparisonResponse, questionResponse] = await Promise.all([
         api.get('/gk/notes', { params: { knowledgeScope: scope || undefined, search: search.trim() || undefined, page: 1, limit: 100 } }),
         api.get<Category[]>('/gk/categories'),
         api.get<{ items: Entity[] }>('/gk/entities', { params: { page: 1, limit: 100 } }),
         api.get<{ data: Fact[] }>('/gk/knowledge-records', { params: { page: 1, limit: 100, status: isPlatformAdmin ? undefined : 'approved' } }),
+        isPlatformAdmin ? api.get<{ items: Source[] }>('/gk/sources', { params: { page: 1, limit: 100 } }) : Promise.resolve({ data: { items: [] as Source[] } }),
+        api.get<GeographicProfile[]>('/gk/geographic-profiles'),
+        api.get<CommunityProfile[]>('/gk/community-profiles'),
+        api.get<{ items: ComparisonSnapshot[] }>('/gk/comparisons/snapshots', { params: { page: 1, limit: 100 } }),
+        api.get<{ data: Question[] }>('/gk/questions', { params: { knowledgeScope: scope || undefined, page: 1, limit: 100 } }),
       ]);
       setNotes(noteResponse.data.items || []);
       setCategories(categoryResponse.data || []);
       setEntities(entityResponse.data.items || []);
       setFacts(factResponse.data.data || []);
+      setSources(sourceResponse.data.items || []);
+      setGeographicProfiles(geographicResponse.data || []);
+      setCommunityProfiles(communityResponse.data || []);
+      setComparisonSnapshots(comparisonResponse.data.items || []);
+      setQuestions(questionResponse.data.data || []);
     } catch {
       notifications.show({ title: 'GK Notes could not be loaded', message: 'Check your access and the GK API.', color: 'red' });
     } finally {
@@ -65,6 +87,19 @@ export function GkNotesPage() {
   const factOptions = useMemo(() => facts
     .filter((item) => item.knowledgeScope === form.knowledgeScope)
     .map((item) => ({ value: item._id, label: item.title })), [facts, form.knowledgeScope]);
+  const sourceOptions = useMemo(() => sources.map((item) => ({ value: item._id, label: `${item.title}${item.publisher ? ` — ${item.publisher}` : ''}` })), [sources]);
+  const geographicOptions = useMemo(() => geographicProfiles.map((item) => {
+    const entityId = typeof item.featureEntityId === 'string' ? item.featureEntityId : item.featureEntityId?._id;
+    const entity = entities.find((candidate) => candidate._id === entityId);
+    return { value: item._id, label: `${entity?.names.english || entity?.names.primary || item.featureType} · ${item.featureType}` };
+  }), [geographicProfiles, entities]);
+  const communityOptions = useMemo(() => communityProfiles.map((item) => {
+    const entityId = typeof item.communityEntityId === 'string' ? item.communityEntityId : item.communityEntityId?._id;
+    const entity = entities.find((candidate) => candidate._id === entityId);
+    return { value: item._id, label: entity?.names.english || entity?.names.primary || 'Community profile' };
+  }), [communityProfiles, entities]);
+  const comparisonOptions = useMemo(() => comparisonSnapshots.map((item) => ({ value: item._id, label: `${item.comparisonCode} · ${item.scope} · ${new Date(item.referenceDate).toLocaleDateString()}` })), [comparisonSnapshots]);
+  const questionOptions = useMemo(() => questions.map((item) => ({ value: item._id, label: `${item.text.slice(0, 110)}${item.text.length > 110 ? '…' : ''} · ${item.type}` })), [questions]);
 
   const create = async () => {
     if (!form.title.trim() || !form.slug.trim() || !form.summary.trim()) {
@@ -86,7 +121,7 @@ export function GkNotesPage() {
       }
       setOpened(false);
       setEditingId(null);
-      setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [] });
+      setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [], sourceIds: [], geographicProfileIds: [], communityProfileIds: [], comparisonSnapshotIds: [], questionIds: [] });
       await load();
     } catch (error: any) {
       const message = error?.response?.data?.message;
@@ -140,7 +175,7 @@ export function GkNotesPage() {
         <Group>
           <Button variant="light" leftSection={<IconRefresh size={16} />} onClick={() => void load()} loading={loading}>Refresh</Button>
           {isPlatformAdmin && <Button variant="light" color="orange" onClick={() => void auditDependencies()} loading={auditing}>Audit linked data</Button>}
-          {isPlatformAdmin && <Button leftSection={<IconPlus size={16} />} onClick={() => { setEditingId(null); setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [] }); setOpened(true); }}>Create note</Button>}
+          {isPlatformAdmin && <Button leftSection={<IconPlus size={16} />} onClick={() => { setEditingId(null); setForm({ title: '', titleNepali: '', slug: '', summary: '', summaryNepali: '', knowledgeScope: 'NEPAL', categoryIds: [], entityIds: [], knowledgeRecordIds: [], sourceIds: [], geographicProfileIds: [], communityProfileIds: [], comparisonSnapshotIds: [], questionIds: [] }); setOpened(true); }}>Create note</Button>}
         </Group>
       </Group>
       <Group align="end">
@@ -171,6 +206,9 @@ export function GkNotesPage() {
                         summary: note.summary, summaryNepali: note.summaryNepali || '', knowledgeScope: note.knowledgeScope,
                         categoryIds: note.categoryIds || [], entityIds: note.entityIds || [],
                         knowledgeRecordIds: note.knowledgeRecordIds || [],
+                        sourceIds: (note as any).sourceIds || [], geographicProfileIds: (note as any).geographicProfileIds || [],
+                        communityProfileIds: (note as any).communityProfileIds || [], comparisonSnapshotIds: (note as any).comparisonSnapshotIds || [],
+                        questionIds: (note as any).questionIds || [],
                       });
                       setOpened(true);
                     }}>Edit</Button>
@@ -198,6 +236,11 @@ export function GkNotesPage() {
           <MultiSelect label="Taxonomy categories" searchable data={categoryOptions} value={form.categoryIds} onChange={(value) => setForm((current) => ({ ...current, categoryIds: value }))} />
           <MultiSelect label="Canonical entities" searchable data={entityOptions} value={form.entityIds} onChange={(value) => setForm((current) => ({ ...current, entityIds: value }))} />
           <MultiSelect label="Knowledge records / facts" searchable data={factOptions} value={form.knowledgeRecordIds} onChange={(value) => setForm((current) => ({ ...current, knowledgeRecordIds: value }))} />
+          <MultiSelect label="Source registry records" searchable data={sourceOptions} value={form.sourceIds} onChange={(value) => setForm((current) => ({ ...current, sourceIds: value }))} />
+          <MultiSelect label="Geographic profiles" searchable data={geographicOptions} value={form.geographicProfileIds} onChange={(value) => setForm((current) => ({ ...current, geographicProfileIds: value }))} />
+          <MultiSelect label="Community profiles" searchable data={communityOptions} value={form.communityProfileIds} onChange={(value) => setForm((current) => ({ ...current, communityProfileIds: value }))} />
+          <MultiSelect label="Comparison snapshots" searchable data={comparisonOptions} value={form.comparisonSnapshotIds} onChange={(value) => setForm((current) => ({ ...current, comparisonSnapshotIds: value }))} />
+          <MultiSelect label="GK questions" searchable data={questionOptions} value={form.questionIds} onChange={(value) => setForm((current) => ({ ...current, questionIds: value }))} />
           <Text size="xs" c="dimmed">Notes are saved as drafts. Publishing rechecks the linked facts and sources.</Text>
           <Group justify="end">
             <Button variant="default" onClick={() => { setOpened(false); setEditingId(null); }}>Cancel</Button>
