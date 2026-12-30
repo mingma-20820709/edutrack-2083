@@ -24,6 +24,9 @@ export class GkQuestionOption {
   @Prop({ type: Types.ObjectId, ref: 'GkKnowledgeRecord' })
   knowledgeRecordId?: Types.ObjectId;
 
+  @Prop({ type: Types.ObjectId, ref: 'GkGeographicProfile' })
+  geographicProfileId?: Types.ObjectId;
+
   @Prop({ default: false })
   isCorrect: boolean;
 }
@@ -55,6 +58,9 @@ export class GkQuestion {
   // Canonical fact records used to author this question; retained for audit and provenance.
   @Prop({ type: [{ type: Types.ObjectId, ref: 'GkKnowledgeRecord' }], default: [] })
   knowledgeRecordIds: Types.ObjectId[];
+
+  @Prop({ type: [{ type: Types.ObjectId, ref: 'GkGeographicProfile' }], default: [] })
+  geographicProfileIds: Types.ObjectId[];
 
   @Prop({ required: true, trim: true, maxlength: 1000 })
   correctAnswer: string;
