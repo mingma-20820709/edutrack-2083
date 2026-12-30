@@ -11,7 +11,7 @@ type TabKey = 'definitions' | 'snapshots' | 'templates' | 'jobs';
 type Entity = { _id: string; entityType: string; names: { primary: string; english?: string } };
 type Category = { _id: string; name: string; parentId?: string | null; knowledgeScope?: string };
 type Definition = { _id: string; comparisonCode: string; name: string; comparisonFamily: string; metric: string; direction: string; applicableEntityTypes: string[]; allowedScopes: string[]; knowledgeScopes: string[]; minimumComparableEntities: number };
-type Snapshot = { _id: string; comparisonCode: string; scope: string; scopeEntityId?: string; entityType: string; metric: string; direction: string; referenceDate: string; rankedEntities: Array<{ entityId: string; rank: number; measuredValue: number; unit: string }>; verificationStatus: string; publicationStatus: string };
+type Snapshot = { _id: string; comparisonCode: string; scope: string; scopeEntityId?: string; entityType: string; metric: string; direction: string; referenceDate: string; rankedEntities: Array<{ entityId: string; rank: number; measuredValue: number; unit: string; normalizedValue?: number; normalizedUnit?: string; knowledgeRecordIds?: string[] }>; verificationStatus: string; publicationStatus: string };
 type Template = { _id: string; templateCode: string; name: string; knowledgeScopes: string[]; questionPattern: { english: string; nepali?: string }; allowedDifficulties: string[]; applicableEntityTypes: string[] };
 type Job = { _id: string; jobCode: string; status: string; requestedCount: number; generatedCount: number; rejectedCount: number; comparisonCodes: string[]; createdAt?: string; warnings?: string[] };
 
@@ -44,6 +44,7 @@ export function PlatformGkComparisonsPage() {
   const [templateOpened, setTemplateOpened] = useState(false);
   const [generationOpened, setGenerationOpened] = useState(false);
   const [selectedSnapshot, setSelectedSnapshot] = useState<Snapshot | null>(null);
+  const [snapshotDetailOpened, setSnapshotDetailOpened] = useState(false);
 
   const [definitionForm, setDefinitionForm] = useState({
     comparisonCode: '', name: '', nameNepali: '', comparisonFamily: 'SIZE', metric: 'AREA',
@@ -196,6 +197,24 @@ export function PlatformGkComparisonsPage() {
     }
   };
 
+  const entityName = (id: string) => {
+    const entity = Object.values(entities).flat().find((item) => item._id === id);
+    return entity?.names.english || entity?.names.primary || id;
+  };
+
+  const openSnapshotDetail = async (snapshot: Snapshot) => {
+    setSelectedSnapshot(snapshot);
+    if (!entities[snapshot.entityType]) {
+      try {
+        const entityList = await fetchAllPages<Entity>('/gk/entities', { entityType: snapshot.entityType });
+        setEntities((current) => ({ ...current, [snapshot.entityType]: entityList }));
+      } catch {
+        notifications.show({ title: 'Could not load ranked entities', message: 'The ranking is available, but entity names could not be loaded.', color: 'yellow' });
+      }
+    }
+    setSnapshotDetailOpened(true);
+  };
+
   const openGenerate = (snapshot: Snapshot) => {
     setSelectedSnapshot(snapshot);
     const definition = definitions.find((item) => item.comparisonCode === snapshot.comparisonCode);
@@ -235,6 +254,7 @@ export function PlatformGkComparisonsPage() {
           {tab === 'snapshots' && <Card withBorder radius="lg"><Group justify="space-between" p="md"><div><Text fw={700}>Ranking snapshots</Text><Text size="xs" c="dimmed">Calculations use only published entities and verified source facts.</Text></div><Button leftSection={<IconPlus size={16} />} onClick={() => setSnapshotOpened(true)}>Calculate snapshot</Button></Group>
             <Table.ScrollContainer minWidth={1050}><Table striped highlightOnHover><Table.Thead><Table.Tr><Table.Th>Comparison</Table.Th><Table.Th>Scope</Table.Th><Table.Th>Metric</Table.Th><Table.Th>Reference date</Table.Th><Table.Th>Ranked rows</Table.Th><Table.Th>Review</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead><Table.Tbody>
               {snapshots.map((item) => <Table.Tr key={item._id}><Table.Td><Text fw={600}>{item.comparisonCode}</Text><Text size="xs" c="dimmed">{item.entityType}</Text></Table.Td><Table.Td>{item.scope}</Table.Td><Table.Td>{item.metric} · {item.direction}</Table.Td><Table.Td>{item.referenceDate?.slice(0, 10)}</Table.Td><Table.Td>{item.rankedEntities?.length || 0}</Table.Td><Table.Td>{statusBadge(item.publicationStatus)}</Table.Td><Table.Td><Group gap={5} wrap="nowrap">
+                {<Button size="compact-xs" variant="default" onClick={() => void openSnapshotDetail(item)}>View ranking</Button>}
                 {item.publicationStatus !== 'published' && <><Button size="compact-xs" color="teal" variant="light" leftSection={<IconCheck size={12} />} onClick={() => void reviewSnapshot(item, 'approved')}>Approve</Button><Button size="compact-xs" color="red" variant="subtle" leftSection={<IconX size={12} />} onClick={() => void reviewSnapshot(item, 'rejected')}>Reject</Button></>}
                 {item.publicationStatus === 'published' && <Button size="compact-xs" leftSection={<IconSparkles size={12} />} onClick={() => openGenerate(item)}>Generate</Button>}
               </Group></Table.Td></Table.Tr>)}
@@ -252,6 +272,23 @@ export function PlatformGkComparisonsPage() {
             </Table.Tbody></Table></Table.ScrollContainer></Card>}
         </>}
       </Tabs>
+
+      <Modal opened={snapshotDetailOpened} onClose={() => setSnapshotDetailOpened(false)} title={`Ranking details · ${selectedSnapshot?.comparisonCode || ''}`} size="xl" centered>
+        {selectedSnapshot && <Stack gap="sm">
+          <Text size="sm" c="dimmed">{selectedSnapshot.scope} · {selectedSnapshot.metric} · {selectedSnapshot.direction} · {selectedSnapshot.referenceDate?.slice(0, 10)}</Text>
+          <Table.ScrollContainer minWidth={650}><Table striped highlightOnHover>
+            <Table.Thead><Table.Tr><Table.Th>Rank</Table.Th><Table.Th>Entity</Table.Th><Table.Th>Measured value</Table.Th><Table.Th>Normalized value</Table.Th><Table.Th>Fact records</Table.Th></Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {selectedSnapshot.rankedEntities.map((item, index) => <Table.Tr key={`${item.entityId}-${index}`}>
+                <Table.Td>{item.rank}</Table.Td><Table.Td>{entityName(item.entityId)}</Table.Td>
+                <Table.Td>{item.measuredValue} {item.unit}</Table.Td>
+                <Table.Td>{item.normalizedValue ?? '—'} {item.normalizedUnit || ''}</Table.Td>
+                <Table.Td>{item.knowledgeRecordIds?.length || 0}</Table.Td>
+              </Table.Tr>)}
+            </Table.Tbody>
+          </Table></Table.ScrollContainer>
+        </Stack>}
+      </Modal>
 
       <Modal opened={definitionOpened} onClose={() => setDefinitionOpened(false)} title="Create comparison definition" size="lg" centered>
         <Stack gap="sm">
