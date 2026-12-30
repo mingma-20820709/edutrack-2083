@@ -62,7 +62,12 @@ export class GkQuestionGenerationService {
     if (recordIds.length !== ranked.reduce((sum: number, item: any) => sum + (item.knowledgeRecordIds || []).length, 0)) {
       throw new BadRequestException('Comparison snapshot contains duplicate source fact references');
     }
-    const now = new Date();
+    if (ranked.some((item: any) => !item.knowledgeRecordIds?.length)) {
+      throw new BadRequestException('Every ranked entity must reference at least one source knowledge record');
+    }
+    if (!/\\{(?:rank|value)\\}/.test(template.questionPattern.english)) {
+      throw new BadRequestException('The English question pattern must include a {rank} or {value} placeholder to distinguish generated questions');
+    }
     const records = await this.knowledgeModel.find({
       _id: { $in: recordIds }, scope: 'global', status: 'approved', verificationStatus: 'verified',
       'measurement.metric': snapshot.metric,
