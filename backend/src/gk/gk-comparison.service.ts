@@ -143,7 +143,7 @@ export class GkComparisonService {
       return definition.direction === 'DESCENDING' ? bv - av : av - bv;
     });
 
-    const rankedEntities: Array<Record<string, unknown>> = [];
+    const rankedEntities: any[] = [];
     for (let index = 0; index < ordered.length; index += 1) {
       const record: any = ordered[index];
       const measurement = record.measurement;
