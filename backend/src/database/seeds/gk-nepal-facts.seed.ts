@@ -110,7 +110,11 @@ function parseMode(): '--dry-run' | '--apply' {
 }
 
 function normalize(value: string): string {
-  return value.normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+  return value.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+}
+
+if (normalize('  A\t B\nC  ') !== 'a b c') {
+  throw new Error('Fact identity normalization failed its whitespace self-check.');
 }
 
 function validateFactBatch() {
