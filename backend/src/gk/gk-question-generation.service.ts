@@ -275,7 +275,7 @@ export class GkQuestionGenerationService {
           const swap = Math.floor(Math.random() * (optionIndex + 1));
           [options[optionIndex], options[swap]] = [options[swap], options[optionIndex]];
         }
-        const firstSource = records.find((record: any) => String(record._id) === String(target.knowledgeRecordIds[0]))?.sources?.[0];
+        const firstSource = records.find((record: any) => String(record._id) === String(target.knowledgeRecordIds?.[0] || ''))?.sources?.[0];
         generated.push({
           scope: 'global', text: questionText,
           ...(questionTextNepali ? { textNepali: questionTextNepali } : {}),
