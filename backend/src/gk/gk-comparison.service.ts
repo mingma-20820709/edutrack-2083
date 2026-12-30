@@ -1,0 +1,223 @@
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
+import { GkEntity } from './schemas/gk-entity.schema.js';
+import { GkEntityRelationship } from './schemas/gk-entity-relationship.schema.js';
+import { GkKnowledgeRecord } from './schemas/gk-knowledge-record.schema.js';
+import { GkComparisonDefinition, GkComparisonSnapshot } from './schemas/gk-comparison.schema.js';
+import { CreateGkComparisonDefinitionDto, CalculateGkComparisonDto, QueryGkComparisonSnapshotsDto, ReviewGkComparisonSnapshotDto } from './dto/gk-comparison.dto.js';
+
+@Injectable()
+export class GkComparisonService {
+  constructor(
+    @InjectModel(GkComparisonDefinition.name) private readonly definitionModel: Model<GkComparisonDefinition>,
+    @InjectModel(GkComparisonSnapshot.name) private readonly snapshotModel: Model<GkComparisonSnapshot>,
+    @InjectModel(GkKnowledgeRecord.name) private readonly knowledgeModel: Model<GkKnowledgeRecord>,
+    @InjectModel(GkEntity.name) private readonly entityModel: Model<GkEntity>,
+    @InjectModel(GkEntityRelationship.name) private readonly relationshipModel: Model<GkEntityRelationship>,
+  ) {}
+
+  async listDefinitions() {
+    return this.definitionModel.find({ isActive: true }).sort({ comparisonFamily: 1, name: 1 }).lean();
+  }
+
+  async createDefinition(dto: CreateGkComparisonDefinitionDto, userId: string) {
+    if (dto.applicableEntityTypes.length !== 1) {
+      throw new BadRequestException('A comparison definition must compare one entity type at a time');
+    }
+    if (dto.minimumComparableEntities !== undefined && dto.minimumComparableEntities < 2) {
+      throw new BadRequestException('At least two comparable entities are required');
+    }
+    return new this.definitionModel({
+      ...dto,
+      comparisonCode: dto.comparisonCode.trim().toUpperCase(),
+      metric: dto.metric.trim().toUpperCase(),
+      knowledgeScopes: dto.knowledgeScopes?.length ? dto.knowledgeScopes : ['WORLD'],
+      allowedScopes: dto.allowedScopes?.length ? dto.allowedScopes : ['WORLD'],
+      createdBy: new Types.ObjectId(userId),
+      isActive: true,
+    }).save();
+  }
+
+  async calculateSnapshot(dto: CalculateGkComparisonDto) {
+    const definition = await this.definitionModel.findById(dto.comparisonDefinitionId).lean();
+    if (!definition || !definition.isActive) throw new NotFoundException('Active GK comparison definition not found');
+    if (!definition.allowedScopes.includes(dto.scope)) {
+      throw new BadRequestException('This comparison definition is not available for the requested scope');
+    }
+
+    const expectedScopeEntityType: Record<string, string> = {
+      CONTINENT: 'CONTINENT',
+      COUNTRY: 'COUNTRY',
+      ADMINISTRATIVE_AREA: 'ADMINISTRATIVE_AREA',
+      SOLAR_SYSTEM: 'STAR',
+    };
+    const expectedType = expectedScopeEntityType[dto.scope];
+    if (expectedType && !dto.scopeEntityId) {
+      throw new BadRequestException('The selected comparison scope requires a scope entity');
+    }
+    if (!expectedType && dto.scopeEntityId) {
+      throw new BadRequestException('A scope entity is not used for this comparison scope');
+    }
+
+    let scopeEntity: any;
+    if (dto.scopeEntityId) {
+      scopeEntity = await this.entityModel.findOne({
+        _id: new Types.ObjectId(dto.scopeEntityId),
+        entityType: expectedType,
+        lifecycleStatus: 'active',
+        verificationStatus: 'verified',
+        publicationStatus: 'published',
+      }).select('_id').lean();
+      if (!scopeEntity) throw new BadRequestException('The selected scope entity must be active, verified and published');
+    }
+
+    const entityFilter: Record<string, unknown> = {
+      entityType: definition.applicableEntityTypes[0],
+      lifecycleStatus: 'active',
+      verificationStatus: 'verified',
+      publicationStatus: 'published',
+    };
+    let eligibleEntityIds: Types.ObjectId[] = (await this.entityModel.find(entityFilter).select('_id').lean())
+      .map((entity: any) => entity._id as Types.ObjectId);
+
+    if (dto.scope === 'SOLAR_SYSTEM' && scopeEntity) {
+      const orbitalRelationships = await this.relationshipModel.find({
+        relationshipType: 'ORBITS',
+        toEntityId: scopeEntity._id,
+        verificationStatus: 'verified',
+        publicationStatus: 'published',
+      }).select('fromEntityId').lean();
+      const orbitingIds = new Set(orbitalRelationships.map((relationship: any) => String(relationship.fromEntityId)));
+      eligibleEntityIds = eligibleEntityIds.filter((id) => orbitingIds.has(String(id)));
+    }
+
+    const referenceDate = dto.referenceDate ? new Date(dto.referenceDate) : new Date();
+    const filter: Record<string, unknown> = {
+      scope: 'global',
+      knowledgeScope: { $in: definition.knowledgeScopes },
+      subjectEntityId: { $in: eligibleEntityIds },
+      'measurement.metric': definition.metric,
+      status: 'approved',
+      verificationStatus: 'verified',
+      sources: { $elemMatch: { $or: [{ url: { $regex: '^https?://' } }, { locator: { $exists: true, $ne: '' } }] } },
+      $and: [
+        { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: referenceDate } }] },
+        { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: referenceDate } }] },
+      ],
+    };
+
+    if (dto.scope === 'CONTINENT') filter['geographicScope.continentEntityId'] = scopeEntity._id;
+    if (dto.scope === 'COUNTRY') filter['geographicScope.countryEntityId'] = scopeEntity._id;
+    if (dto.scope === 'ADMINISTRATIVE_AREA') filter['geographicScope.administrativeAreaEntityId'] = scopeEntity._id;
+
+    const records = await this.knowledgeModel.find(filter)
+      .select('_id subjectEntityId measurement sources')
+      .lean();
+
+    const comparable = records.filter((record: any) =>
+      record.measurement && Number.isFinite(record.measurement.normalizedValue ?? record.measurement.value),
+    );
+    if (comparable.length < definition.minimumComparableEntities) {
+      throw new BadRequestException(
+        `Not enough verified comparable facts: need ${definition.minimumComparableEntities}, found ${comparable.length}`,
+      );
+    }
+
+    const effectiveUnits = new Set(comparable.map((record: any) =>
+      record.measurement.normalizedUnit || record.measurement.unit,
+    ));
+    if (effectiveUnits.size !== 1) {
+      throw new BadRequestException('Comparable measurements use incompatible units; normalize them to one unit before ranking');
+    }
+    if (definition.requireSameMeasurementContext) {
+      const contexts = new Set(comparable.map((record: any) => record.measurement.measurementContext || ''));
+      if (contexts.size !== 1) {
+        throw new BadRequestException('Comparable measurements have different or missing measurement contexts');
+      }
+    }
+
+    const ordered = [...comparable].sort((a: any, b: any) => {
+      const av = a.measurement.normalizedValue ?? a.measurement.value;
+      const bv = b.measurement.normalizedValue ?? b.measurement.value;
+      return definition.direction === 'DESCENDING' ? bv - av : av - bv;
+    });
+
+    const rankedEntities = ordered.map((record: any, index: number) => {
+      const measurement = record.measurement;
+      const value = measurement.normalizedValue ?? measurement.value;
+      const previous = index > 0 ? ordered[index - 1].measurement.normalizedValue ?? ordered[index - 1].measurement.value : undefined;
+      const previousRank = index > 0 ? (rankedEntitiesPlaceholder[index - 1]?.rank ?? index) : undefined;
+      const rank = index > 0 && value === previous ? previousRank! : index + 1;
+      return {
+        entityId: record.subjectEntityId,
+        measuredValue: measurement.value,
+        unit: measurement.unit,
+        normalizedValue: measurement.normalizedValue,
+        normalizedUnit: measurement.normalizedUnit,
+        rank,
+        sourceIds: [],
+        knowledgeRecordIds: [record._id],
+      };
+    });
+
+    const snapshot = new this.snapshotModel({
+      comparisonDefinitionId: definition._id,
+      comparisonCode: definition.comparisonCode,
+      scope: dto.scope,
+      ...(scopeEntity ? { scopeEntityId: scopeEntity._id } : {}),
+      entityType: definition.applicableEntityTypes[0],
+      metric: definition.metric,
+      direction: definition.direction,
+      rankedEntities,
+      referenceDate,
+      verificationStatus: 'unverified',
+      publicationStatus: 'pending',
+    });
+    return snapshot.save();
+  }
+
+  async listSnapshots(query: QueryGkComparisonSnapshotsDto, includeUnpublished = false) {
+    const filter: Record<string, unknown> = {};
+    if (query.comparisonCode) filter.comparisonCode = query.comparisonCode.trim().toUpperCase();
+    if (query.scope) filter.scope = query.scope;
+    if (query.entityType) filter.entityType = query.entityType;
+    if (!includeUnpublished) {
+      filter.verificationStatus = 'verified';
+      filter.publicationStatus = 'published';
+    }
+    const page = Math.max(1, Number(query.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(query.limit) || 20));
+    const [items, total] = await Promise.all([
+      this.snapshotModel.find(filter).sort({ referenceDate: -1, createdAt: -1 })
+        .skip((page - 1) * limit).limit(limit).lean(),
+      this.snapshotModel.countDocuments(filter),
+    ]);
+    return { items, page, limit, total, pages: Math.ceil(total / limit) };
+  }
+
+  async reviewSnapshot(id: string, dto: ReviewGkComparisonSnapshotDto, reviewerId: string) {
+    const snapshot = await this.snapshotModel.findById(id);
+    if (!snapshot) throw new NotFoundException('GK comparison snapshot not found');
+    if (dto.status === 'approved') {
+      if (!snapshot.rankedEntities?.length) throw new BadRequestException('An empty comparison snapshot cannot be published');
+      const recordIds = snapshot.rankedEntities.flatMap((item: any) => item.knowledgeRecordIds || []);
+      const verifiedRecords = await this.knowledgeModel.find({
+        _id: { $in: recordIds },
+        status: 'approved',
+        verificationStatus: 'verified',
+      }).select('_id').lean();
+      if (verifiedRecords.length !== recordIds.length) {
+        throw new BadRequestException('Every ranked result must still have an approved and verified source fact');
+      }
+      snapshot.verificationStatus = 'verified';
+      snapshot.publicationStatus = 'published';
+    } else {
+      snapshot.verificationStatus = 'needs_review';
+      snapshot.publicationStatus = 'rejected';
+    }
+    snapshot.reviewedBy = new Types.ObjectId(reviewerId);
+    snapshot.reviewedAt = new Date();
+    return snapshot.save();
+  }
+}
