@@ -15,6 +15,7 @@ import { GkComparisonService } from './gk-comparison.service.js';
 import { CalculateGkComparisonDto, CreateGkComparisonDefinitionDto, QueryGkComparisonSnapshotsDto, ReviewGkComparisonSnapshotDto } from './dto/gk-comparison.dto.js';
 import { GkQuestionGenerationService } from './gk-question-generation.service.js';
 import { GenerateQuestionsFromComparisonDto } from './dto/gk-question-generation.dto.js';
+import { CreateGkQuestionTemplateDto } from './dto/gk-question-template.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -106,6 +107,24 @@ export class GkController {
   @Roles(...gkReaderRoles)
   comparisonSnapshots(@Query() query: QueryGkComparisonSnapshotsDto, @CurrentUser('role') role: UserRole) {
     return this.comparisons.listSnapshots(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Get('question-templates')
+  @Roles(...gkReaderRoles)
+  questionTemplates(@Query('knowledgeScope') knowledgeScope?: string, @Query('entityType') entityType?: string) {
+    return this.questionGeneration.listTemplates(knowledgeScope, entityType);
+  }
+
+  @Post('question-templates')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createQuestionTemplate(@Body() dto: CreateGkQuestionTemplateDto, @CurrentUser('userId') userId: string) {
+    return this.questionGeneration.createTemplate(dto, userId);
+  }
+
+  @Get('question-generation-jobs')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  questionGenerationJobs(@Query('page') page = 1, @Query('limit') limit = 20) {
+    return this.questionGeneration.listJobs(Number(page), Number(limit));
   }
 
   @Post('questions/generate-from-comparison')
