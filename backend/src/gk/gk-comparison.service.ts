@@ -19,6 +19,7 @@ export class GkComparisonService {
     @InjectModel(GkEntityRelationship.name) private readonly relationshipModel: Model<GkEntityRelationship>,
     @InjectModel(GkGeographicProfile.name) private readonly geographicProfileModel: Model<GkGeographicProfile>,
     @InjectModel(GkSource.name) private readonly sourceModel: Model<GkSource>,
+    @InjectModel('GkQuestion') private readonly questionModel: Model<any>,
   ) {}
 
   async listDefinitions() {
@@ -280,6 +281,133 @@ export class GkComparisonService {
       publicationStatus: 'pending',
     });
     return snapshot.save();
+  }
+
+  /** Revalidates published snapshots against their live source facts, profiles and entities. */
+  async auditPublishedDependencies() {
+    const snapshots = await this.snapshotModel.find({
+      verificationStatus: 'verified',
+      publicationStatus: 'published',
+    }).lean();
+    let checked = 0;
+    let invalidated = 0;
+    let invalidatedQuestions = 0;
+    const issues: Array<{ snapshotId: string; reason: string }> = [];
+
+    for (const snapshot of snapshots as any[]) {
+      checked += 1;
+      let reason: string | undefined;
+      const ranked = snapshot.rankedEntities || [];
+      const entityIds = [...new Set([
+        ...ranked.map((item: any) => String(item.entityId)),
+        ...(snapshot.scopeEntityId ? [String(snapshot.scopeEntityId)] : []),
+      ])];
+      const recordIds = [...new Set(ranked.flatMap((item: any) => (item.knowledgeRecordIds || []).map(String)))];
+      const profileIds = [...new Set(ranked.flatMap((item: any) => (item.geographicProfileIds || []).map(String)))];
+      if (!ranked.length || ranked.some((item: any) => !item.knowledgeRecordIds?.length && !item.geographicProfileIds?.length)) {
+        reason = 'A ranked result has no linked source evidence';
+      }
+
+      if (!reason) {
+        const [entities, records, profiles] = await Promise.all([
+          this.entityModel.find({
+            _id: { $in: entityIds }, lifecycleStatus: 'active',
+            verificationStatus: 'verified', publicationStatus: 'published',
+          }).select('_id entityType').lean(),
+          recordIds.length ? this.knowledgeModel.find({
+            _id: { $in: recordIds }, scope: 'global', status: 'approved',
+            verificationStatus: 'verified', 'measurement.metric': snapshot.metric,
+            $and: [
+              { $or: [{ validFrom: { $exists: false } }, { validFrom: null }, { validFrom: { $lte: snapshot.referenceDate } }] },
+              { $or: [{ validUntil: { $exists: false } }, { validUntil: null }, { validUntil: { $gte: snapshot.referenceDate } }] },
+              { $or: [{ 'measurement.measuredAt': { $exists: false } }, { 'measurement.measuredAt': null }, { 'measurement.measuredAt': { $lte: snapshot.referenceDate } }] },
+            ],
+          }).select('_id subjectEntityId measurement sources').lean() : Promise.resolve([]),
+          profileIds.length ? this.geographicProfileModel.find({
+            _id: { $in: profileIds }, verificationStatus: 'verified',
+            publicationStatus: 'published', 'measurements.metric': snapshot.metric,
+            sourceIds: { $exists: true, $not: { $size: 0 } },
+          }).select('_id featureEntityId measurements sourceIds').lean() : Promise.resolve([]),
+        ]);
+        if (entities.length !== entityIds.length) reason = 'A ranked or scope entity is no longer active, verified and published';
+        else if (entities.some((entity: any) => entity.entityType !== snapshot.entityType && String(entity._id) !== String(snapshot.scopeEntityId))) {
+          reason = 'A ranked entity no longer matches the comparison entity type';
+        } else if (records.length !== recordIds.length) reason = 'A source fact is no longer approved, verified, metric-compatible and date-valid';
+        else if (records.some((record: any) => !record.sources?.some((source: any) =>
+          (source.url && /^https?:\/\//i.test(source.url)) || source.locator?.trim(),
+        ))) reason = 'A source fact no longer has traceable provenance';
+        else if (profiles.length !== profileIds.length) reason = 'A geographic profile is no longer verified, published or metric-compatible';
+
+        if (!reason) {
+          for (const item of ranked) {
+            const entityId = String(item.entityId);
+            const linkedRecords = records.filter((record: any) =>
+              (item.knowledgeRecordIds || []).some((id: any) => String(id) === String(record._id)),
+            );
+            if (linkedRecords.some((record: any) => String(record.subjectEntityId) !== entityId)) {
+              reason = 'A source fact no longer belongs to its ranked entity';
+              break;
+            }
+            for (const profileId of item.geographicProfileIds || []) {
+              const profile: any = profiles.find((candidate: any) => String(candidate._id) === String(profileId));
+              if (!profile || String(profile.featureEntityId) !== entityId ||
+                  !profile.measurements?.some((measurement: any) =>
+                    measurement.metric === snapshot.metric &&
+                    Number.isFinite(measurement.normalizedValue ?? measurement.value) &&
+                    (!measurement.measuredAt || new Date(measurement.measuredAt) <= new Date(snapshot.referenceDate)),
+                  )) {
+                reason = 'A geographic profile no longer supports its ranked entity and metric';
+                break;
+              }
+            }
+            if (reason) break;
+          }
+        }
+
+        if (!reason && profileIds.length) {
+          const sourceIds = [...new Set(profiles.flatMap((profile: any) => (profile.sourceIds || []).map(String)))];
+          const activeSources = sourceIds.length ? await this.sourceModel.find({
+            _id: { $in: sourceIds }, status: 'active', url: { $regex: '^https?://' },
+          }).select('_id').lean() : [];
+          const activeSet = new Set(activeSources.map((source: any) => String(source._id)));
+          if (profiles.some((profile: any) => !profile.sourceIds?.length ||
+              profile.sourceIds.some((id: any) => !activeSet.has(String(id))))) {
+            reason = 'A geographic profile has inactive or untraceable source records';
+          }
+        }
+      }
+
+      if (!reason) continue;
+      const update = await this.snapshotModel.updateOne(
+        { _id: snapshot._id, verificationStatus: 'verified', publicationStatus: 'published' },
+        {
+          $set: {
+            verificationStatus: 'needs_review',
+            publicationStatus: 'draft',
+          },
+          $unset: { reviewedBy: 1, reviewedAt: 1 },
+        },
+      );
+      if (update.modifiedCount) {
+        invalidated += 1;
+        const questions = await this.questionModel.updateMany(
+          {
+            $or: [
+              { comparisonSnapshotId: snapshot._id },
+              { generationKey: { $regex: `^comparison:${String(snapshot._id)}:` } },
+            ],
+            status: { $in: ['approved', 'pending', 'draft'] },
+          },
+          {
+            $set: { status: 'rejected', verificationStatus: 'needs_review' },
+            $unset: { reviewedBy: 1, reviewedAt: 1, verifiedAt: 1 },
+          },
+        );
+        invalidatedQuestions += questions.modifiedCount || 0;
+        issues.push({ snapshotId: String(snapshot._id), reason });
+      }
+    }
+    return { checked, invalidated, invalidatedQuestions, unchanged: checked - invalidated, issues };
   }
 
   async listSnapshots(query: QueryGkComparisonSnapshotsDto, includeUnpublished = false) {
