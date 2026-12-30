@@ -48,6 +48,10 @@ describe('GkNotesService', () => {
     const result = await service.create({
       title: 'Rivers of Nepal', slug: 'rivers-of-nepal', summary: 'A sourced learning note.',
       knowledgeScope: 'NEPAL', categoryIds: [String(categoryId)], knowledgeRecordIds: [String(factId)],
+      sections: [
+        { heading: 'Major rivers', headingNepali: 'प्रमुख नदीहरू', body: 'Nepal has major river systems.', bodyNepali: 'नेपालमा प्रमुख नदी प्रणालीहरू छन्।', order: 1 },
+        { heading: 'River basins', body: 'River basins support ecosystems.', order: 0 },
+      ],
     }, String(new Types.ObjectId()));
 
     expect(result.publicationStatus).toBe('draft');
@@ -55,6 +59,8 @@ describe('GkNotesService', () => {
     expect(result.categoryIds).toHaveLength(1);
     expect(result.knowledgeRecordIds).toHaveLength(1);
     expect(result.contentVersion).toBe(1);
+    expect(result.sections).toHaveLength(2);
+    expect(result.sections[0]).toMatchObject({ heading: 'Major rivers', headingNepali: 'प्रमुख नदीहरू', bodyNepali: 'नेपालमा प्रमुख नदी प्रणालीहरू छन्।', order: 1 });
   });
 
   it('rejects taxonomy categories from another GK scope', async () => {
