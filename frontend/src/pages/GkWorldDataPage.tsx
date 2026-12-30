@@ -55,13 +55,13 @@ export function GkWorldDataPage() {
       setLanguages(languageList);
       setCurrencies(currencyList);
       setAreas(areaList);
-      if (!selectedCountryId && countryList.length) setSelectedCountryId(countryList[0]._id);
+      if (countryList.length) setSelectedCountryId((current) => current || countryList[0]._id);
     } catch {
       setError('Global GK reference data is currently unavailable.');
     } finally {
       setLoadingCountries(false);
     }
-  }, [selectedCountryId]);
+  }, []);
 
   useEffect(() => { void loadCountries(); }, [loadCountries]);
 
