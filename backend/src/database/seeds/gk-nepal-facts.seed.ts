@@ -20,6 +20,10 @@ type Fact = {
   attributes: Attribute[];
   source: { name: string; url: string; publishedAt?: Date; locator: string };
   tags: string[];
+  entityCode?: string;
+  predicate?: string;
+  geographicScopeCountryEntityCode?: string;
+  measurement?: { metric: string; value: number; unit: string; normalizedValue: number; normalizedUnit: string; measurementContext: string; measuredAt: Date };
 };
 
 // First curated Nepal batch. These are candidate facts only: every record is
@@ -29,6 +33,7 @@ const facts: Fact[] = [
   {
     knowledgeScope: 'NEPAL', categorySlug: 'nepal-governance', subcategorySlug: 'constitution',
     recordType: 'CONSTITUTIONAL_PROVISION',
+    entityCode: 'NPL', predicate: 'HAS_GOVERNMENT_STRUCTURE',
     title: 'Constitution of Nepal: three levels of government (Article 56(1))',
     description: 'Article 56(1) describes the state structure of Nepal as the Federation, State and Local level.',
     attributes: [
@@ -41,6 +46,8 @@ const facts: Fact[] = [
   {
     knowledgeScope: 'NEPAL', categorySlug: 'nepal-geography', subcategorySlug: 'provinces-districts',
     recordType: 'CENSUS_STATISTIC',
+    entityCode: 'NPL', predicate: 'HAS_POPULATION',
+    measurement: { metric: 'POPULATION', value: 29164578, unit: 'people', normalizedValue: 29164578, normalizedUnit: 'people', measurementContext: 'National census count; Nepal NPHC 2021; census day 25 November 2021', measuredAt: new Date('2021-11-25T00:00:00.000Z') },
     title: 'Nepal population in the 2021 National Population and Housing Census',
     description: 'The National Statistics Office reports a total population of 29,164,578 on the census day in 2021.',
     attributes: [
@@ -51,18 +58,20 @@ const facts: Fact[] = [
     tags: ['census', 'population', '2021'],
   },
   ...[
-    ['Koshi', 4961412],
-    ['Madhesh', 6114600],
-    ['Bagmati', 6116866],
-    ['Gandaki', 2466427],
-    ['Lumbini', 5122078],
-    ['Karnali', 1688412],
-    ['Sudurpaschim', 2694783],
-  ].map(([province, population]) => ({
+    ['Koshi', 4961412, 'NPL-P1'],
+    ['Madhesh', 6114600, 'NPL-P2'],
+    ['Bagmati', 6116866, 'NPL-P3'],
+    ['Gandaki', 2466427, 'NPL-P4'],
+    ['Lumbini', 5122078, 'NPL-P5'],
+    ['Karnali', 1688412, 'NPL-P6'],
+    ['Sudurpaschim', 2694783, 'NPL-P7'],
+  ].map(([province, population, entityCode]) => ({
     knowledgeScope: 'NEPAL' as const,
     categorySlug: 'nepal-geography',
     subcategorySlug: 'provinces-districts',
     recordType: 'PROVINCE_CENSUS_STATISTIC',
+    entityCode: entityCode as string, predicate: 'HAS_POPULATION', geographicScopeCountryEntityCode: 'NPL',
+    measurement: { metric: 'POPULATION', value: population as number, unit: 'people', normalizedValue: population as number, normalizedUnit: 'people', measurementContext: 'Provincial census count; Nepal NPHC 2021; census day 25 November 2021; Table 3.3', measuredAt: new Date('2021-11-25T00:00:00.000Z') },
     title: `${province} Province population (2021 census)`,
     description: `Population of ${province} Province reported in the 2021 National Population and Housing Census.`,
     attributes: [
@@ -80,6 +89,7 @@ const facts: Fact[] = [
   {
     knowledgeScope: 'NEPAL', categorySlug: 'nepal-geography', subcategorySlug: 'national-parks-conservation',
     recordType: 'NATIONAL_PARK',
+    entityCode: 'NPL-NP-SAGARMATHA', predicate: 'ESTABLISHED_ON',
     title: 'Sagarmatha National Park establishment date',
     description: 'The Sagarmatha National Park Office records the park establishment date as 19 July 1976.',
     attributes: [
@@ -91,6 +101,7 @@ const facts: Fact[] = [
   {
     knowledgeScope: 'NEPAL', categorySlug: 'nepal-culture-heritage', subcategorySlug: 'unesco-heritage-nepal',
     recordType: 'WORLD_HERITAGE_PROPERTY',
+    entityCode: 'NPL-NP-SAGARMATHA', predicate: 'INSCRIBED_ON_YEAR',
     title: 'Sagarmatha National Park UNESCO inscription year',
     description: 'UNESCO lists Sagarmatha National Park as inscribed on the World Heritage List in 1979.',
     attributes: [
@@ -174,6 +185,14 @@ async function main() {
     throw new Error(`Taxonomy resolution failed; run/review the taxonomy seed first: ${[...new Set(unresolved)].join(', ')}`);
   }
 
+  const requiredEntityCodes = [...new Set(facts.flatMap((fact) => [fact.entityCode, fact.geographicScopeCountryEntityCode].filter((value): value is string => Boolean(value))))];
+  const entityRows = await db.collection('gk_entities').find({ entityCode: { $in: requiredEntityCodes } }, { projection: { _id: 1, entityCode: 1 } }).toArray();
+  const entityByCode = new Map(entityRows.map((entity) => [entity.entityCode, entity]));
+  const missingEntities = requiredEntityCodes.filter((code) => !entityByCode.has(code));
+  if (missingEntities.length) {
+    throw new Error(`Canonical entities are missing: ${missingEntities.join(', ')}. Run and review the Nepal master-data seed first.`);
+  }
+
   const categoryIds = [...new Set(facts.map((fact) => String(taxonomyBySlug.get(fact.categorySlug)!._id)))].map((id) => new Types.ObjectId(id));
   const existing = await records.find({
     scope: 'global',
@@ -187,7 +206,7 @@ async function main() {
     const category = taxonomyBySlug.get(fact.categorySlug)!;
     const subcategory = taxonomyBySlug.get(fact.subcategorySlug)!;
     const key = [String(category._id), fact.recordType, normalize(fact.title)].join('|');
-    return { fact, category, subcategory, duplicate: existingKeys.has(key) };
+    return { fact, category, subcategory, entity: fact.entityCode ? entityByCode.get(fact.entityCode) : undefined, countryEntity: fact.geographicScopeCountryEntityCode ? entityByCode.get(fact.geographicScopeCountryEntityCode) : undefined, duplicate: existingKeys.has(key) };
   });
   const ready = planned.filter((item) => !item.duplicate);
   const now = new Date();
@@ -199,16 +218,21 @@ async function main() {
     totalFacts: facts.length,
     readyToInsert: ready.length,
     existingDuplicates: planned.length - ready.length,
-    records: planned.map(({ fact, duplicate }) => ({ title: fact.title, category: fact.categorySlug, subcategory: fact.subcategorySlug, outcome: duplicate ? 'skip-existing-batch-record' : 'ready' })),
+    canonicalEntities: { resolved: requiredEntityCodes.length, unresolved: 0 },
+    records: planned.map(({ fact, duplicate }) => ({ title: fact.title, category: fact.categorySlug, subcategory: fact.subcategorySlug, entityCode: fact.entityCode, comparableMetric: fact.measurement?.metric, outcome: duplicate ? 'skip-existing-batch-record' : 'ready' })),
     safety: 'No existing records are updated or deleted. All inserted records are pending and unverified. No questions are generated.',
   }, null, 2));
 
   if (mode === '--apply' && ready.length) {
-    const documents = ready.map(({ fact, category, subcategory }) => ({
+    const documents = ready.map(({ fact, category, subcategory, entity, countryEntity }) => ({
       scope: 'global',
       knowledgeScope: fact.knowledgeScope,
       categoryId: category._id,
       subcategoryId: subcategory._id,
+      ...(entity ? { subjectEntityId: entity._id } : {}),
+      ...(fact.predicate ? { predicate: fact.predicate } : {}),
+      ...(fact.measurement ? { measurement: fact.measurement } : {}),
+      ...(countryEntity ? { geographicScope: { countryEntityId: countryEntity._id } } : {}),
       recordType: fact.recordType,
       title: fact.title,
       description: fact.description,
