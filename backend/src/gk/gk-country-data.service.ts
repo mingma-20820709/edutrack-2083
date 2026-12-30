@@ -100,6 +100,19 @@ export class GkCountryDataService {
     return profile.save();
   }
 
+  private assertLanguageScopeArea(scopeLevel: string, administrativeLevel: string) {
+    const allowedLevels: Record<string, string[]> = {
+      PROVINCE: ['PROVINCE'],
+      STATE: ['STATE'],
+      REGIONAL: ['REGION', 'PROVINCE', 'STATE'],
+      LOCAL: ['DISTRICT', 'COUNTY', 'METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY', 'MUNICIPALITY', 'RURAL_MUNICIPALITY', 'WARD'],
+    };
+    const allowed = allowedLevels[scopeLevel];
+    if (allowed && !allowed.includes(administrativeLevel)) {
+      throw new BadRequestException(`${scopeLevel} language recognition must reference an appropriate administrative area level`);
+    }
+  }
+
   private assertAdministrativeHierarchy(childLevel: string, parentLevel: string) {
     if (['CONTINENTAL_REGION', 'PROVINCE', 'STATE', 'REGION'].includes(childLevel)) {
       throw new BadRequestException(`${childLevel} is a top-level administrative area and cannot have a parent area`);
@@ -179,8 +192,9 @@ export class GkCountryDataService {
       const areaProfile = await this.administrativeAreaModel.findOne({
         administrativeAreaEntityId: new Types.ObjectId(dto.administrativeAreaEntityId),
         countryEntityId: new Types.ObjectId(dto.countryEntityId),
-      }).select('_id').lean();
+      }).select('administrativeLevel').lean();
       if (!areaProfile) throw new BadRequestException('The language relation administrative area must belong to the selected country');
+      this.assertLanguageScopeArea(scopeLevel, areaProfile.administrativeLevel);
     } else if (scopeLevel !== 'NATIONAL') {
       throw new BadRequestException('A non-national language relation must identify its administrative area');
     }
@@ -213,8 +227,9 @@ export class GkCountryDataService {
           administrativeAreaEntityId: relation.administrativeAreaEntityId,
           countryEntityId: relation.countryEntityId,
           verificationStatus: 'verified', publicationStatus: 'published',
-        }).select('_id').lean();
+        }).select('administrativeLevel').lean();
         if (!areaProfile) throw new BadRequestException('The language relation administrative area must be published in the selected country');
+        this.assertLanguageScopeArea(relation.scopeLevel, areaProfile.administrativeLevel);
       }
       if (!relation.sourceIds?.length) throw new BadRequestException('Attach at least one source before approving a language relation');
       await this.assertSources(relation.sourceIds.map(String));
