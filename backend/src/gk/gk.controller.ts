@@ -9,6 +9,8 @@ import { CreateGkQuestionDto, ImportGkQuestionsDto, QueryGkQuestionsDto, ReviewG
 import { GkService } from './gk.service.js';
 import { CreateGkKnowledgeRecordDto, GenerateGkQuestionFromKnowledgeDto, ImportGkKnowledgeRecordsDto, QueryGkKnowledgeRecordsDto, ReviewGkKnowledgeRecordDto, UpdateGkKnowledgeRecordDto } from './dto/gk-knowledge-record.dto.js';
 import { CreateGkQuestionReportDto, QueryGkQuestionReportsDto, ReviewGkQuestionReportDto } from './dto/gk-question-report.dto.js';
+import { GkMasterDataService } from './gk-master-data.service.js';
+import { CreateGkEntityDto, CreateGkEntityRelationshipDto, CreateGkSourceDto, QueryGkEntitiesDto, QueryGkEntityRelationshipsDto, ReviewGkMasterRecordDto } from './dto/gk-master-data.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -22,12 +24,60 @@ const gkReaderRoles = [
 @Controller('gk')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class GkController {
-  constructor(private readonly gk: GkService) {}
+  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService) {}
 
   @Get('categories')
   @Roles(...gkReaderRoles)
   categories() {
     return this.gk.categories();
+  }
+
+  @Get('entities')
+  @Roles(...gkReaderRoles)
+  entities(@Query() query: QueryGkEntitiesDto, @CurrentUser('role') role: UserRole) {
+    return this.masterData.listEntities(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Post('entities')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createEntity(@Body() dto: CreateGkEntityDto, @CurrentUser('userId') userId: string) {
+    return this.masterData.createEntity(dto, userId);
+  }
+
+  @Patch('entities/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewEntity(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
+    return this.masterData.reviewEntity(id, dto, reviewerId);
+  }
+
+  @Get('entity-relationships')
+  @Roles(...gkReaderRoles)
+  entityRelationships(@Query() query: QueryGkEntityRelationshipsDto, @CurrentUser('role') role: UserRole) {
+    return this.masterData.listRelationships(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Post('entity-relationships')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createEntityRelationship(@Body() dto: CreateGkEntityRelationshipDto, @CurrentUser('userId') userId: string) {
+    return this.masterData.createRelationship(dto, userId);
+  }
+
+  @Patch('entity-relationships/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewEntityRelationship(@Param('id') id: string, @Body() dto: ReviewGkMasterRecordDto, @CurrentUser('userId') reviewerId: string) {
+    return this.masterData.reviewRelationship(id, dto, reviewerId);
+  }
+
+  @Get('sources')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  sources(@Query('page') page = 1, @Query('limit') limit = 20) {
+    return this.masterData.listSources(Number(page), Number(limit));
+  }
+
+  @Post('sources')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createSource(@Body() dto: CreateGkSourceDto, @CurrentUser('userId') userId: string) {
+    return this.masterData.createSource(dto, userId);
   }
 
   @Get('questions')
