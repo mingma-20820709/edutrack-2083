@@ -11,6 +11,8 @@ import { CreateGkKnowledgeRecordDto, GenerateGkQuestionFromKnowledgeDto, ImportG
 import { CreateGkQuestionReportDto, QueryGkQuestionReportsDto, ReviewGkQuestionReportDto } from './dto/gk-question-report.dto.js';
 import { GkMasterDataService } from './gk-master-data.service.js';
 import { CreateGkEntityDto, CreateGkEntityRelationshipDto, CreateGkSourceDto, QueryGkEntitiesDto, QueryGkEntityRelationshipsDto, ReviewGkMasterRecordDto } from './dto/gk-master-data.dto.js';
+import { GkComparisonService } from './gk-comparison.service.js';
+import { CalculateGkComparisonDto, CreateGkComparisonDefinitionDto, QueryGkComparisonSnapshotsDto, ReviewGkComparisonSnapshotDto } from './dto/gk-comparison.dto.js';
 
 const gkReaderRoles = [
   UserRole.PLATFORM_ADMIN, UserRole.ADMIN, UserRole.TEACHER,
@@ -24,7 +26,7 @@ const gkReaderRoles = [
 @Controller('gk')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class GkController {
-  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService) {}
+  constructor(private readonly gk: GkService, private readonly masterData: GkMasterDataService, private readonly comparisons: GkComparisonService) {}
 
   @Get('categories')
   @Roles(...gkReaderRoles)
@@ -78,6 +80,36 @@ export class GkController {
   @Roles(UserRole.PLATFORM_ADMIN)
   createSource(@Body() dto: CreateGkSourceDto, @CurrentUser('userId') userId: string) {
     return this.masterData.createSource(dto, userId);
+  }
+
+  @Get('comparisons/definitions')
+  @Roles(...gkReaderRoles)
+  comparisonDefinitions() {
+    return this.comparisons.listDefinitions();
+  }
+
+  @Post('comparisons/definitions')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  createComparisonDefinition(@Body() dto: CreateGkComparisonDefinitionDto, @CurrentUser('userId') userId: string) {
+    return this.comparisons.createDefinition(dto, userId);
+  }
+
+  @Post('comparisons/snapshots/calculate')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  calculateComparison(@Body() dto: CalculateGkComparisonDto) {
+    return this.comparisons.calculateSnapshot(dto);
+  }
+
+  @Get('comparisons/snapshots')
+  @Roles(...gkReaderRoles)
+  comparisonSnapshots(@Query() query: QueryGkComparisonSnapshotsDto, @CurrentUser('role') role: UserRole) {
+    return this.comparisons.listSnapshots(query, role === UserRole.PLATFORM_ADMIN);
+  }
+
+  @Patch('comparisons/snapshots/:id/review')
+  @Roles(UserRole.PLATFORM_ADMIN)
+  reviewComparisonSnapshot(@Param('id') id: string, @Body() dto: ReviewGkComparisonSnapshotDto, @CurrentUser('userId') reviewerId: string) {
+    return this.comparisons.reviewSnapshot(id, dto, reviewerId);
   }
 
   @Get('questions')
