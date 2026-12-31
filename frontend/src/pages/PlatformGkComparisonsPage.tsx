@@ -33,6 +33,8 @@ export function PlatformGkComparisonsPage() {
   const [tab, setTab] = useState<TabKey>('definitions');
   const [definitions, setDefinitions] = useState<Definition[]>([]);
   const [snapshots, setSnapshots] = useState<Snapshot[]>([]);
+  const [snapshotPublicationFilter, setSnapshotPublicationFilter] = useState<string | null>(null);
+  const [snapshotVerificationFilter, setSnapshotVerificationFilter] = useState<string | null>(null);
   const [templates, setTemplates] = useState<Template[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -73,7 +75,7 @@ export function PlatformGkComparisonsPage() {
     try {
       const [definitionResponse, snapshotResponse, templateResponse, jobResponse, categoryResponse, countryResponse, continentResponse, areaResponse, starResponse] = await Promise.all([
         api.get<Definition[]>('/gk/comparisons/definitions'),
-        api.get<{ items: Snapshot[] }>('/gk/comparisons/snapshots', { params: { page: 1, limit: 100 } }),
+        api.get<{ items: Snapshot[]; total?: number }>('/gk/comparisons/snapshots', { params: { page: 1, limit: 100, publicationStatus: snapshotPublicationFilter || undefined, verificationStatus: snapshotVerificationFilter || undefined } }),
         api.get<Template[]>('/gk/question-templates'),
         api.get<{ items: Job[] }>('/gk/question-generation-jobs', { params: { page: 1, limit: 100 } }),
         api.get<Category[]>('/gk/categories'),
@@ -98,7 +100,7 @@ export function PlatformGkComparisonsPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [snapshotPublicationFilter, snapshotVerificationFilter]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -298,7 +300,12 @@ export function PlatformGkComparisonsPage() {
               {definitions.map((item) => <Table.Tr key={item._id}><Table.Td><Text fw={600}>{item.comparisonCode}</Text><Text size="xs" c="dimmed">{item.name}</Text></Table.Td><Table.Td>{item.comparisonFamily}</Table.Td><Table.Td>{item.metric}</Table.Td><Table.Td>{item.direction}</Table.Td><Table.Td>{item.applicableEntityTypes.join(', ')}</Table.Td><Table.Td>{item.allowedScopes.join(', ')}</Table.Td><Table.Td>{item.minimumComparableEntities}</Table.Td></Table.Tr>)}
               {!definitions.length && <Table.Tr><Table.Td colSpan={7}><Text c="dimmed" ta="center" py="lg">No comparison rules yet.</Text></Table.Td></Table.Tr>}
             </Table.Tbody></Table></Table.ScrollContainer></Card>}
-          {tab === 'snapshots' && <Card withBorder radius="lg"><Group justify="space-between" p="md"><div><Text fw={700}>Ranking snapshots</Text><Text size="xs" c="dimmed">Calculations use only published entities and verified source facts.</Text></div><Button leftSection={<IconPlus size={16} />} onClick={() => setSnapshotOpened(true)}>Calculate snapshot</Button></Group>
+          {tab === 'snapshots' && <Card withBorder radius="lg"><Group justify="space-between" p="md"><div><Text fw={700}>Ranking snapshots</Text><Text size="xs" c="dimmed">Calculations use only published entities and verified source facts. Filter by publication and verification state before review.</Text></div><Button leftSection={<IconPlus size={16} />} onClick={() => setSnapshotOpened(true)}>Calculate snapshot</Button></Group>
+            <Group px="md" pb="md" align="end">
+              <Select label="Publication status" placeholder="All statuses" clearable value={snapshotPublicationFilter} onChange={setSnapshotPublicationFilter} data={[{ value: 'draft', label: 'Draft' }, { value: 'pending', label: 'Pending review' }, { value: 'published', label: 'Published' }, { value: 'rejected', label: 'Rejected' }]} />
+              <Select label="Verification status" placeholder="All statuses" clearable value={snapshotVerificationFilter} onChange={setSnapshotVerificationFilter} data={[{ value: 'unverified', label: 'Unverified' }, { value: 'needs_review', label: 'Needs review' }, { value: 'verified', label: 'Verified' }]} />
+              <Text size="xs" c="dimmed">{snapshots.length} snapshots loaded</Text>
+            </Group>
             <Table.ScrollContainer minWidth={1050}><Table striped highlightOnHover><Table.Thead><Table.Tr><Table.Th>Comparison</Table.Th><Table.Th>Scope</Table.Th><Table.Th>Metric</Table.Th><Table.Th>Reference date</Table.Th><Table.Th>Ranked rows</Table.Th><Table.Th>Review</Table.Th><Table.Th>Actions</Table.Th></Table.Tr></Table.Thead><Table.Tbody>
               {snapshots.map((item) => <Table.Tr key={item._id}><Table.Td><Text fw={600}>{item.comparisonCode}</Text><Text size="xs" c="dimmed">{item.entityType}</Text></Table.Td><Table.Td>{item.scope}</Table.Td><Table.Td>{item.metric} · {item.direction}</Table.Td><Table.Td>{item.referenceDate?.slice(0, 10)}</Table.Td><Table.Td>{item.rankedEntities?.length || 0}</Table.Td><Table.Td>{statusBadge(item.publicationStatus)}</Table.Td><Table.Td><Group gap={5} wrap="nowrap">
                 {<Button size="compact-xs" variant="default" onClick={() => void openSnapshotDetail(item)}>View ranking</Button>}
