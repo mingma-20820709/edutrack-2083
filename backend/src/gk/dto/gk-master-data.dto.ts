@@ -25,6 +25,8 @@ export class CreateGkEntityDto {
 export class QueryGkEntitiesDto {
   @IsOptional() @IsEnum(GK_ENTITY_SCOPES) knowledgeScope?: typeof GK_ENTITY_SCOPES[number];
   @IsOptional() @IsEnum(GK_ENTITY_TYPES) entityType?: typeof GK_ENTITY_TYPES[number];
+  @IsOptional() @IsEnum(['pending', 'published', 'rejected']) publicationStatus?: 'pending' | 'published' | 'rejected';
+  @IsOptional() @IsEnum(['unverified', 'verified', 'needs_review']) verificationStatus?: 'unverified' | 'verified' | 'needs_review';
   @IsOptional() @IsString() @MaxLength(180) search?: string;
   @IsOptional() @Type(() => Number) @IsNumber() page = 1;
   @IsOptional() @Type(() => Number) @IsNumber() limit = 20;
@@ -64,6 +66,8 @@ export class QueryGkEntityRelationshipsDto {
   @IsOptional() @IsMongoId() fromEntityId?: string;
   @IsOptional() @IsMongoId() toEntityId?: string;
   @IsOptional() @IsEnum(GK_ENTITY_RELATION_TYPES) relationshipType?: typeof GK_ENTITY_RELATION_TYPES[number];
+  @IsOptional() @IsEnum(['pending', 'published', 'rejected']) publicationStatus?: 'pending' | 'published' | 'rejected';
+  @IsOptional() @IsEnum(['unverified', 'verified', 'needs_review']) verificationStatus?: 'unverified' | 'verified' | 'needs_review';
   @IsOptional() @Type(() => Number) @IsNumber() page = 1;
   @IsOptional() @Type(() => Number) @IsNumber() limit = 20;
 }
