@@ -105,7 +105,7 @@ export function DashboardPage() {
   const feeChart = visibleMonths.map((date)=>({month:monthLabel(date),collected:fees.filter(f=>monthKey(new Date(f.updatedAt||f.createdAt||0))===monthKey(date)).reduce((s,f)=>s+(Number(f.paidAmount)||0),0)}));
   const studentChart = visibleMonths.map((date)=>({month:monthLabel(date),enrolled:studentHistory.filter(student=>{const admitted=student.admissionDate || (student as Student & {createdAt?:string}).createdAt;return admitted && monthKey(new Date(admitted))===monthKey(date);}).length, present:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.present+(a.late||0),0), absent:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.absent,0)}));
   const cards = [
-    {label:'Total Students',value:studentCount,delta:`${activeRate}% active enrollment`,icon:IconUsers,tone:'blue'},
+    {label:isTeacher?'My Class Students':'Total Students',value:studentCount,delta:isTeacher?'Students in your assigned section':`${activeRate}% active enrollment`,icon:IconUsers,tone:'blue'},
     ...(isAdmin ? [{label:'Total Teachers',value:teacherCount,delta:'Teacher accounts',icon:IconSchool,tone:'green'}] : []),
     {label:'Attendance This Month',value:totalPresent,delta:'Present and late entries',icon:IconCalendarStats,tone:'violet'},
     {label:'Upcoming Quiz Events',value:quizEventCount,delta:'Scheduled quiz activities',icon:IconCalendarEvent,tone:'orange'},
@@ -213,6 +213,7 @@ export function DashboardPage() {
         </Card>
       </Grid.Col>
 
+      {isAdmin && (
       <Grid.Col span={{base:12,md:6,lg:6}}>
         <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%">
           <Group justify="space-between" mb="md">
@@ -229,6 +230,7 @@ export function DashboardPage() {
         </Card>
       </Grid.Col>
 
+      )}
       <Grid.Col span={{base:12,md:6,lg:3}}>
         <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%">
           <Group gap="xs" mb="sm"><ThemeIcon color="teal" variant="light"><IconActivity size={20}/></ThemeIcon><Text fw={800} size="sm">Attendance Rate</Text></Group>
@@ -270,6 +272,7 @@ export function DashboardPage() {
         </Card>
       </Grid.Col>
 
-      )}    </Grid>
+      )}
+    </Grid>
   </div>;
 }
