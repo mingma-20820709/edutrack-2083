@@ -431,6 +431,8 @@ export class GkComparisonService {
     if (query.comparisonCode) filter.comparisonCode = query.comparisonCode.trim().toUpperCase();
     if (query.scope) filter.scope = query.scope;
     if (query.entityType) filter.entityType = query.entityType;
+    if (includeUnpublished && query.publicationStatus) filter.publicationStatus = query.publicationStatus;
+    if (includeUnpublished && query.verificationStatus) filter.verificationStatus = query.verificationStatus;
     if (!includeUnpublished) {
       filter.verificationStatus = 'verified';
       filter.publicationStatus = 'published';
