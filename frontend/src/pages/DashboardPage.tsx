@@ -32,6 +32,8 @@ export function DashboardPage() {
   const [studentHistory, setStudentHistory] = useState<Student[]>([]);
   const [loading, setLoading] = useState(true);
   const [period, setPeriod] = useState('6');
+  const isAdmin = user?.role === 'admin';
+  const isTeacher = user?.role === 'teacher';
 
   useEffect(() => {
     let mounted = true;
@@ -39,47 +41,57 @@ export function DashboardPage() {
     const from = new Date(today.getFullYear(), today.getMonth(), 1);
     const to = new Date(today.getFullYear(), today.getMonth()+1, 0);
     const dateKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    const requests = [
-      api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1 } }),
-      api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1, status: 'active' } }),
-      api.get<PaginatedResponse<User>>('/users', { params: { page: 1, limit: 1, role: 'teacher' } }).catch(() => null),
-      api.get<FeeCharge[]>('/fees').catch(() => ({data: [] as FeeCharge[]})),
-      api.get<DashboardEvent[]>('/events').catch(() => ({data: [] as DashboardEvent[]})),
-      api.get<AttendanceClass[]>('/daily-records/classes').catch(() => ({data: [] as AttendanceClass[]})),
-      api.get<PaginatedResponse<Student>>('/students', {params:{page:1,limit:100,sortBy:'createdAt',sortOrder:'desc'}}).catch(()=>null),
-    ] as const;
-    Promise.all(requests).then(async ([students, active, teachers, feeResponse, eventResponse, classResponse, recentStudents]) => {
+    const studentsRequest = isTeacher
+      ? api.get<{ data: Student[]; total: number }>('/students/my-class')
+      : api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1 } });
+    const activeRequest = isTeacher ? studentsRequest : api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 1, status: 'active' } });
+    const teacherRequest = isAdmin ? api.get<PaginatedResponse<User>>('/users', { params: { page: 1, limit: 1, role: 'teacher' } }).catch(() => null) : Promise.resolve(null);
+    const feeRequest = isAdmin ? api.get<FeeCharge[]>('/fees').catch(() => ({ data: [] as FeeCharge[] })) : Promise.resolve({ data: [] as FeeCharge[] });
+    const recentRequest = isAdmin ? api.get<PaginatedResponse<Student>>('/students', { params: { page: 1, limit: 100, sortBy: 'createdAt', sortOrder: 'desc' } }).catch(() => null) : Promise.resolve(null);
+
+    Promise.all([
+      studentsRequest, activeRequest, teacherRequest, feeRequest,
+      api.get<DashboardEvent[]>('/events').catch(() => ({ data: [] as DashboardEvent[] })),
+      api.get<AttendanceClass[]>('/daily-records/classes').catch(() => ({ data: [] as AttendanceClass[] })),
+      recentRequest,
+    ]).then(async ([students, active, teachers, feeResponse, eventResponse, classResponse, recentStudents]) => {
       if (!mounted) return;
-      setStudentCount(students.data.pagination.total);
-      setActiveStudents(active.data.pagination.total);
+      if (isTeacher) {
+        const roster = (students as { data: Student[]; total: number }).data ?? [];
+        setStudentCount((students as { total: number }).total ?? roster.length);
+        setActiveStudents(roster.length);
+      } else {
+        setStudentCount((students as PaginatedResponse<Student>).data.pagination.total);
+        setActiveStudents((active as PaginatedResponse<Student>).data.pagination.total);
+      }
       setTeacherCount(teachers?.data.pagination.total ?? 0);
       setFees(feeResponse.data);
       setStudentHistory(recentStudents?.data.data ?? []);
-      setRevenue(feeResponse.data.reduce((sum, fee) => sum + (Number(fee.paidAmount)||0), 0));
+      setRevenue(feeResponse.data.reduce((sum, fee) => sum + (Number(fee.paidAmount) || 0), 0));
       const now = new Date();
       setEvents(eventResponse.data.filter((event) => event.scheduledAt && new Date(event.scheduledAt) >= new Date(now.getFullYear(), now.getMonth(), now.getDate()))
         .sort((x, y) => new Date(x.scheduledAt).getTime() - new Date(y.scheduledAt).getTime()).slice(0, 4));
-      const attendanceRows = await Promise.all(classResponse.data.slice(0,80).map(async (schoolClass) => {
+      const attendanceRows = await Promise.all(classResponse.data.slice(0, 80).map(async (schoolClass) => {
         try {
-          const response = await api.get<AttendanceDay[]>(`/daily-records/classes/${schoolClass._id}/dates`, {params:{from:dateKey(from),to:dateKey(to)}});
+          const response = await api.get<AttendanceDay[]>(`/daily-records/classes/${schoolClass._id}/dates`, { params: { from: dateKey(from), to: dateKey(to) } });
           return response.data;
         } catch { return []; }
       }));
       if (!mounted) return;
       setAttendance(attendanceRows.flat());
       const activityRows: Activity[] = [];
-      (recentStudents?.data.data ?? []).slice(0,4).forEach((student) => {
-        const createdAt = (student as Student & {createdAt?:string}).createdAt;
-        if (createdAt) activityRows.push({id:`student-${student._id}`,title:'New student enrolled',detail:`${student.firstName} ${student.lastName}`,at:createdAt,tone:'green'});
+      (recentStudents?.data.data ?? []).slice(0, 4).forEach((student) => {
+        const createdAt = (student as Student & { createdAt?: string }).createdAt;
+        if (createdAt) activityRows.push({ id: `student-${student._id}`, title: 'New student enrolled', detail: `${student.firstName} ${student.lastName}`, at: createdAt, tone: 'green' });
       });
-      feeResponse.data.slice().sort((a,b)=>new Date(b.updatedAt||b.createdAt||0).getTime()-new Date(a.updatedAt||a.createdAt||0).getTime()).slice(0,3).forEach((fee) => {
-        const at=fee.updatedAt||fee.createdAt;
-        if(at && fee.paidAmount>0) activityRows.push({id:`fee-${fee._id}`,title:'Fee payment recorded',detail:money(fee.paidAmount),at,tone:'orange'});
+      feeResponse.data.slice().sort((a, b) => new Date(b.updatedAt || b.createdAt || 0).getTime() - new Date(a.updatedAt || a.createdAt || 0).getTime()).slice(0, 3).forEach((fee) => {
+        const at = fee.updatedAt || fee.createdAt;
+        if (at && fee.paidAmount > 0) activityRows.push({ id: `fee-${fee._id}`, title: 'Fee payment recorded', detail: money(fee.paidAmount), at, tone: 'orange' });
       });
-      setActivities(activityRows.sort((a,b)=>new Date(b.at).getTime()-new Date(a.at).getTime()).slice(0,5));
-    }).catch(()=>undefined).finally(()=>{if(mounted)setLoading(false);});
-    return ()=>{mounted=false;};
-  }, []);
+      setActivities(activityRows.sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime()).slice(0, 5));
+    }).catch(() => undefined).finally(() => { if (mounted) setLoading(false); });
+    return () => { mounted = false; };
+  }, [isAdmin, isTeacher]);
 
   const activeRate = studentCount ? Math.min(100,Math.round(activeStudents/studentCount*100)) : 0;
   const totalPresent = attendance.reduce((sum,row)=>sum+row.present+(row.late||0),0);
@@ -94,14 +106,14 @@ export function DashboardPage() {
   const studentChart = visibleMonths.map((date)=>({month:monthLabel(date),enrolled:studentHistory.filter(student=>{const admitted=student.admissionDate || (student as Student & {createdAt?:string}).createdAt;return admitted && monthKey(new Date(admitted))===monthKey(date);}).length, present:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.present+(a.late||0),0), absent:attendance.filter(a=>a.dateKey.startsWith(monthKey(date))).reduce((s,a)=>s+a.absent,0)}));
   const cards = [
     {label:'Total Students',value:studentCount,delta:`${activeRate}% active enrollment`,icon:IconUsers,tone:'blue'},
-    {label:'Total Teachers',value:teacherCount,delta:'Teacher accounts',icon:IconSchool,tone:'green'},
+    ...(isAdmin ? [{label:'Total Teachers',value:teacherCount,delta:'Teacher accounts',icon:IconSchool,tone:'green'}] : []),
     {label:'Attendance This Month',value:totalPresent,delta:'Present and late entries',icon:IconCalendarStats,tone:'violet'},
     {label:'Upcoming Quiz Events',value:quizEventCount,delta:'Scheduled quiz activities',icon:IconCalendarEvent,tone:'orange'},
   ];
   const quickActions = [
     { label: 'Create Quiz', description: 'Open quiz and event hub', icon: IconBolt, path: '/quiz', tone: 'blue' },
-    { label: 'Manage Students', description: 'Open student records', icon: IconUsers, path: '/students', tone: 'green' },
-    { label: 'View Timetable', description: 'Open your school timetable', icon: IconCalendarStats, path: user?.role === 'teacher' ? '/my-timetable' : '/master-timetable', tone: 'violet' },
+    { label: isTeacher ? 'My Class Students' : 'Manage Students', description: isTeacher ? 'View your assigned class section' : 'Open student records', icon: IconUsers, path: isTeacher ? '/my-class-students' : '/students', tone: 'green' },
+    { label: 'View Timetable', description: 'Open your school timetable', icon: IconCalendarStats, path: isTeacher ? '/my-timetable' : '/master-timetable', tone: 'violet' },
     { label: 'Attendance', description: 'View daily and monthly records', icon: IconActivity, path: '/attendance', tone: 'orange' },
     { label: 'Independent GK', description: 'Browse published global questions', icon: IconBook, path: '/gk-bank', tone: 'blue' },
   ];
@@ -205,7 +217,7 @@ export function DashboardPage() {
         <Card className="dashboard-panel dashboard-lower-panel" radius="lg" withBorder h="100%">
           <Group justify="space-between" mb="md">
             <Group gap="xs"><ThemeIcon color="orange" variant="light"><IconBolt size={20}/></ThemeIcon><Text fw={800} size="sm">Recent Activities</Text></Group>
-            <button className="dashboard-view-link" onClick={()=>navigate('/students')}>View All →</button>
+            <button className="dashboard-view-link" onClick={()=>navigate(isTeacher ? '/my-class-students' : '/students')}>View All →</button>
           </Group>
           {loading?<Stack gap="sm"><Skeleton height={42}/><Skeleton height={42}/><Skeleton height={42}/></Stack>:activities.length
             ?<Stack gap="md" className="dashboard-activity-list">{activities.map(activity=><div className="dashboard-activity-row" key={activity.id}>
@@ -232,6 +244,7 @@ export function DashboardPage() {
         </Card>
       </Grid.Col>
 
+      {isAdmin && (
       <Grid.Col span={{base:12,md:6,lg:3}}>
         <Card className="dashboard-panel dashboard-lower-panel dashboard-fee-panel" radius="lg" withBorder h="100%">
           <Group justify="space-between" mb="sm">
@@ -256,6 +269,7 @@ export function DashboardPage() {
           </div>
         </Card>
       </Grid.Col>
-    </Grid>
+
+      )}    </Grid>
   </div>;
 }
