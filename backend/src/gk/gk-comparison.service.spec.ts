@@ -27,6 +27,23 @@ describe('GkComparisonService', () => {
     service = new GkComparisonService(definitionModel, snapshotModel, knowledgeModel, entityModel, relationshipModel, geographicProfileModel, sourceModel, questionModel);
   });
 
+  it('filters platform comparison queues by requested review statuses', async () => {
+    snapshotModel.find.mockReturnValue({
+      sort: vi.fn().mockReturnThis(), skip: vi.fn().mockReturnThis(),
+      limit: vi.fn().mockReturnThis(), lean: vi.fn().mockResolvedValue([]),
+    });
+    snapshotModel.countDocuments.mockResolvedValue(4);
+
+    const result = await service.listSnapshots({
+      publicationStatus: 'pending', verificationStatus: 'needs_review', page: 1, limit: 1,
+    } as any, true);
+
+    expect(snapshotModel.find).toHaveBeenCalledWith({
+      publicationStatus: 'pending', verificationStatus: 'needs_review',
+    });
+    expect(result.total).toBe(4);
+  });
+
   it('requires a comparison definition to compare one entity type at a time', async () => {
     await expect(service.createDefinition({
       comparisonCode: 'LARGEST_BY_AREA',
