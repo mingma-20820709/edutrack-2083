@@ -36,7 +36,8 @@
     "seed:grade10-curriculum": "node --env-file=.env --import tsx src/database/seeds/grade10-curriculum.seed.ts",
     "seed:learning-activities": "node --env-file=.env --import tsx src/database/seeds/learning-activities.seed.ts",
     "seed:gk-nepal-facts": "node --env-file=.env --import tsx src/database/seeds/gk-nepal-facts.seed.ts",
-    "seed:gk-nepal-master-data": "node --env-file=.env --import tsx src/database/seeds/gk-nepal-master-data.seed.ts"
+    "seed:gk-nepal-master-data": "node --env-file=.env --import tsx src/database/seeds/gk-nepal-master-data.seed.ts",
+    "audit:gk-nepal": "node --env-file=.env --import tsx src/database/seeds/gk-nepal.audit.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
