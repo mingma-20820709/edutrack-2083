@@ -13,6 +13,22 @@ describe('GkMasterDataService', () => {
     service = new GkMasterDataService(entityModel, sourceModel, relationshipModel);
   });
 
+  it('filters platform master-data review queues by requested statuses', async () => {
+    const chain: any = { sort: vi.fn().mockReturnThis(), skip: vi.fn().mockReturnThis(), limit: vi.fn().mockReturnThis(), lean: vi.fn().mockResolvedValue([]) };
+    entityModel.find.mockReturnValue(chain);
+    entityModel.countDocuments.mockResolvedValue(3);
+    relationshipModel.find.mockReturnValue(chain);
+    relationshipModel.countDocuments.mockResolvedValue(2);
+
+    await service.listEntities({ publicationStatus: 'pending', page: 1, limit: 1 } as any, true);
+    await service.listRelationships({ publicationStatus: 'pending', page: 1, limit: 1 } as any, true);
+
+    expect(entityModel.find).toHaveBeenCalledWith({
+      lifecycleStatus: 'active', publicationStatus: 'pending',
+    });
+    expect(relationshipModel.find).toHaveBeenCalledWith({ publicationStatus: 'pending' });
+  });
+
   it('creates entities as unverified and pending regardless of caller-supplied review fields', async () => {
     const userId = new Types.ObjectId();
     const sourceId = new Types.ObjectId();
