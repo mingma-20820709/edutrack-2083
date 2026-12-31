@@ -11,11 +11,12 @@ import { SchoolClass } from '../classes/schemas/class.schema.js';
 import { AcademicYear } from '../academic-years/schemas/academic-year.schema.js';
 
 describe('ParentStudentsService', () => {
-  const linkModel = { findOne: vi.fn(), create: vi.fn() };
+  const linkModel = { find: vi.fn(), findOne: vi.fn(), create: vi.fn() };
   const studentModel = { create: vi.fn() };
-  const userModel = { findById: vi.fn() };
+  const userModel = { findById: vi.fn(), findOne: vi.fn() };
   const enrollmentModel = { findOne: vi.fn(), create: vi.fn() };
   const feeModel = {};
+  const feePaymentModel = {};
   const classModel = {};
   const academicYearModel = {};
   let service: ParentStudentsService;
@@ -28,9 +29,72 @@ describe('ParentStudentsService', () => {
       userModel as unknown as Model<User>,
       enrollmentModel as unknown as Model<Enrollment>,
       feeModel as unknown as Model<Fee>,
+      feePaymentModel as unknown as Model<import('../fees/schemas/fee-payment.schema.js').FeePayment>,
       classModel as unknown as Model<SchoolClass>,
       academicYearModel as unknown as Model<AcademicYear>,
     );
+  });
+
+  it('returns only active children linked to the authenticated parent', async () => {
+    const parentId = new Types.ObjectId();
+    const studentId = new Types.ObjectId();
+    const parent = {
+      _id: parentId,
+      displayName: 'Parent Account',
+      email: 'parent@example.com',
+      phoneNumber: '+9779800000000',
+    };
+    const populatedChild = {
+      _id: studentId,
+      admissionNumber: 'STU-001',
+      firstName: 'Child',
+      middleName: '',
+      lastName: 'Name',
+      status: 'active',
+      rollNumber: 4,
+      currentClassId: { className: 'Class 5', section: 'A' },
+      physicalConditions: 'must not be exposed',
+    };
+    const link = {
+      studentId: populatedChild,
+      relationship: ParentRelationship.MOTHER,
+      isPrimaryContact: true,
+      canViewResults: true,
+      canViewAttendance: false,
+      canReceiveNotifications: true,
+    };
+
+    userModel.findOne.mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockReturnValue({ exec: vi.fn().mockResolvedValue(parent) }),
+      }),
+    });
+    linkModel.find.mockReturnValue({
+      sort: vi.fn().mockReturnValue({
+        populate: vi.fn().mockReturnValue({
+          lean: vi.fn().mockReturnValue({ exec: vi.fn().mockResolvedValue([link]) }),
+        }),
+      }),
+    });
+
+    const result = await service.getMyChildren(parentId.toString());
+
+    expect(linkModel.find).toHaveBeenCalledWith({
+      parentUserId: parentId,
+      isActive: true,
+    });
+    expect(result.summary.linkedChildren).toBe(1);
+    expect(result.children[0]).toMatchObject({
+      id: studentId.toString(),
+      name: 'Child Name',
+      class: { name: 'Class 5', section: 'A' },
+      permissions: {
+        canViewResults: true,
+        canViewAttendance: false,
+        canReceiveNotifications: true,
+      },
+    });
+    expect(result.children[0]).not.toHaveProperty('physicalConditions');
   });
 
   it('requires exactly one existing student or new student details', async () => {
