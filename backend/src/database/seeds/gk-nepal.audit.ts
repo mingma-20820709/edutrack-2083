@@ -16,6 +16,9 @@ async function main() {
   const relationships = await db.collection('gk_entity_relationships').find({}, {
     projection: { _id: 1, fromEntityId: 1, toEntityId: 1, relationshipType: 1, verificationStatus: 1, publicationStatus: 1, sourceIds: 1 },
   }).toArray();
+  const administrativeProfiles = await db.collection('gk_administrative_area_profiles').find({}, {
+    projection: { _id: 1, administrativeAreaEntityId: 1, countryEntityId: 1, administrativeLevel: 1, parentAreaEntityId: 1, sourceIds: 1, verificationStatus: 1, publicationStatus: 1 },
+  }).toArray();
   const facts = await db.collection('gk_knowledge_records').find(
     { knowledgeScope: 'NEPAL' },
     { projection: { _id: 1, title: 1, subjectEntityId: 1, objectEntityId: 1, geographicScope: 1, sources: 1, status: 1, verificationStatus: 1, measurement: 1 } },
@@ -74,12 +77,19 @@ async function main() {
     entityVerification: lifecycle(entities, 'verificationStatus'),
     entityPublication: lifecycle(entities, 'publicationStatus'),
     relationshipTypes,
+    administrativeAreaProfileLevels: lifecycle(administrativeProfiles, 'administrativeLevel'),
+    administrativeAreaProfileVerification: lifecycle(administrativeProfiles, 'verificationStatus'),
+    administrativeAreaProfilePublication: lifecycle(administrativeProfiles, 'publicationStatus'),
     relationshipVerification: lifecycle(relationships, 'verificationStatus'),
     relationshipPublication: lifecycle(relationships, 'publicationStatus'),
     factStatus: lifecycle(facts, 'status'),
     factVerification: lifecycle(facts, 'verificationStatus'),
     geographicCoverage: {
       administrativeAreaEntities: administrativeAreas.length,
+      administrativeAreaProfiles: administrativeProfiles.length,
+      provinceProfiles: administrativeProfiles.filter((row) => row.administrativeLevel === 'PROVINCE').length,
+      districtProfiles: administrativeProfiles.filter((row) => row.administrativeLevel === 'DISTRICT').length,
+      localLevelProfiles: administrativeProfiles.filter((row) => ['METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY', 'MUNICIPALITY', 'RURAL_MUNICIPALITY'].includes(String(row.administrativeLevel))).length,
       provinceEntitiesLinkedToNepal: provinces.length,
       expectedProvinceCodes,
       missingProvinceCodes: expectedProvinceCodes.filter((code) => !existingEntityCodes.has(code)),
@@ -92,6 +102,13 @@ async function main() {
       relationshipsWithMissingEndpoint: danglingRelationships.map((row) => String(row._id)),
       relationshipSourceReferencesMissing: danglingRelationshipSources,
       factsWithMissingEntityReferences: danglingFactEntities,
+      administrativeProfilesWithMissingEntityReferences: administrativeProfiles.filter((row) =>
+        !allEntityIds.has(String(row.administrativeAreaEntityId)) || !allEntityIds.has(String(row.countryEntityId)) ||
+        (row.parentAreaEntityId && !allEntityIds.has(String(row.parentAreaEntityId))),
+      ).map((row) => String(row._id)),
+      administrativeProfilesWithMissingSources: administrativeProfiles.filter((row) =>
+        !(row.sourceIds ?? []).length || (row.sourceIds ?? []).some((id: any) => !allSourceIds.has(String(id))),
+      ).map((row) => String(row._id)),
       factsWithoutTraceableEmbeddedSources: factsWithoutSources.map((row) => ({ id: String(row._id), title: row.title })),
       duplicateEntityNames: duplicateNameGroups,
     },
