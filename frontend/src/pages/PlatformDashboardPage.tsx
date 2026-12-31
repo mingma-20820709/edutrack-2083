@@ -85,25 +85,25 @@ export function PlatformDashboardPage() {
   useEffect(() => {
     let active = true;
     setGkOperationsLoading(true);
-    const requests = await Promise.allSettled([
+    Promise.allSettled([
       api.get<CountResponse>('/gk/questions', { params: { status: 'pending', page: 1, limit: 1 } }),
       api.get<CountResponse>('/gk/knowledge-records', { params: { verificationStatus: 'needs_review', page: 1, limit: 1 } }),
       api.get<CountResponse>('/gk/question-reports', { params: { status: 'open', page: 1, limit: 1 } }),
       api.get<CountResponse>('/gk/notes', { params: { page: 1, limit: 1 } }),
-    ]);
-    if (!active) return;
-    const total = (result: PromiseSettledResult<{ data: CountResponse }>) => {
-      if (result.status !== 'fulfilled') return null;
-      const value = result.value.data;
-      return value.total ?? value.pagination?.total ?? null;
-    };
-    setGkOperations({
-      pendingQuestions: total(requests[0]),
-      pendingKnowledgeRecords: total(requests[1]),
-      openReports: total(requests[2]),
-      publishedNotes: total(requests[3]),
-    });
-    setGkOperationsLoading(false);
+    ]).then((requests) => {
+      if (!active) return;
+      const total = (result: PromiseSettledResult<{ data: CountResponse }>) => {
+        if (result.status !== 'fulfilled') return null;
+        const value = result.value.data;
+        return value.total ?? value.pagination?.total ?? null;
+      };
+      setGkOperations({
+        pendingQuestions: total(requests[0]),
+        pendingKnowledgeRecords: total(requests[1]),
+        openReports: total(requests[2]),
+        publishedNotes: total(requests[3]),
+      });
+    }).finally(() => { if (active) setGkOperationsLoading(false); });
     return () => { active = false; };
   }, []);
 
