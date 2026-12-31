@@ -66,6 +66,16 @@ type ParentDashboard = {
 
 type PaginatedQuizzes = { data: StudentQuiz[] };
 
+type StudentGkNote = {
+  _id: string;
+  title: string;
+  titleNepali?: string;
+  summary: string;
+  summaryNepali?: string;
+  knowledgeScope: 'NEPAL' | 'WORLD' | 'IQ';
+  sections?: Array<{ heading: string; headingNepali?: string; body: string; bodyNepali?: string; order?: number }>;
+};
+
 const statusColor = (status: string) => ({
   live: 'green',
   scheduled: 'blue',
@@ -79,6 +89,8 @@ export function PortalHomePage() {
   const navigate = useNavigate();
   const [quizzes, setQuizzes] = useState<StudentQuiz[]>([]);
   const [results, setResults] = useState<StudentQuizResult[]>([]);
+  const [gkNotes, setGkNotes] = useState<StudentGkNote[]>([]);
+  const [gkNotesLoading, setGkNotesLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [selectionPins, setSelectionPins] = useState<Record<string, string>>({});
   const [joiningQuizId, setJoiningQuizId] = useState<string | null>(null);
@@ -111,6 +123,23 @@ export function PortalHomePage() {
     const refresh = window.setInterval(() => void loadStudentPortal(), 15_000);
     return () => window.clearInterval(refresh);
   }, [loadStudentPortal]);
+
+  useEffect(() => {
+    if (user?.role !== 'student') return;
+    let active = true;
+    setGkNotesLoading(true);
+    api.get<{ items: StudentGkNote[] }>('/gk/notes', { params: { page: 1, limit: 6 } })
+      .then((response) => { if (active) setGkNotes(response.data.items ?? []); })
+      .catch(() => {
+        if (active) notifications.show({
+          title: 'GK learning notes are unavailable',
+          message: 'Your quiz portal is still available. Please retry the notes page later.',
+          color: 'yellow',
+        });
+      })
+      .finally(() => { if (active) setGkNotesLoading(false); });
+    return () => { active = false; };
+  }, [user?.role]);
 
   useEffect(() => {
     if (user?.role !== 'parent') return;
@@ -251,6 +280,44 @@ export function PortalHomePage() {
                           >
                             {quiz.status === 'live' ? (quiz.selectionDate ? 'Verify PIN & enter selection' : 'Open quiz') : quiz.status === 'paused' ? 'Quiz paused' : 'Waiting for organizer'}
                           </Button>
+                        </Stack>
+                      </Card>
+                    ))}
+                  </SimpleGrid>
+                )}
+              </section>
+
+              <Divider />
+              <section>
+                <Group justify="space-between" mb="sm">
+                  <div>
+                    <Title order={3}>GK learning library</Title>
+                    <Text size="sm" c="dimmed">Verified and published notes from Nepal, the world and IQ learning areas.</Text>
+                  </div>
+                  <Button variant="light" onClick={() => navigate('/gk-notes')}>Open GK Notes</Button>
+                </Group>
+                {gkNotesLoading ? (
+                  <Card withBorder radius="md"><Text c="dimmed">Loading published GK notes…</Text></Card>
+                ) : gkNotes.length === 0 ? (
+                  <Card withBorder radius="md">
+                    <Text fw={600}>No published notes available yet</Text>
+                    <Text size="sm" c="dimmed" mt={4}>New learning notes will appear here after Platform Admin verification and publication.</Text>
+                    <Button mt="sm" variant="subtle" onClick={() => navigate('/gk-notes')}>Check GK Notes</Button>
+                  </Card>
+                ) : (
+                  <SimpleGrid cols={{ base: 1, md: 2 }}>
+                    {gkNotes.map((note) => (
+                      <Card key={note._id} withBorder radius="md">
+                        <Stack gap="xs">
+                          <Group justify="space-between" align="flex-start">
+                            <Title order={4}>{note.title}</Title>
+                            <Badge variant="light">{note.knowledgeScope}</Badge>
+                          </Group>
+                          {note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>}
+                          <Text size="sm" lineClamp={3}>{note.summary}</Text>
+                          {note.summaryNepali && <Text size="sm" c="dimmed" lineClamp={2}>{note.summaryNepali}</Text>}
+                          <Text size="xs" c="dimmed">{note.sections?.length ?? 0} learning sections</Text>
+                          <Button variant="light" onClick={() => navigate('/gk-notes')}>Read learning notes</Button>
                         </Stack>
                       </Card>
                     ))}
