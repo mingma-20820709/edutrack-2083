@@ -37,7 +37,10 @@ interface GkOperationsSummary {
   pendingQuestions: number | null;
   pendingKnowledgeRecords: number | null;
   openReports: number | null;
-  publishedNotes: number | null;
+  totalNotes: number | null;
+  pendingComparisons: number | null;
+  pendingEntities: number | null;
+  pendingRelationships: number | null;
 }
 interface CountResponse {
   total?: number;
@@ -90,6 +93,9 @@ export function PlatformDashboardPage() {
       api.get<CountResponse>('/gk/knowledge-records', { params: { verificationStatus: 'needs_review', page: 1, limit: 1 } }),
       api.get<CountResponse>('/gk/question-reports', { params: { status: 'open', page: 1, limit: 1 } }),
       api.get<CountResponse>('/gk/notes', { params: { page: 1, limit: 1 } }),
+      api.get<CountResponse>('/gk/comparisons/snapshots', { params: { publicationStatus: 'pending', page: 1, limit: 1 } }),
+      api.get<CountResponse>('/gk/entities', { params: { publicationStatus: 'pending', page: 1, limit: 1 } }),
+      api.get<CountResponse>('/gk/entity-relationships', { params: { publicationStatus: 'pending', page: 1, limit: 1 } }),
     ]).then((requests) => {
       if (!active) return;
       const total = (result: PromiseSettledResult<{ data: CountResponse }>) => {
@@ -101,7 +107,10 @@ export function PlatformDashboardPage() {
         pendingQuestions: total(requests[0]),
         pendingKnowledgeRecords: total(requests[1]),
         openReports: total(requests[2]),
-        publishedNotes: total(requests[3]),
+        totalNotes: total(requests[3]),
+        pendingComparisons: total(requests[4]),
+        pendingEntities: total(requests[5]),
+        pendingRelationships: total(requests[6]),
       });
     }).finally(() => { if (active) setGkOperationsLoading(false); });
     return () => { active = false; };
@@ -175,6 +184,22 @@ export function PlatformDashboardPage() {
             </div>
             <Badge color="teal" variant="light">Platform owned</Badge>
           </Group>
+          <SimpleGrid cols={{ base: 1, sm: 2, xl: 4 }} spacing="sm" mb="md">
+            {[
+              { label: 'Questions awaiting review', value: gkOperations?.pendingQuestions, href: '/platform/gk-bank' },
+              { label: 'Knowledge needing verification', value: gkOperations?.pendingKnowledgeRecords, href: '/platform/gk-knowledge' },
+              { label: 'Open correction reports', value: gkOperations?.openReports, href: '/platform/gk-reports' },
+              { label: 'GK Notes in library', value: gkOperations?.totalNotes, href: '/platform/gk-notes' },
+              { label: 'Comparison snapshots pending', value: gkOperations?.pendingComparisons, href: '/platform/gk-comparisons' },
+              { label: 'Master entities pending', value: gkOperations?.pendingEntities, href: '/platform/gk-master-data' },
+              { label: 'Entity relationships pending', value: gkOperations?.pendingRelationships, href: '/platform/gk-master-data' },
+            ].map((item) => (
+              <Card key={item.label} component={Link} to={item.href} withBorder radius="md" p="sm" style={{ textDecoration: 'none' }}>
+                <Text size="xs" c="dimmed" fw={600}>{item.label}</Text>
+                <Title order={3} mt={4}>{gkOperationsLoading || item.value === null || item.value === undefined ? '—' : number(item.value)}</Title>
+              </Card>
+            ))}
+          </SimpleGrid>
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
             <Button component={Link} to="/platform/gk-comparisons" variant="light" leftSection={<IconChartBar size={16} />}>
               Comparisons & question generation
@@ -188,8 +213,14 @@ export function PlatformDashboardPage() {
             <Button component={Link} to="/platform/gk-bank" variant="light" leftSection={<IconChartBar size={16} />}>
               Review GK questions
             </Button>
+            <Button component={Link} to="/platform/gk-notes" variant="light" leftSection={<IconSchool size={16} />}>
+              Edit and publish GK Notes
+            </Button>
+            <Button component={Link} to="/platform/gk-reports" variant="light" leftSection={<IconBell size={16} />}>
+              Resolve GK reports
+            </Button>
           </SimpleGrid>
-          <Text size="xs" c="dimmed" mt="sm">Schools can browse published questions; only Platform Admin can create, verify, approve, reject or archive canonical content.</Text>
+          <Text size="xs" c="dimmed" mt="sm">Queue counts come from the platform-only global GK APIs. A dash means that the specific count could not be loaded; it is not treated as zero.</Text>
         </Card>
 
         <Card radius="lg" p="lg" className="platform-panel">
