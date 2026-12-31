@@ -35,6 +35,35 @@ type StudentQuizResult = {
   submittedAt?: string;
 };
 
+type ParentDashboard = {
+  parent: {
+    id: string;
+    displayName: string | null;
+    displayNameNepali: string | null;
+    profileImage: string | null;
+    email: string | null;
+    phoneNumber: string | null;
+  };
+  children: Array<{
+    id: string;
+    admissionNumber: string;
+    name: string;
+    nameNepali: string | null;
+    profileImage: string | null;
+    rollNumber: number | null;
+    status: string;
+    class: { name: string | null; section: string | null } | null;
+    relationship: string;
+    isPrimaryContact: boolean;
+    permissions: {
+      canViewResults: boolean;
+      canViewAttendance: boolean;
+      canReceiveNotifications: boolean;
+    };
+  }>;
+  summary: { linkedChildren: number };
+};
+
 type PaginatedQuizzes = { data: StudentQuiz[] };
 
 const statusColor = (status: string) => ({
@@ -53,6 +82,9 @@ export function PortalHomePage() {
   const [loading, setLoading] = useState(true);
   const [selectionPins, setSelectionPins] = useState<Record<string, string>>({});
   const [joiningQuizId, setJoiningQuizId] = useState<string | null>(null);
+  const [parentDashboard, setParentDashboard] = useState<ParentDashboard | null>(null);
+  const [parentLoading, setParentLoading] = useState(false);
+
 
   const loadStudentPortal = useCallback(async () => {
     if (user?.role !== 'student') return;
@@ -79,6 +111,27 @@ export function PortalHomePage() {
     const refresh = window.setInterval(() => void loadStudentPortal(), 15_000);
     return () => window.clearInterval(refresh);
   }, [loadStudentPortal]);
+
+  useEffect(() => {
+    if (user?.role !== 'parent') return;
+    let active = true;
+    setParentLoading(true);
+    api.get<ParentDashboard>('/parent-students/me/profile')
+      .then((response) => {
+        if (active) setParentDashboard(response.data);
+      })
+      .catch(() => {
+        if (active) notifications.show({
+          title: 'Could not load your family dashboard',
+          message: 'Please refresh the page or contact your school administrator.',
+          color: 'red',
+        });
+      })
+      .finally(() => {
+        if (active) setParentLoading(false);
+      });
+    return () => { active = false; };
+  }, [user?.role]);
 
   const openStudentQuiz = async (quiz: StudentQuiz) => {
     if (quiz.status !== 'live') return;
@@ -259,18 +312,97 @@ export function PortalHomePage() {
 
   return (
     <div className="page">
-      <Card withBorder radius="md" p="xl" maw={680} mx="auto" mt="xl">
-        <Text c="dimmed" size="sm" tt="capitalize">{user?.role} portal</Text>
-        <Title order={2} mt="xs">Welcome to EduTrack</Title>
-        <Text c="dimmed" mt="sm">
-          Your account is signed in. The {user?.role} workspace is not available yet.
-          Contact your school administrator if you need access to another area.
-        </Text>
-        <Group mt="xl">
-          <Button variant="light" onClick={() => navigate('/my-timetable')}>View timetable</Button>
+      <Stack gap="xl">
+        <Group justify="space-between" align="flex-start">
+          <div>
+            <Text c="dimmed" size="sm">PARENT PORTAL</Text>
+            <Title order={2}>Family dashboard</Title>
+            <Text c="dimmed" mt={4}>
+              {parentDashboard?.parent.displayName
+                ? `Welcome, ${parentDashboard.parent.displayName}. View the children linked to your account.`
+                : 'View the children linked to your parent account.'}
+            </Text>
+          </div>
           <Button variant="default" onClick={() => void signOutParent()}>Sign out</Button>
         </Group>
-      </Card>
+
+        {parentLoading ? (
+          <Card withBorder radius="md"><Text c="dimmed">Loading your linked children…</Text></Card>
+        ) : parentDashboard ? (
+          <>
+            <SimpleGrid cols={{ base: 1, sm: 3 }}>
+              <Card withBorder radius="md">
+                <Text size="sm" c="dimmed">Linked children</Text>
+                <Title order={2}>{parentDashboard.summary.linkedChildren}</Title>
+              </Card>
+              <Card withBorder radius="md">
+                <Text size="sm" c="dimmed">Account</Text>
+                <Title order={4}>{parentDashboard.parent.displayName || 'Parent account'}</Title>
+                <Text size="xs" c="dimmed">{parentDashboard.parent.phoneNumber || parentDashboard.parent.email || 'Contact details not provided'}</Text>
+              </Card>
+              <Card withBorder radius="md">
+                <Text size="sm" c="dimmed">Portal access</Text>
+                <Title order={4}>Active</Title>
+                <Text size="xs" c="dimmed">Showing active parent-student links only.</Text>
+              </Card>
+            </SimpleGrid>
+
+            <section>
+              <Group justify="space-between" mb="sm">
+                <Title order={3}>My children</Title>
+                <Badge variant="light">{parentDashboard.children.length} linked</Badge>
+              </Group>
+              {parentDashboard.children.length === 0 ? (
+                <Card withBorder radius="md">
+                  <Text fw={600}>No children linked yet</Text>
+                  <Text c="dimmed" size="sm" mt={4}>Please contact your school administrator to link your child to this account.</Text>
+                </Card>
+              ) : (
+                <SimpleGrid cols={{ base: 1, md: 2 }}>
+                  {parentDashboard.children.map((child) => (
+                    <Card key={child.id} withBorder radius="md">
+                      <Stack gap="sm">
+                        <Group justify="space-between" align="flex-start">
+                          <div>
+                            <Title order={4}>{child.name}</Title>
+                            {child.nameNepali && <Text size="sm" c="dimmed">{child.nameNepali}</Text>}
+                          </div>
+                          <Badge color={child.status === 'active' ? 'green' : 'gray'}>{child.status}</Badge>
+                        </Group>
+                        <Group gap="xs">
+                          <Badge variant="outline">{child.class ? [child.class.name, child.class.section].filter(Boolean).join(' · ') : 'Class not assigned'}</Badge>
+                          {child.rollNumber !== null && <Badge variant="outline">Roll {child.rollNumber}</Badge>}
+                          <Badge variant="light">{child.relationship.replaceAll('_', ' ')}</Badge>
+                        </Group>
+                        <Text size="xs" c="dimmed">Admission no. {child.admissionNumber}</Text>
+                        <Divider />
+                        <Text size="sm" fw={600}>Your access permissions</Text>
+                        <Group gap="xs">
+                          <Badge color={child.permissions.canViewAttendance ? 'green' : 'gray'} variant="light">
+                            Attendance {child.permissions.canViewAttendance ? 'available' : 'restricted'}
+                          </Badge>
+                          <Badge color={child.permissions.canViewResults ? 'green' : 'gray'} variant="light">
+                            Results {child.permissions.canViewResults ? 'available' : 'restricted'}
+                          </Badge>
+                          <Badge color={child.permissions.canReceiveNotifications ? 'green' : 'gray'} variant="light">
+                            Notifications {child.permissions.canReceiveNotifications ? 'on' : 'off'}
+                          </Badge>
+                        </Group>
+                      </Stack>
+                    </Card>
+                  ))}
+                </SimpleGrid>
+              )}
+            </section>
+          </>
+        ) : (
+          <Card withBorder radius="md">
+            <Text fw={600}>Family dashboard is temporarily unavailable</Text>
+            <Text c="dimmed" size="sm" mt={4}>Refresh the page or contact your school administrator if this continues.</Text>
+            <Button mt="md" variant="light" onClick={() => window.location.reload()}>Retry</Button>
+          </Card>
+        )}
+      </Stack>
     </div>
   );
 }
