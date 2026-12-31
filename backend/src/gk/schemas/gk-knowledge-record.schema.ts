@@ -10,8 +10,11 @@ export const GK_ATTRIBUTE_SEMANTIC_TYPES = ['PERSON', 'COUNTRY', 'PROVINCE', 'DI
 
 @Schema({ _id: false })
 export class GkKnowledgeLabel {
-  @Prop({ required: true, trim: true, maxlength: 300 }) value: string;
-  @Prop({ trim: true, maxlength: 300 }) valueNepali?: string;
+  @Prop({ type: String, required: true, trim: true, maxlength: 300 })
+  value: string;
+
+  @Prop({ type: String, trim: true, maxlength: 300 })
+  valueNepali?: string;
 }
 export const GkKnowledgeLabelSchema = SchemaFactory.createForClass(GkKnowledgeLabel);
 
