@@ -11,6 +11,7 @@ type SeedEntity = {
   description: string; sourceCodes: string[];
 };
 type SeedRelationship = { fromCode: string; relationshipType: string; toCode: string; sourceCodes: string[]; properties?: Record<string, unknown> };
+type SeedAdministrativeProfile = { areaCode: string; countryCode: string; parentCode: string; administrativeLevel: 'PROVINCE'; officialCode: string; sourceCodes: string[] };
 
 const BATCH = 'nepal-master-data-batch-01';
 const sources: SeedSource[] = [
@@ -167,6 +168,32 @@ async function main() {
   for (const source of sources) if (!sourceIds.has(source.sourceCode)) sourceIds.set(source.sourceCode, new Types.ObjectId());
   for (const entity of entities) if (!entityIds.has(entity.entityCode)) entityIds.set(entity.entityCode, new Types.ObjectId());
 
+  const administrativeProfiles: SeedAdministrativeProfile[] = provinces.map((province, index) => ({
+    areaCode: province.code,
+    countryCode: 'NPL',
+    parentCode: 'NPL',
+    administrativeLevel: 'PROVINCE',
+    officialCode: String(index + 1),
+    sourceCodes: ['NEPAL_LAW_COMMISSION_CONSTITUTION', 'NSO_POPULATION_COMPOSITION_2021'],
+  }));
+  const profileFilters = administrativeProfiles.map((item) => ({
+    administrativeAreaEntityId: entityIds.get(item.areaCode),
+  }));
+  const existingProfiles = profileFilters.length
+    ? await db.collection('gk_administrative_area_profiles').find({ $or: profileFilters }).toArray() : [];
+  const profileDefinitions = new Map(administrativeProfiles.map((item) => [String(entityIds.get(item.areaCode)), item]));
+  const incompatibleProfiles = existingProfiles.filter((row) => {
+    const expected = profileDefinitions.get(String(row.administrativeAreaEntityId));
+    return expected && (
+      String(row.countryEntityId) !== String(entityIds.get(expected.countryCode)) ||
+      row.administrativeLevel !== expected.administrativeLevel ||
+      String(row.parentAreaEntityId ?? '') !== String(entityIds.get(expected.parentCode)) ||
+      String(row.officialCode ?? '') !== expected.officialCode
+    );
+  });
+  if (incompatibleProfiles.length) throw new Error('Existing administrative-area profiles conflict with canonical province definitions: ' + incompatibleProfiles.map((row) => String(row.administrativeAreaEntityId)).join(', '));
+  const existingProfileEntityIds = new Set(existingProfiles.map((row) => String(row.administrativeAreaEntityId)));
+
   const relationshipFilters = relationships.map((item) => ({
     fromEntityId: entityIds.get(item.fromCode), relationshipType: item.relationshipType,
     toEntityId: entityIds.get(item.toCode), validFrom: null,
@@ -187,6 +214,7 @@ async function main() {
     sources: { total: sources.length, readyToCreate: sources.filter((item) => !existingSources.some((row) => row.sourceCode === item.sourceCode)).length },
     entities: { total: entities.length, readyToCreate: entities.filter((item) => !existingEntities.some((row) => row.entityCode === item.entityCode)).length },
     relationships: { total: relationships.length, readyToCreate: missingRelationships.length },
+    administrativeAreaProfiles: { total: administrativeProfiles.length, readyToCreate: administrativeProfiles.filter((item) => !existingProfileEntityIds.has(String(entityIds.get(item.areaCode)))).length },
     plannedEntityCodes: entities.map((item) => item.entityCode),
     plannedRelationshipTypes: relationships.map((item) => item.fromCode + ' ' + item.relationshipType + ' ' + item.toCode),
     safety: 'No existing records are overwritten or deleted. New sources are active but entities and relationships remain pending/unverified. No facts or questions are generated.',
@@ -224,6 +252,24 @@ async function main() {
 
     const persistedEntities = await entityCollection.find({ entityCode: { $in: entities.map((item) => item.entityCode) } }).toArray();
     const persistedEntityIds = new Map<string, Types.ObjectId>(persistedEntities.map((item) => [item.entityCode, item._id as Types.ObjectId]));
+    const administrativeProfileOps = administrativeProfiles.map((profile) => ({
+      updateOne: {
+        filter: { administrativeAreaEntityId: persistedEntityIds.get(profile.areaCode) },
+        update: { $setOnInsert: {
+          administrativeAreaEntityId: persistedEntityIds.get(profile.areaCode),
+          countryEntityId: persistedEntityIds.get(profile.countryCode),
+          administrativeLevel: profile.administrativeLevel,
+          parentAreaEntityId: persistedEntityIds.get(profile.parentCode),
+          officialCode: profile.officialCode,
+          sourceIds: profile.sourceCodes.map((code) => persistedSourceIds.get(code)).filter(Boolean),
+          verificationStatus: 'unverified', publicationStatus: 'pending',
+          createdAt: now, updatedAt: now,
+        } },
+        upsert: true,
+      },
+    }));
+    if (administrativeProfileOps.length) await db.collection('gk_administrative_area_profiles').bulkWrite(administrativeProfileOps, { ordered: true });
+
     const relationOps = relationships.map((relation) => ({
       updateOne: {
         filter: {
@@ -245,7 +291,7 @@ async function main() {
       },
     }));
     if (relationOps.length) await relationshipCollection.bulkWrite(relationOps, { ordered: true });
-    console.log('Inserted or confirmed source registry, entity and relationship seed records. All entity and relationship records remain pending/unverified.');
+    console.log('Inserted or confirmed source registry, entity, administrative-area profile and relationship seed records. All new entity, profile and relationship records remain pending/unverified.');
   } else {
     console.log('Dry-run only. No database writes were made.');
   }
