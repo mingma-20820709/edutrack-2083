@@ -116,9 +116,18 @@ export class ParentStudentsService {
       }).lean().exec();
 
     const children = links.flatMap((link) => {
-      const student = link.studentId as unknown as
-        | (Student & { _id: Types.ObjectId; currentClassId?: { className?: string; section?: string } | Types.ObjectId })
-        | null;
+      const student = link.studentId as unknown as {
+        _id: Types.ObjectId;
+        admissionNumber: string;
+        firstName: string;
+        middleName?: string;
+        lastName: string;
+        nameNepali?: string;
+        profileImage?: string;
+        rollNumber?: number;
+        status: StudentStatus;
+        currentClassId?: { className?: string; section?: string } | Types.ObjectId;
+      } | null;
       if (!student || !student._id) return [];
       const currentClass = student.currentClassId && typeof student.currentClassId === 'object'
         && 'className' in student.currentClassId
