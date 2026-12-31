@@ -1,0 +1,98 @@
+import mongoose from 'mongoose';
+
+const normalize = (value: unknown) => String(value ?? '').normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+
+async function main() {
+  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
+  await mongoose.connect(process.env.MONGODB_URI);
+  const db = mongoose.connection.db;
+  if (!db) throw new Error('Database connection was not established.');
+
+  const entities = await db.collection('gk_entities').find(
+    { knowledgeScope: 'NEPAL' },
+    { projection: { _id: 1, entityCode: 1, slug: 1, entityType: 1, names: 1, lifecycleStatus: 1, verificationStatus: 1, publicationStatus: 1, sourceIds: 1 } },
+  ).toArray();
+  const sources = await db.collection('gk_sources').find({}, { projection: { _id: 1, sourceCode: 1, status: 1 } }).toArray();
+  const relationships = await db.collection('gk_entity_relationships').find({}, {
+    projection: { _id: 1, fromEntityId: 1, toEntityId: 1, relationshipType: 1, verificationStatus: 1, publicationStatus: 1, sourceIds: 1 },
+  }).toArray();
+  const facts = await db.collection('gk_knowledge_records').find(
+    { knowledgeScope: 'NEPAL' },
+    { projection: { _id: 1, title: 1, subjectEntityId: 1, objectEntityId: 1, geographicScope: 1, sources: 1, status: 1, verificationStatus: 1, measurement: 1 } },
+  ).toArray();
+
+  const entityIds = new Set(entities.map((row) => String(row._id)));
+  const sourceIds = new Set(sources.map((row) => String(row._id)));
+  const allEntityIds = new Set((await db.collection('gk_entities').find({}, { projection: { _id: 1 } }).toArray()).map((row) => String(row._id)));
+  const allSourceIds = sourceIds;
+
+  const lifecycle = (rows: any[], key: string) => rows.reduce((result, row) => {
+    const value = String(row[key] ?? 'missing');
+    result[value] = (result[value] ?? 0) + 1;
+    return result;
+  }, {} as Record<string, number>);
+
+  const duplicateNames = new Map<string, string[]>();
+  for (const entity of entities) {
+    const key = [entity.entityType, normalize(entity.names?.primary)].join('|');
+    duplicateNames.set(key, [...(duplicateNames.get(key) ?? []), entity.entityCode]);
+  }
+  const duplicateNameGroups = [...duplicateNames.entries()].filter(([, codes]) => codes.length > 1)
+    .map(([key, codes]) => ({ key, entityCodes: codes }));
+
+  const missingEntitySources = entities.filter((row) => !(row.sourceIds ?? []).length).map((row) => row.entityCode);
+  const danglingEntitySources = entities.flatMap((row) => (row.sourceIds ?? [])
+    .filter((id: any) => !allSourceIds.has(String(id))).map((id: any) => ({ entityCode: row.entityCode, sourceId: String(id) })));
+  const danglingRelationships = relationships.filter((row) =>
+    !allEntityIds.has(String(row.fromEntityId)) || !allEntityIds.has(String(row.toEntityId)));
+  const danglingRelationshipSources = relationships.flatMap((row) => (row.sourceIds ?? [])
+    .filter((id: any) => !allSourceIds.has(String(id))).map((id: any) => ({ relationshipId: String(row._id), sourceId: String(id) })));
+  const danglingFactEntities = facts.flatMap((row) => [row.subjectEntityId, row.objectEntityId,
+    row.geographicScope?.continentEntityId, row.geographicScope?.countryEntityId,
+    row.geographicScope?.administrativeAreaEntityId, row.geographicScope?.locationEntityId]
+    .filter((id: any) => id && !allEntityIds.has(String(id)))
+    .map((id: any) => ({ factId: String(row._id), title: row.title, entityId: String(id) })));
+
+  const provinces = entities.filter((row) => row.entityType === 'ADMINISTRATIVE_AREA' &&
+    relationships.some((relation) => String(relation.fromEntityId) === String(row._id) &&
+      relation.relationshipType === 'PART_OF' && entities.some((parent) =>
+        String(parent._id) === String(relation.toEntityId) && parent.entityCode === 'NPL')));
+  const administrativeAreas = entities.filter((row) => row.entityType === 'ADMINISTRATIVE_AREA');
+  const factsWithoutSources = facts.filter((row) => !(row.sources ?? []).some((source: any) => source.name && source.url));
+  const output = {
+    mode: 'read-only-audit',
+    totals: { nepalEntities: entities.length, sources: sources.length, relationships: relationships.length, nepalFacts: facts.length },
+    entityTypes: lifecycle(entities, 'entityType'),
+    entityLifecycle: lifecycle(entities, 'lifecycleStatus'),
+    entityVerification: lifecycle(entities, 'verificationStatus'),
+    entityPublication: lifecycle(entities, 'publicationStatus'),
+    relationshipVerification: lifecycle(relationships, 'verificationStatus'),
+    relationshipPublication: lifecycle(relationships, 'publicationStatus'),
+    factStatus: lifecycle(facts, 'status'),
+    factVerification: lifecycle(facts, 'verificationStatus'),
+    geographicCoverage: {
+      administrativeAreaEntities: administrativeAreas.length,
+      provinceEntitiesLinkedToNepal: provinces.length,
+      districtEntities: administrativeAreas.filter((row) => /district/i.test(row.names?.primary ?? '') || /^NPL-D/i.test(row.entityCode ?? '')).length,
+      localLevelEntities: administrativeAreas.filter((row) => /municipality|rural municipality|metropolitan|sub metropolitan/i.test(row.names?.primary ?? '') || /^NPL-(MUN|RM|MET)/i.test(row.entityCode ?? '')).length,
+    },
+    integrity: {
+      entitiesWithoutSources: missingEntitySources,
+      entitySourceReferencesMissing: danglingEntitySources,
+      relationshipsWithMissingEndpoint: danglingRelationships.map((row) => String(row._id)),
+      relationshipSourceReferencesMissing: danglingRelationshipSources,
+      factsWithMissingEntityReferences: danglingFactEntities,
+      factsWithoutTraceableEmbeddedSources: factsWithoutSources.map((row) => ({ id: String(row._id), title: row.title })),
+      duplicateEntityNames: duplicateNameGroups,
+    },
+    note: 'Read-only audit. No records are inserted, updated, or deleted. Counts include unpublished records.',
+  };
+  console.log(JSON.stringify(output, null, 2));
+}
+
+main().catch((error: unknown) => {
+  console.error('Nepal GK audit failed:', error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+}).finally(async () => {
+  await mongoose.disconnect();
+});
