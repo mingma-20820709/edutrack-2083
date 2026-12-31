@@ -57,14 +57,23 @@ async function main() {
       relation.relationshipType === 'PART_OF' && entities.some((parent) =>
         String(parent._id) === String(relation.toEntityId) && parent.entityCode === 'NPL')));
   const administrativeAreas = entities.filter((row) => row.entityType === 'ADMINISTRATIVE_AREA');
+  const expectedProvinceCodes = ['NPL-P1', 'NPL-P2', 'NPL-P3', 'NPL-P4', 'NPL-P5', 'NPL-P6', 'NPL-P7'];
+  const existingEntityCodes = new Set(entities.map((row) => String(row.entityCode ?? '')));
+  const relationshipTypes = relationships.reduce((result, row) => {
+    const value = String(row.relationshipType ?? 'missing');
+    result[value] = (result[value] ?? 0) + 1;
+    return result;
+  }, {} as Record<string, number>);
   const factsWithoutSources = facts.filter((row) => !(row.sources ?? []).some((source: any) => source.name && source.url));
   const output = {
     mode: 'read-only-audit',
     totals: { nepalEntities: entities.length, sources: sources.length, relationships: relationships.length, nepalFacts: facts.length },
+    sourceStatus: lifecycle(sources, 'status'),
     entityTypes: lifecycle(entities, 'entityType'),
     entityLifecycle: lifecycle(entities, 'lifecycleStatus'),
     entityVerification: lifecycle(entities, 'verificationStatus'),
     entityPublication: lifecycle(entities, 'publicationStatus'),
+    relationshipTypes,
     relationshipVerification: lifecycle(relationships, 'verificationStatus'),
     relationshipPublication: lifecycle(relationships, 'publicationStatus'),
     factStatus: lifecycle(facts, 'status'),
@@ -72,6 +81,8 @@ async function main() {
     geographicCoverage: {
       administrativeAreaEntities: administrativeAreas.length,
       provinceEntitiesLinkedToNepal: provinces.length,
+      expectedProvinceCodes,
+      missingProvinceCodes: expectedProvinceCodes.filter((code) => !existingEntityCodes.has(code)),
       districtEntities: administrativeAreas.filter((row) => /district/i.test(row.names?.primary ?? '') || /^NPL-D/i.test(row.entityCode ?? '')).length,
       localLevelEntities: administrativeAreas.filter((row) => /municipality|rural municipality|metropolitan|sub metropolitan/i.test(row.names?.primary ?? '') || /^NPL-(MUN|RM|MET)/i.test(row.entityCode ?? '')).length,
     },
