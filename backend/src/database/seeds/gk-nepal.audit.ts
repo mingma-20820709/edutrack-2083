@@ -21,7 +21,6 @@ async function main() {
     { projection: { _id: 1, title: 1, subjectEntityId: 1, objectEntityId: 1, geographicScope: 1, sources: 1, status: 1, verificationStatus: 1, measurement: 1 } },
   ).toArray();
 
-  const entityIds = new Set(entities.map((row) => String(row._id)));
   const sourceIds = new Set(sources.map((row) => String(row._id)));
   const allEntityIds = new Set((await db.collection('gk_entities').find({}, { projection: { _id: 1 } }).toArray()).map((row) => String(row._id)));
   const allSourceIds = sourceIds;
