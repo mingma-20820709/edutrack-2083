@@ -53,6 +53,7 @@ export function PlatformGkMasterDataPage() {
     entities: [], profiles: [], areas: [], languages: [], currencies: [], memberships: [], geography: [], communities: [],
   });
   const [loading, setLoading] = useState(true);
+  const [reviewFilter, setReviewFilter] = useState<string | null>('pending');
   const [saving, setSaving] = useState(false);
   const [opened, setOpened] = useState(false);
   const [entityOpened, setEntityOpened] = useState(false);
@@ -339,6 +340,7 @@ export function PlatformGkMasterDataPage() {
   const statusCell = (row: RecordRow, tab: TabKey) => (
     <Group gap={5} wrap="nowrap">
       <Badge color={row.verificationStatus === 'verified' ? 'teal' : 'yellow'} variant="light">{row.verificationStatus || 'unverified'}</Badge>
+      <Badge color={row.publicationStatus === 'published' ? 'teal' : row.publicationStatus === 'rejected' ? 'red' : 'orange'} variant="outline">{row.publicationStatus || 'pending'}</Badge>
       {row.publicationStatus !== 'published' && (
         <>
           <Button size="compact-xs" color="teal" variant="light" leftSection={<IconCheck size={12} />} onClick={() => void review(tab, row, 'approved')}>Approve</Button>
@@ -352,7 +354,15 @@ export function PlatformGkMasterDataPage() {
     .map((source) => ({ value: source._id, label: `${source.sourceCode} · ${source.title} — ${source.publisher}` })), [sources]);
 
   const renderTable = () => {
-    const data = rows[activeTab];
+    const data = rows[activeTab].filter((row) => {
+      if (!reviewFilter) return true;
+      if (reviewFilter === 'pending') return row.publicationStatus === 'pending';
+      if (reviewFilter === 'needs_review') return row.verificationStatus === 'needs_review' || row.verificationStatus === 'unverified';
+      if (reviewFilter === 'verified') return row.verificationStatus === 'verified';
+      if (reviewFilter === 'published') return row.publicationStatus === 'published';
+      if (reviewFilter === 'rejected') return row.publicationStatus === 'rejected';
+      return true;
+    });
     const head = activeTab === 'entities'
       ? ['Entity', 'Type', 'Scope', 'Entity code', 'Slug', 'Review']
       : activeTab === 'profiles'
@@ -388,7 +398,7 @@ export function PlatformGkMasterDataPage() {
                           : [entityName(row.communityEntityId), (row.countryEntityIds || []).map((id: string) => entityName(id)).join(', ') || '—', (row.languageEntityIds || []).map((id: string) => entityName(id)).join(', ') || '—', String((row.classificationClaims || []).length), String((row.populationClaims || []).length)];
               return <Table.Tr key={row._id}>{cells.map((cell, index) => <Table.Td key={index}><Text size="sm">{cell || '—'}</Text></Table.Td>)}<Table.Td><Stack gap={5}><Button size="compact-xs" variant="subtle" onClick={() => void showLinkedNotes(row, activeTab)}>Linked notes</Button>{statusCell(row, activeTab)}</Stack></Table.Td></Table.Tr>;
             })}
-            {!data.length && <Table.Tr><Table.Td colSpan={head.length}><Text c="dimmed" ta="center" py="lg">No records found in this section yet.</Text></Table.Td></Table.Tr>}
+            {!data.length && <Table.Tr><Table.Td colSpan={head.length}><Text c="dimmed" ta="center" py="lg">No records match this review filter.</Text></Table.Td></Table.Tr>}
           </Table.Tbody>
         </Table>
       </Table.ScrollContainer>
@@ -500,6 +510,16 @@ export function PlatformGkMasterDataPage() {
 
       {error && <Alert color="red" title="Data could not be loaded" mb="md">{error}</Alert>}
       <Card withBorder radius="lg" p="md">
+        <Group justify="space-between" mb="md" align="end">
+          <div><Text fw={600}>Master-data review queue</Text><Text size="xs" c="dimmed">Filter records by verification and publication lifecycle.</Text></div>
+          <Select label="Review status" value={reviewFilter} onChange={setReviewFilter} clearable data={[
+            { value: 'pending', label: 'Pending publication review' },
+            { value: 'needs_review', label: 'Unverified / needs review' },
+            { value: 'verified', label: 'Verified' },
+            { value: 'published', label: 'Published' },
+            { value: 'rejected', label: 'Rejected' },
+          ]} />
+        </Group>
         <Tabs value={activeTab} onChange={(value) => setActiveTab((value as TabKey) || 'profiles')}>
           <Tabs.List mb="md">
             {(Object.keys(tabLabels) as TabKey[]).map((tab) => <Tabs.Tab key={tab} value={tab}>{tabLabels[tab]} <Badge size="xs" variant="light" ml={5}>{rows[tab].length}</Badge></Tabs.Tab>)}
