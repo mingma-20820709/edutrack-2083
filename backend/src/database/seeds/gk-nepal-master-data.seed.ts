@@ -11,7 +11,7 @@ type SeedEntity = {
   description: string; sourceCodes: string[];
 };
 type SeedRelationship = { fromCode: string; relationshipType: string; toCode: string; sourceCodes: string[]; properties?: Record<string, unknown> };
-type SeedAdministrativeProfile = { areaCode: string; countryCode: string; parentCode: string; administrativeLevel: 'PROVINCE'; officialCode: string; sourceCodes: string[] };
+type SeedAdministrativeProfile = { areaCode: string; countryCode: string; administrativeLevel: 'PROVINCE'; officialCode: string; sourceCodes: string[] };
 
 const BATCH = 'nepal-master-data-batch-01';
 const sources: SeedSource[] = [
@@ -171,9 +171,8 @@ async function main() {
   const administrativeProfiles: SeedAdministrativeProfile[] = provinces.map((province, index) => ({
     areaCode: province.code,
     countryCode: 'NPL',
-    parentCode: 'NPL',
     administrativeLevel: 'PROVINCE',
-    officialCode: String(index + 1),
+    officialCode: `NP-P${index + 1}`,
     sourceCodes: ['NEPAL_LAW_COMMISSION_CONSTITUTION', 'NSO_POPULATION_COMPOSITION_2021'],
   }));
   const profileFilters = administrativeProfiles.map((item) => ({
@@ -187,7 +186,6 @@ async function main() {
     return expected && (
       String(row.countryEntityId) !== String(entityIds.get(expected.countryCode)) ||
       row.administrativeLevel !== expected.administrativeLevel ||
-      String(row.parentAreaEntityId ?? '') !== String(entityIds.get(expected.parentCode)) ||
       String(row.officialCode ?? '') !== expected.officialCode
     );
   });
@@ -259,7 +257,6 @@ async function main() {
           administrativeAreaEntityId: persistedEntityIds.get(profile.areaCode),
           countryEntityId: persistedEntityIds.get(profile.countryCode),
           administrativeLevel: profile.administrativeLevel,
-          parentAreaEntityId: persistedEntityIds.get(profile.parentCode),
           officialCode: profile.officialCode,
           sourceIds: profile.sourceCodes.map((code) => persistedSourceIds.get(code)).filter(Boolean),
           verificationStatus: 'unverified', publicationStatus: 'pending',
