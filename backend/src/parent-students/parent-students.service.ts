@@ -91,6 +91,74 @@ export class ParentStudentsService {
     };
   }
 
+  /**
+   * Self-service parent dashboard data. Identity comes from the authenticated
+   * JWT, and only explicitly linked, active children are returned.
+   */
+  async getMyChildren(parentUserId: string) {
+    this.validateId(parentUserId, 'parent');
+    const parent = await this.userModel.findOne({
+      _id: new Types.ObjectId(parentUserId),
+      role: UserRole.PARENT,
+      isActive: true,
+    }).select('_id displayName displayNameNepali profileImage email phoneNumber')
+      .lean().exec();
+    if (!parent) throw new NotFoundException('Active parent account not found');
+
+    const links = await this.linkModel.find({
+      parentUserId: parent._id,
+      isActive: true,
+    }).sort({ isPrimaryContact: -1, createdAt: 1, _id: 1 })
+      .populate({
+        path: 'studentId',
+        select: 'firstName middleName lastName nameNepali admissionNumber currentClassId rollNumber status profileImage',
+        populate: { path: 'currentClassId', select: 'className section' },
+      }).lean().exec();
+
+    const children = links.flatMap((link) => {
+      const student = link.studentId as unknown as
+        | (Student & { _id: Types.ObjectId; currentClassId?: { className?: string; section?: string } | Types.ObjectId })
+        | null;
+      if (!student || !student._id) return [];
+      const currentClass = student.currentClassId && typeof student.currentClassId === 'object'
+        && 'className' in student.currentClassId
+        ? student.currentClassId
+        : null;
+      return [{
+        id: student._id.toString(),
+        admissionNumber: student.admissionNumber,
+        name: [student.firstName, student.middleName, student.lastName].filter(Boolean).join(' '),
+        nameNepali: student.nameNepali ?? null,
+        profileImage: student.profileImage ?? null,
+        rollNumber: student.rollNumber ?? null,
+        status: student.status,
+        class: currentClass
+          ? { name: currentClass.className ?? null, section: currentClass.section ?? null }
+          : null,
+        relationship: link.relationship,
+        isPrimaryContact: link.isPrimaryContact,
+        permissions: {
+          canViewResults: link.canViewResults,
+          canViewAttendance: link.canViewAttendance,
+          canReceiveNotifications: link.canReceiveNotifications,
+        },
+      }];
+    });
+
+    return {
+      parent: {
+        id: parent._id.toString(),
+        displayName: parent.displayName ?? null,
+        displayNameNepali: parent.displayNameNepali ?? null,
+        profileImage: parent.profileImage ?? null,
+        email: parent.email ?? null,
+        phoneNumber: parent.phoneNumber ?? null,
+      },
+      children,
+      summary: { linkedChildren: children.length },
+    };
+  }
+
   async findAllParents(query: QueryParentsDto) {
     const page = query.page ?? 1;
     const limit = query.limit ?? 10;
