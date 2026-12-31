@@ -21,6 +21,8 @@ export class GkMasterDataService {
     const filter: Record<string, unknown> = { lifecycleStatus: 'active' };
     if (query.knowledgeScope) filter.knowledgeScope = query.knowledgeScope;
     if (query.entityType) filter.entityType = query.entityType;
+    if (includeUnpublished && query.publicationStatus) filter.publicationStatus = query.publicationStatus;
+    if (includeUnpublished && query.verificationStatus) filter.verificationStatus = query.verificationStatus;
     if (!includeUnpublished) {
       filter.verificationStatus = 'verified';
       filter.publicationStatus = 'published';
@@ -87,6 +89,8 @@ export class GkMasterDataService {
     if (query.fromEntityId) filter.fromEntityId = new Types.ObjectId(query.fromEntityId);
     if (query.toEntityId) filter.toEntityId = new Types.ObjectId(query.toEntityId);
     if (query.relationshipType) filter.relationshipType = query.relationshipType;
+    if (includeUnpublished && query.publicationStatus) filter.publicationStatus = query.publicationStatus;
+    if (includeUnpublished && query.verificationStatus) filter.verificationStatus = query.verificationStatus;
     if (!includeUnpublished) {
       filter.verificationStatus = 'verified';
       filter.publicationStatus = 'published';
