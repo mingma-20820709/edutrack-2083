@@ -30,6 +30,8 @@ export class QueryGkComparisonSnapshotsDto {
   @IsOptional() @IsString() @MaxLength(100) comparisonCode?: string;
   @IsOptional() @IsEnum(GK_COMPARISON_SCOPES) scope?: typeof GK_COMPARISON_SCOPES[number];
   @IsOptional() @IsEnum(GK_ENTITY_TYPES) entityType?: typeof GK_ENTITY_TYPES[number];
+  @IsOptional() @IsEnum(['draft', 'pending', 'published', 'rejected']) publicationStatus?: 'draft' | 'pending' | 'published' | 'rejected';
+  @IsOptional() @IsEnum(['unverified', 'verified', 'needs_review']) verificationStatus?: 'unverified' | 'verified' | 'needs_review';
   @IsOptional() @Type(() => Number) @IsNumber() page = 1;
   @IsOptional() @Type(() => Number) @IsNumber() limit = 20;
 }
