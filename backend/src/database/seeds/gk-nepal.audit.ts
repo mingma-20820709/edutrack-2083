@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-const normalize = (value: unknown) => String(value ?? '').normalize('NFKC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+const normalize = (value: unknown) => String(value ?? '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
 
 async function main() {
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
