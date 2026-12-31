@@ -17,6 +17,12 @@ import { QueryParentsDto } from './dto/query-parents.dto.js';
 export class ParentStudentsController {
   constructor(private readonly parentService: ParentStudentsService) {}
 
+  @Get('me/profile')
+  @Roles(UserRole.PARENT)
+  getMyProfile(@CurrentUser('userId') userId: string) {
+    return this.parentService.getMyChildren(userId);
+  }
+
   @Get('parents')
   findAllParents(@Query() query: QueryParentsDto) {
     return this.parentService.findAllParents(query);
