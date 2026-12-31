@@ -20,7 +20,7 @@ export const GkKnowledgeLabelSchema = SchemaFactory.createForClass(GkKnowledgeLa
 
 @Schema({ _id: false })
 export class GkKnowledgeAttribute {
-  @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 }) key: string;
+  @Prop({ type: String, required: true, trim: true, uppercase: true, maxlength: 80 }) key: string;
   @Prop({ type: String, required: true, enum: GK_ATTRIBUTE_TYPES }) valueType: typeof GK_ATTRIBUTE_TYPES[number];
   @Prop({ type: String, enum: GK_ATTRIBUTE_SEMANTIC_TYPES }) semanticType?: typeof GK_ATTRIBUTE_SEMANTIC_TYPES[number];
   @Prop({ type: String }) textValue?: string;
@@ -28,58 +28,58 @@ export class GkKnowledgeAttribute {
   @Prop({ type: Date }) dateValue?: Date;
   @Prop({ type: Date }) dateRangeStart?: Date;
   @Prop({ type: Date }) dateRangeEnd?: Date;
-  @Prop({ trim: true, maxlength: 300 }) locationName?: string;
-  @Prop({ trim: true, maxlength: 300 }) locationAddress?: string;
-  @Prop({ trim: true, maxlength: 120 }) locationCountry?: string;
+  @Prop({ type: String, trim: true, maxlength: 300 }) locationName?: string;
+  @Prop({ type: String, trim: true, maxlength: 300 }) locationAddress?: string;
+  @Prop({ type: String, trim: true, maxlength: 120 }) locationCountry?: string;
   @Prop({ type: Number, min: -90, max: 90 }) latitude?: number;
   @Prop({ type: Number, min: -180, max: 180 }) longitude?: number;
   @Prop({ type: Boolean }) booleanValue?: boolean;
   @Prop({ type: Types.ObjectId, ref: 'GkKnowledgeRecord' }) recordValue?: Types.ObjectId;
-  @Prop({ trim: true, maxlength: 300 }) displayValue?: string;
-  @Prop({ trim: true, maxlength: 300 }) displayValueNepali?: string;
+  @Prop({ type: String, trim: true, maxlength: 300 }) displayValue?: string;
+  @Prop({ type: String, trim: true, maxlength: 300 }) displayValueNepali?: string;
 }
 export const GkKnowledgeAttributeSchema = SchemaFactory.createForClass(GkKnowledgeAttribute);
 
 @Schema({ _id: false })
 export class GkKnowledgeRelationship {
-  @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 }) relationType: string;
+  @Prop({ type: String, required: true, trim: true, uppercase: true, maxlength: 80 }) relationType: string;
   @Prop({ type: Types.ObjectId, ref: 'GkKnowledgeRecord', required: true }) targetRecordId: Types.ObjectId;
   @Prop({ type: Date }) validFrom?: Date;
   @Prop({ type: Date }) validUntil?: Date;
-  @Prop({ trim: true, maxlength: 500 }) note?: string;
+  @Prop({ type: String, trim: true, maxlength: 500 }) note?: string;
 }
 export const GkKnowledgeRelationshipSchema = SchemaFactory.createForClass(GkKnowledgeRelationship);
 
 @Schema({ _id: false })
 export class GkKnowledgeSource {
-  @Prop({ required: true, trim: true, maxlength: 200 }) name: string;
-  @Prop({ trim: true, maxlength: 1500 }) url?: string;
+  @Prop({ type: String, required: true, trim: true, maxlength: 200 }) name: string;
+  @Prop({ type: String, trim: true, maxlength: 1500 }) url?: string;
   @Prop({ type: Date }) publishedAt?: Date;
-  @Prop({ trim: true, maxlength: 1000 }) locator?: string;
+  @Prop({ type: String, trim: true, maxlength: 1000 }) locator?: string;
 }
 export const GkKnowledgeSourceSchema = SchemaFactory.createForClass(GkKnowledgeSource);
 
 @Schema({ _id: false })
 export class GkKnowledgeMeasurement {
-  @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 })
+  @Prop({ type: String, required: true, trim: true, uppercase: true, maxlength: 80 })
   metric: string;
 
   @Prop({ type: Number, required: true })
   value: number;
 
-  @Prop({ required: true, trim: true, maxlength: 40 })
+  @Prop({ type: String, required: true, trim: true, maxlength: 40 })
   unit: string;
 
   @Prop({ type: Number })
   normalizedValue?: number;
 
-  @Prop({ trim: true, maxlength: 40 })
+  @Prop({ type: String, trim: true, maxlength: 40 })
   normalizedUnit?: string;
 
-  @Prop({ trim: true, maxlength: 500 })
+  @Prop({ type: String, trim: true, maxlength: 500 })
   measurementMethod?: string;
 
-  @Prop({ trim: true, maxlength: 1000 })
+  @Prop({ type: String, trim: true, maxlength: 1000 })
   measurementContext?: string;
 
   @Prop({ type: Date })
@@ -112,18 +112,18 @@ export class GkKnowledgeRecord {
   @Prop({ type: String, enum: ['global'], default: 'global', required: true }) scope: 'global';
   @Prop({ type: String, required: true, enum: GK_KNOWLEDGE_SCOPES }) knowledgeScope: typeof GK_KNOWLEDGE_SCOPES[number];
   @Prop({ type: Types.ObjectId, ref: 'GkEntity', index: true }) subjectEntityId?: Types.ObjectId;
-  @Prop({ trim: true, uppercase: true, maxlength: 100, index: true }) predicate?: string;
+  @Prop({ type: String, trim: true, uppercase: true, maxlength: 100, index: true }) predicate?: string;
   @Prop({ type: Types.ObjectId, ref: 'GkEntity', index: true }) objectEntityId?: Types.ObjectId;
   @Prop({ type: GkKnowledgeMeasurementSchema }) measurement?: GkKnowledgeMeasurement;
   @Prop({ type: GkKnowledgeGeographicScopeSchema }) geographicScope?: GkKnowledgeGeographicScope;
   @Prop({ type: Types.ObjectId, ref: 'GkCategory', required: true }) categoryId: Types.ObjectId;
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' }) subcategoryId?: Types.ObjectId;
   @Prop({ type: Types.ObjectId, ref: 'GkCategory' }) topicId?: Types.ObjectId;
-  @Prop({ required: true, trim: true, uppercase: true, maxlength: 80 }) recordType: string;
-  @Prop({ required: true, trim: true, maxlength: 300 }) title: string;
-  @Prop({ trim: true, maxlength: 300 }) titleNepali?: string;
-  @Prop({ trim: true, maxlength: 3000 }) description?: string;
-  @Prop({ trim: true, maxlength: 3000 }) descriptionNepali?: string;
+  @Prop({ type: String, required: true, trim: true, uppercase: true, maxlength: 80 }) recordType: string;
+  @Prop({ type: String, required: true, trim: true, maxlength: 300 }) title: string;
+  @Prop({ type: String, trim: true, maxlength: 300 }) titleNepali?: string;
+  @Prop({ type: String, trim: true, maxlength: 3000 }) description?: string;
+  @Prop({ type: String, trim: true, maxlength: 3000 }) descriptionNepali?: string;
   @Prop({ type: [String], default: [] }) aliases: string[];
   @Prop({ type: [GkKnowledgeAttributeSchema], default: [] }) attributes: GkKnowledgeAttribute[];
   @Prop({ type: [GkKnowledgeRelationshipSchema], default: [] }) relationships: GkKnowledgeRelationship[];
@@ -137,7 +137,7 @@ export class GkKnowledgeRecord {
   @Prop({ type: Types.ObjectId, ref: 'User' }) reviewedBy?: Types.ObjectId;
   @Prop({ type: Date }) reviewedAt?: Date;
   @Prop({ type: [String], default: [] }) tags: string[];
-  @Prop({ trim: true, maxlength: 80 }) seedSource?: string;
+  @Prop({ type: String, trim: true, maxlength: 80 }) seedSource?: string;
 }
 export const GkKnowledgeRecordSchema = SchemaFactory.createForClass(GkKnowledgeRecord);
 skipSchoolTenant(GkKnowledgeRecordSchema);
