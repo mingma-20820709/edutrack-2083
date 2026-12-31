@@ -33,6 +33,18 @@ interface SchoolRow {
   teacherCount: number;
   createdAt?: string;
 }
+interface GkOperationsSummary {
+  pendingQuestions: number | null;
+  pendingKnowledgeRecords: number | null;
+  openReports: number | null;
+  publishedNotes: number | null;
+}
+interface CountResponse {
+  total?: number;
+  items?: Array<{ status?: string; publicationStatus?: string; verificationStatus?: string }>;
+  data?: Array<{ status?: string; publicationStatus?: string; verificationStatus?: string }>;
+  pagination?: { total?: number };
+}
 interface SchoolResponse {
   data: SchoolRow[];
   pagination: { total: number; page: number; limit: number; totalPages: number };
@@ -48,6 +60,8 @@ export function PlatformDashboardPage() {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [gkOperations, setGkOperations] = useState<GkOperationsSummary | null>(null);
+  const [gkOperationsLoading, setGkOperationsLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -67,6 +81,31 @@ export function PlatformDashboardPage() {
     });
     return () => { active = false; };
   }, [search, page]);
+
+  useEffect(() => {
+    let active = true;
+    setGkOperationsLoading(true);
+    const requests = await Promise.allSettled([
+      api.get<CountResponse>('/gk/questions', { params: { status: 'pending', page: 1, limit: 1 } }),
+      api.get<CountResponse>('/gk/knowledge-records', { params: { verificationStatus: 'needs_review', page: 1, limit: 1 } }),
+      api.get<CountResponse>('/gk/question-reports', { params: { status: 'open', page: 1, limit: 1 } }),
+      api.get<CountResponse>('/gk/notes', { params: { page: 1, limit: 1 } }),
+    ]);
+    if (!active) return;
+    const total = (result: PromiseSettledResult<{ data: CountResponse }>) => {
+      if (result.status !== 'fulfilled') return null;
+      const value = result.value.data;
+      return value.total ?? value.pagination?.total ?? null;
+    };
+    setGkOperations({
+      pendingQuestions: total(requests[0]),
+      pendingKnowledgeRecords: total(requests[1]),
+      openReports: total(requests[2]),
+      publishedNotes: total(requests[3]),
+    });
+    setGkOperationsLoading(false);
+    return () => { active = false; };
+  }, []);
 
   const growthMax = useMemo(
     () => Math.max(1, ...(summary?.monthlyGrowth.map((item) => item.count) ?? [1])),
