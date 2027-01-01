@@ -1,7 +1,7 @@
 import { AppShell, Avatar, Badge, Breadcrumbs, Anchor, Divider, Group, NavLink, Stack, Text } from '@mantine/core';
 import {
   IconActivity, IconBell, IconBuilding, IconChartBar, IconCreditCard,
-  IconLayoutDashboard, IconLock, IconSchool, IconShield, IconUsers, IconBook, IconFlag,
+  IconLayoutDashboard, IconLock, IconSchool, IconShield, IconUsers, IconBook, IconFlag, IconMap2,
 } from '@tabler/icons-react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
@@ -29,6 +29,7 @@ const sections = [
       { label: 'Knowledge Records', path: '/platform/gk-knowledge', icon: IconBook },
       { label: 'GK Notes', path: '/platform/gk-notes', icon: IconBook },
       { label: 'Countries & Geography', path: '/platform/gk-master-data', icon: IconBuilding },
+      { label: 'Nepal Geographic Explorer', path: '/platform/gk-geography', icon: IconMap2 },
       { label: 'Comparisons & Generation', path: '/platform/gk-comparisons', icon: IconChartBar },
       { label: 'Correction Reports', path: '/platform/gk-reports', icon: IconFlag },
     ],
@@ -125,7 +126,8 @@ export function PlatformLayout() {
                 : location.pathname.startsWith('/platform/credential-requests') ? 'Credential Requests'
                   : location.pathname.startsWith('/platform/gk-bank') ? 'Independent GK Question Bank'
                      : location.pathname.startsWith('/platform/gk-comparisons') ? 'Comparisons & Auto-generation'
-                     : location.pathname.startsWith('/platform/gk-master-data') ? 'Countries, Geography & Organizations'
+                      : location.pathname.startsWith('/platform/gk-geography') ? 'Nepal Geographic Explorer'
+                      : location.pathname.startsWith('/platform/gk-master-data') ? 'Countries, Geography & Organizations'
                       
                       : location.pathname.startsWith('/platform/gk-notes') ? 'GK Notes'
                       : location.pathname.startsWith('/platform/gk-knowledge') ? 'GK Knowledge Records'
