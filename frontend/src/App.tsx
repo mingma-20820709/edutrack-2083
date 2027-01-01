@@ -14,6 +14,7 @@ import { PlatformCredentialRequestsPage } from './pages/PlatformCredentialReques
 import { PlatformSharedAcademicReviewPage } from './pages/PlatformSharedAcademicReviewPage';
 import { PlatformGkReportsPage } from './pages/PlatformGkReportsPage';
 import { PlatformGkMasterDataPage } from './pages/PlatformGkMasterDataPage';
+import { PlatformGkGeographyPage } from './pages/PlatformGkGeographyPage';
 import { PlatformGkComparisonsPage } from './pages/PlatformGkComparisonsPage';
 import { PlatformSchoolDetailPage } from './pages/PlatformSchoolDetailPage';
 import { SchoolCredentialRequestsPage } from './pages/SchoolCredentialRequestsPage';
@@ -103,6 +104,7 @@ function AppRoutes() {
           <Route path="/platform/gk-knowledge" element={<GkKnowledgeRecordsPage />} />
           <Route path="/platform/gk-notes" element={<GkNotesPage />} />
           <Route path="/platform/gk-master-data" element={<PlatformGkMasterDataPage />} />
+          <Route path="/platform/gk-geography" element={<PlatformGkGeographyPage />} />
           <Route path="/platform/gk-comparisons" element={<PlatformGkComparisonsPage />} />
           <Route path="/platform/gk-reports" element={<PlatformGkReportsPage />} />
           <Route path="/platform/schools/:id" element={<PlatformSchoolDetailPage />} />
