@@ -189,7 +189,7 @@ export function PlatformGkGeographyPage() {
         </Stack>
       </Card>
       <Modal opened={!!selected} onClose={() => setSelected(null)} title={selected ? entityLabel(idOf(selected.administrativeAreaEntityId)) + ' · Linked GK Notes' : 'Linked GK Notes'} size="lg">
-        {notesLoading ? <Group justify="center" py="lg"><Loader size="sm" /></Group> : notes.length ? <Stack>{notes.map((note) => <Card key={note._id} withBorder><Text fw={600}>{note.title}</Text>{note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>{note.summary && <Text size="sm" mt="xs">{note.summary}</Text>}</Card>)}</Stack> : <Text size="sm" c="dimmed">No GK Notes currently reference this administrative area.</Text>}
+        {notesLoading ? <Group justify="center" py="lg"><Loader size="sm" /></Group> : notes.length ? <Stack>{notes.map((note) => <Card key={note._id} withBorder><Text fw={600}>{note.title}</Text>{note.titleNepali && <Text size="sm" c="dimmed">{note.titleNepali}</Text>}{note.summary && <Text size="sm" mt="xs">{note.summary}</Text>}</Card>)}</Stack> : <Text size="sm" c="dimmed">No GK Notes currently reference this administrative area.</Text>}
       </Modal>
     </Stack>
   );
