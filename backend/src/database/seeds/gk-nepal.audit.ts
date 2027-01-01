@@ -34,13 +34,33 @@ async function main() {
     return result;
   }, {} as Record<string, number>);
 
-  const duplicateNames = new Map<string, string[]>();
+  // Administrative names are only duplicates when they collide at the same
+  // level under the same parent. Different districts can legitimately share
+  // local-government names (for example, Madi or Likhu Municipality).
+  const duplicateNames = new Map<string, any[]>();
   for (const entity of entities) {
-    const key = [entity.entityType, normalize(entity.names?.primary)].join('|');
-    duplicateNames.set(key, [...(duplicateNames.get(key) ?? []), entity.entityCode]);
+    const profile = profileByAreaId.get(String(entity._id));
+    const parentId = profile?.parentAreaEntityId ? String(profile.parentAreaEntityId) : 'ROOT';
+    const scope = entity.entityType === 'ADMINISTRATIVE_AREA'
+      ? [profile?.administrativeLevel ?? 'UNPROFILED', parentId].join('|')
+      : 'GLOBAL';
+    const key = [entity.entityType, scope, normalize(entity.names?.primary)].join('|');
+    duplicateNames.set(key, [...(duplicateNames.get(key) ?? []), entity]);
   }
-  const duplicateNameGroups = [...duplicateNames.entries()].filter(([, codes]) => codes.length > 1)
-    .map(([key, codes]) => ({ key, entityCodes: codes }));
+  const duplicateNameGroups = [...duplicateNames.entries()].filter(([, rows]) => rows.length > 1)
+    .map(([key, rows]) => {
+      const profile = profileByAreaId.get(String(rows[0]._id));
+      const parent = profile?.parentAreaEntityId
+        ? entityById.get(String(profile.parentAreaEntityId))
+        : undefined;
+      return {
+        key,
+        name: rows[0].names?.primary,
+        administrativeLevel: profile?.administrativeLevel ?? null,
+        parentEntityCode: parent?.entityCode ?? null,
+        entityCodes: rows.map((row) => row.entityCode),
+      };
+    });
 
   const missingEntitySources = entities.filter((row) => !(row.sourceIds ?? []).length).map((row) => row.entityCode);
   const danglingEntitySources = entities.flatMap((row) => (row.sourceIds ?? [])
