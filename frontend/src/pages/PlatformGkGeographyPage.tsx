@@ -84,28 +84,35 @@ export function PlatformGkGeographyPage() {
     .sort((a, b) => a.label.localeCompare(b.label)), [profiles, provinceId, entityById]);
 
   const visibleRows = useMemo(() => profiles.filter((profile) => {
+    const areaId = idOf(profile.administrativeAreaEntityId);
+    const parentId = idOf(profile.parentAreaEntityId);
+    const isLocalLevel = ['RURAL_MUNICIPALITY', 'MUNICIPALITY', 'METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY']
+      .includes(profile.administrativeLevel);
+
     if (provinceId) {
-      const province = profile.administrativeLevel === 'PROVINCE'
-        ? idOf(profile.administrativeAreaEntityId) === provinceId
+      const belongsToProvince = profile.administrativeLevel === 'PROVINCE'
+        ? areaId === provinceId
         : profile.administrativeLevel === 'DISTRICT'
-          ? idOf(profile.parentAreaEntityId) === provinceId
-          : idOf(profile.parentAreaEntityId) === districtId && districtId
-            ? idOf(profile.parentAreaEntityId) === districtId
-            : (() => {
-                const district = profileByAreaId.get(idOf(profile.parentAreaEntityId));
-                return idOf(district?.parentAreaEntityId) === provinceId;
-              })();
-      if (!province) return false;
+          ? parentId === provinceId
+          : idOf(profileByAreaId.get(parentId)?.parentAreaEntityId) === provinceId;
+      if (!belongsToProvince) return false;
     }
-    if (districtId) {
-      if (profile.administrativeLevel === 'DISTRICT' && idOf(profile.administrativeAreaEntityId) !== districtId) return false;
-      if (['RURAL_MUNICIPALITY', 'MUNICIPALITY', 'METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY'].includes(profile.administrativeLevel) && idOf(profile.parentAreaEntityId) !== districtId) return false;
-    }
+
+    if (districtId && profile.administrativeLevel === 'DISTRICT' && areaId !== districtId) return false;
+    if (districtId && isLocalLevel && parentId !== districtId) return false;
     if (level && profile.administrativeLevel !== level) return false;
-    const entity = entityById.get(idOf(profile.administrativeAreaEntityId));
+
+    const entity = entityById.get(areaId);
     const term = search.trim().toLocaleLowerCase();
-    if (term && ![entity?.names.primary, entity?.names.english, entity?.names.nepali, entity?.entityCode, profile.officialCode, profile.shortCode]
-      .some((value) => String(value || '').toLocaleLowerCase().includes(term))) return false;
+    if (term && ![
+      entity?.names.primary,
+      entity?.names.english,
+      entity?.names.nepali,
+      entity?.entityCode,
+      profile.officialCode,
+      profile.shortCode,
+    ].some((value) => String(value || '').toLocaleLowerCase().includes(term))) return false;
+
     return true;
   }).sort((a, b) => {
     const order = ['PROVINCE', 'DISTRICT', 'METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY', 'MUNICIPALITY', 'RURAL_MUNICIPALITY'];
