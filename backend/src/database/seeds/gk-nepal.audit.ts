@@ -159,9 +159,29 @@ async function main() {
       factsWithoutTraceableEmbeddedSources: factsWithoutSources.map((row) => ({ id: String(row._id), title: row.title })),
       duplicateEntityNames: duplicateNameGroups,
     },
+    validation: {
+      passed: true,
+      failures: [],
+    },
     note: 'Read-only audit. No records are inserted, updated, or deleted. Counts include unpublished records.',
   };
+  const validationFailures: string[] = [];
+  if (administrativeProfiles.filter((row) => row.administrativeLevel === 'PROVINCE').length !== 7) validationFailures.push('Expected 7 province profiles.');
+  if (administrativeProfiles.filter((row) => row.administrativeLevel === 'DISTRICT').length !== 77) validationFailures.push('Expected 77 district profiles.');
+  if (administrativeProfiles.filter((row) => localLevelTypes.includes(String(row.administrativeLevel))).length !== 753) validationFailures.push('Expected 753 local-level profiles.');
+  if (administrativeProfiles.length !== 837) validationFailures.push('Expected 837 administrative profiles.');
+  if (geographyHierarchyErrors.length) validationFailures.push(`Found ${geographyHierarchyErrors.length} geography hierarchy errors.`);
+  if (duplicateNameGroups.length) validationFailures.push(`Found ${duplicateNameGroups.length} duplicate-name groups within the same administrative parent.`);
+  if (missingEntitySources.length || danglingEntitySources.length || danglingRelationships.length ||
+      danglingRelationshipSources.length || danglingFactEntities.length || factsWithoutSources.length ||
+      output.integrity.administrativeProfilesWithMissingEntityReferences.length ||
+      output.integrity.administrativeProfilesWithMissingSources.length) {
+    validationFailures.push('Found one or more broken entity, source, relationship, fact, or profile references.');
+  }
+  output.validation.passed = validationFailures.length === 0;
+  output.validation.failures = validationFailures;
   console.log(JSON.stringify(output, null, 2));
+  if (validationFailures.length) process.exitCode = 1;
 }
 
 main().catch((error: unknown) => {
