@@ -55,7 +55,7 @@ export function PlatformGkGeographyPage() {
     try {
       const [entityRows, profileRows] = await Promise.all([
         fetchAllPages<Entity>('/gk/entities', { entityType: 'ADMINISTRATIVE_AREA', knowledgeScope: 'NEPAL' }),
-        api.get<AreaProfile[]>('/gk/administrative-area-profiles', { params: { countryEntityId: 'NPL' } }),
+        api.get<AreaProfile[]>('/gk/administrative-area-profiles'),
       ]);
       setEntities(entityRows);
       setProfiles(profileRows.data || []);
