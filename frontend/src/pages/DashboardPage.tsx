@@ -56,13 +56,16 @@ export function DashboardPage() {
       recentRequest,
     ]).then(async ([students, active, teachers, feeResponse, eventResponse, classResponse, recentStudents]) => {
       if (!mounted) return;
-      if (isTeacher) {
-        const roster = (students as { data: Student[]; total: number }).data ?? [];
-        setStudentCount((students as { total: number }).total ?? roster.length);
-        setActiveStudents(roster.length);
+      const roster = students.data.data ?? [];
+      if ('pagination' in students.data) {
+        setStudentCount(students.data.pagination.total);
       } else {
-        setStudentCount((students as PaginatedResponse<Student>).data.pagination.total);
-        setActiveStudents((active as PaginatedResponse<Student>).data.pagination.total);
+        setStudentCount(students.data.total ?? roster.length);
+      }
+      if ('pagination' in active.data) {
+        setActiveStudents(active.data.pagination.total);
+      } else {
+        setActiveStudents(active.data.total ?? active.data.data.length);
       }
       setTeacherCount(teachers?.data.pagination.total ?? 0);
       setFees(feeResponse.data);
