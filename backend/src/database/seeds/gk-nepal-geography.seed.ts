@@ -108,9 +108,15 @@ async function main() {
     throw new Error('Canonical Nepal country entity NPL is missing or incompatible. Run the master-data seed first.');
   }
   const provinceRows = rows.filter((row) => row.level === 'PROVINCE');
+  // Preserve the already-seeded canonical province label while accepting the
+  // FHIR spelling used by the administrative source for Sudurpashchim.
+  const canonicalProvinceNameAliases: Record<string, string[]> = {
+    'NPL-P7': ['Sudurpaschim Province'],
+  };
   for (const province of provinceRows) {
     const entity = byCode.get(province.entityCode);
-    if (!entity || entity.entityType !== 'ADMINISTRATIVE_AREA' || entity.names?.primary !== province.name) {
+    const acceptedNames = [province.name, ...(canonicalProvinceNameAliases[province.entityCode] ?? [])];
+    if (!entity || entity.entityType !== 'ADMINISTRATIVE_AREA' || !acceptedNames.includes(entity.names?.primary)) {
       throw new Error('Existing canonical province entity is missing or incompatible: ' + province.entityCode);
     }
   }
