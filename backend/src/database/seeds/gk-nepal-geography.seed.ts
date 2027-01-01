@@ -53,8 +53,8 @@ function flattenAndValidate(fhir: FhirCodeSystem): AreaDefinition[] {
       for (const local of district.concept) {
         const name = local.display ?? '';
         let level: AreaLevel;
-        if (/\bMetropolitan City$/i.test(name)) level = 'METROPOLITAN_CITY';
-        else if (/\bSub-Metropolitan City$/i.test(name)) level = 'SUB_METROPOLITAN_CITY';
+        if (/\bSub-Metropolitan City$/i.test(name)) level = 'SUB_METROPOLITAN_CITY';
+        else if (/\bMetropolitan City$/i.test(name)) level = 'METROPOLITAN_CITY';
         else if (/\bRural Municipality$/i.test(name)) level = 'RURAL_MUNICIPALITY';
         else if (/\bMunicipality$/i.test(name)) level = 'MUNICIPALITY';
         else throw new Error('Unclassified local-level type; refusing silent fallback: ' + name);
