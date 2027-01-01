@@ -161,7 +161,7 @@ async function main() {
     },
     validation: {
       passed: true,
-      failures: [],
+      failures: [] as string[],
     },
     note: 'Read-only audit. No records are inserted, updated, or deleted. Counts include unpublished records.',
   };
