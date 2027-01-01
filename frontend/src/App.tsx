@@ -144,10 +144,10 @@ function AppRoutes() {
           <Route element={<ProtectedRoute roles={['admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach']} />}>
             <Route path="/quiz/questions" element={<QuestionBankPage />} />
           </Route>
-          <Route element={<ProtectedRoute roles={['platform_admin', ...allQuizParticipantRoles]} />}>
+          <Route element={<ProtectedRoute roles={['platform_admin', 'admin', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'student', 'parent']} />}>
             <Route path="/gk-notes" element={<GkNotesPage />} />
           </Route>
-          <Route element={<ProtectedRoute roles={['platform_admin', 'admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer']} />}>
+          <Route element={<ProtectedRoute roles={['platform_admin', 'admin', 'academic_coordinator', 'academic_head', 'principal', 'exam_coordinator', 'teacher', 'eca_coordinator', 'quiz_club_coach', 'quiz_coordinator', 'quiz_organizer', 'student', 'parent']} />}>
             <Route path="/gk-bank" element={<GkBankPage />} />
             <Route path="/gk-world-data" element={<GkWorldDataPage />} />
           </Route>
