@@ -37,7 +37,8 @@
     "seed:learning-activities": "node --env-file=.env --import tsx src/database/seeds/learning-activities.seed.ts",
     "seed:gk-nepal-facts": "node --env-file=.env --import tsx src/database/seeds/gk-nepal-facts.seed.ts",
     "seed:gk-nepal-master-data": "node --env-file=.env --import tsx src/database/seeds/gk-nepal-master-data.seed.ts",
-    "audit:gk-nepal": "node --env-file=.env --import tsx src/database/seeds/gk-nepal.audit.ts"
+    "audit:gk-nepal": "node --env-file=.env --import tsx src/database/seeds/gk-nepal.audit.ts",
+    "seed:gk-nepal-geography": "node --env-file=.env --import tsx src/database/seeds/gk-nepal-geography.seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
