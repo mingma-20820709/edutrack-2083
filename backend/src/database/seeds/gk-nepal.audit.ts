@@ -60,6 +60,24 @@ async function main() {
       relation.relationshipType === 'PART_OF' && entities.some((parent) =>
         String(parent._id) === String(relation.toEntityId) && parent.entityCode === 'NPL')));
   const administrativeAreas = entities.filter((row) => row.entityType === 'ADMINISTRATIVE_AREA');
+  const entityById = new Map(entities.map((row) => [String(row._id), row]));
+  const profileByAreaId = new Map(administrativeProfiles.map((row) => [String(row.administrativeAreaEntityId), row]));
+  const localLevelTypes = ['METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY', 'MUNICIPALITY', 'RURAL_MUNICIPALITY'];
+  const geographyHierarchyErrors = administrativeProfiles.flatMap((row) => {
+    const parent = row.parentAreaEntityId ? profileByAreaId.get(String(row.parentAreaEntityId)) : undefined;
+    const country = entityById.get(String(row.countryEntityId));
+    const expectedParent = row.administrativeLevel === 'DISTRICT' ? 'PROVINCE'
+      : localLevelTypes.includes(String(row.administrativeLevel)) ? 'DISTRICT' : undefined;
+    const errors: string[] = [];
+    if (country?.entityCode !== 'NPL') errors.push('country-not-NPL');
+    if (expectedParent && parent?.administrativeLevel !== expectedParent) errors.push('invalid-parent-level');
+    if (!expectedParent && row.administrativeLevel === 'PROVINCE' && row.parentAreaEntityId) errors.push('province-has-parent');
+    return errors.length ? [{ areaEntityId: String(row.administrativeAreaEntityId), level: row.administrativeLevel, errors }] : [];
+  });
+  const localLevelTypeCounts = localLevelTypes.reduce((result, level) => {
+    result[level] = administrativeProfiles.filter((row) => row.administrativeLevel === level).length;
+    return result;
+  }, {} as Record<string, number>);
   const expectedProvinceCodes = ['NPL-P1', 'NPL-P2', 'NPL-P3', 'NPL-P4', 'NPL-P5', 'NPL-P6', 'NPL-P7'];
   const existingEntityCodes = new Set(entities.map((row) => String(row.entityCode ?? '')));
   const relationshipTypes = relationships.reduce((result, row) => {
@@ -90,6 +108,15 @@ async function main() {
       provinceProfiles: administrativeProfiles.filter((row) => row.administrativeLevel === 'PROVINCE').length,
       districtProfiles: administrativeProfiles.filter((row) => row.administrativeLevel === 'DISTRICT').length,
       localLevelProfiles: administrativeProfiles.filter((row) => ['METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY', 'MUNICIPALITY', 'RURAL_MUNICIPALITY'].includes(String(row.administrativeLevel))).length,
+      localLevelTypeCounts,
+      expectedCounts: { provinces: 7, districts: 77, localLevels: 753, total: 837 },
+      countChecks: {
+        provinces: administrativeProfiles.filter((row) => row.administrativeLevel === 'PROVINCE').length === 7,
+        districts: administrativeProfiles.filter((row) => row.administrativeLevel === 'DISTRICT').length === 77,
+        localLevels: administrativeProfiles.filter((row) => localLevelTypes.includes(String(row.administrativeLevel))).length === 753,
+        total: administrativeProfiles.length === 837,
+      },
+      hierarchyErrors: geographyHierarchyErrors,
       provinceEntitiesLinkedToNepal: provinces.length,
       expectedProvinceCodes,
       missingProvinceCodes: expectedProvinceCodes.filter((code) => !existingEntityCodes.has(code)),
