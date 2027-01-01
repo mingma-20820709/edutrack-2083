@@ -33,6 +33,8 @@ async function main() {
     result[value] = (result[value] ?? 0) + 1;
     return result;
   }, {} as Record<string, number>);
+  const entityById = new Map(entities.map((row) => [String(row._id), row]));
+  const profileByAreaId = new Map(administrativeProfiles.map((row) => [String(row.administrativeAreaEntityId), row]));
 
   // Administrative names are only duplicates when they collide at the same
   // level under the same parent. Different districts can legitimately share
@@ -80,8 +82,6 @@ async function main() {
       relation.relationshipType === 'PART_OF' && entities.some((parent) =>
         String(parent._id) === String(relation.toEntityId) && parent.entityCode === 'NPL')));
   const administrativeAreas = entities.filter((row) => row.entityType === 'ADMINISTRATIVE_AREA');
-  const entityById = new Map(entities.map((row) => [String(row._id), row]));
-  const profileByAreaId = new Map(administrativeProfiles.map((row) => [String(row.administrativeAreaEntityId), row]));
   const localLevelTypes = ['METROPOLITAN_CITY', 'SUB_METROPOLITAN_CITY', 'MUNICIPALITY', 'RURAL_MUNICIPALITY'];
   const geographyHierarchyErrors = administrativeProfiles.flatMap((row) => {
     const parent = row.parentAreaEntityId ? profileByAreaId.get(String(row.parentAreaEntityId)) : undefined;
