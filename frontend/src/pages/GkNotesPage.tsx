@@ -32,6 +32,15 @@ async function fetchAllPages<T>(url: string, params: Record<string, string | num
   return [...(first.data.items || []), ...later.flatMap((response) => response.data.items || [])];
 }
 
+async function fetchAllDataPages<T>(url: string, params: Record<string, string | number | undefined> = {}) {
+  const first = await api.get<{ data: T[]; pagination: { totalPages: number } }>(url, { params: { ...params, page: 1, limit: 100 } });
+  const later = await Promise.all(Array.from(
+    { length: Math.max(0, (first.data.pagination?.totalPages || 1) - 1) },
+    (_, index) => api.get<{ data: T[] }>(url, { params: { ...params, page: index + 2, limit: 100 } }),
+  ));
+  return [...(first.data.data || []), ...later.flatMap((response) => response.data.data || [])];
+}
+
 export function GkNotesPage() {
   const { user } = useAuth();
   const isPlatformAdmin = user?.role === 'platform_admin';
@@ -73,22 +82,22 @@ export function GkNotesPage() {
         api.get('/gk/notes', { params: { knowledgeScope: scope || undefined, search: search.trim() || undefined, ...(referenceType && referenceId ? { [referenceType]: referenceId } : {}), page: 1, limit: 100 } }),
         api.get<Category[]>('/gk/categories'),
         fetchAllPages<Entity>('/gk/entities'),
-        api.get<{ data: Fact[] }>('/gk/knowledge-records', { params: { page: 1, limit: 100, status: isPlatformAdmin ? undefined : 'approved' } }),
-        isPlatformAdmin ? api.get<{ items: Source[] }>('/gk/sources', { params: { page: 1, limit: 100 } }) : Promise.resolve({ data: { items: [] as Source[] } }),
+        fetchAllDataPages<Fact>('/gk/knowledge-records', { status: isPlatformAdmin ? 'approved' : undefined }),
+        isPlatformAdmin ? fetchAllPages<Source>('/gk/sources') : Promise.resolve([] as Source[]),
         api.get<GeographicProfile[]>('/gk/geographic-profiles'),
         api.get<CommunityProfile[]>('/gk/community-profiles'),
-        api.get<{ items: ComparisonSnapshot[] }>('/gk/comparisons/snapshots', { params: { page: 1, limit: 100 } }),
-        api.get<{ data: Question[] }>('/gk/questions', { params: { knowledgeScope: scope || undefined, page: 1, limit: 100 } }),
+        fetchAllPages<ComparisonSnapshot>('/gk/comparisons/snapshots'),
+        fetchAllDataPages<Question>('/gk/questions', { knowledgeScope: scope || undefined }),
       ]);
       setNotes(noteResponse.data.items || []);
       setCategories(categoryResponse.data || []);
       setEntities(entityResponse);
-      setFacts(factResponse.data.data || []);
-      setSources(sourceResponse.data.items || []);
+      setFacts(factResponse);
+      setSources(sourceResponse);
       setGeographicProfiles(geographicResponse.data || []);
       setCommunityProfiles(communityResponse.data || []);
-      setComparisonSnapshots(comparisonResponse.data.items || []);
-      setQuestions(questionResponse.data.data || []);
+      setComparisonSnapshots(comparisonResponse);
+      setQuestions(questionResponse);
     } catch {
       notifications.show({ title: 'GK Notes could not be loaded', message: 'Check your access and the GK API.', color: 'red' });
     } finally {
