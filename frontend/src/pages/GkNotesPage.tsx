@@ -21,7 +21,7 @@ type Source = { _id: string; title: string; publisher?: string; sourceCode?: str
 type GeographicProfile = { _id: string; featureEntityId: string | { _id: string }; featureType: string };
 type CommunityProfile = { _id: string; communityEntityId: string | { _id: string } };
 type ComparisonSnapshot = { _id: string; comparisonCode: string; scope: string; entityType: string; referenceDate: string };
-type Question = { _id: string; text: string; textNepali?: string; type: string; status: string };
+type Question = { _id: string; text: string; textNepali?: string; type: string; status: string; categoryId: string | { _id: string } };
 
 async function fetchAllPages<T>(url: string, params: Record<string, string | number | undefined> = {}) {
   const first = await api.get<{ items: T[]; pages: number }>(url, { params: { ...params, page: 1, limit: 100 } });
@@ -87,7 +87,7 @@ export function GkNotesPage() {
         api.get<GeographicProfile[]>('/gk/geographic-profiles'),
         api.get<CommunityProfile[]>('/gk/community-profiles'),
         fetchAllPages<ComparisonSnapshot>('/gk/comparisons/snapshots'),
-        fetchAllDataPages<Question>('/gk/questions', { knowledgeScope: scope || undefined }),
+        fetchAllDataPages<Question>('/gk/questions'),
       ]);
       setNotes(noteResponse);
       setCategories(categoryResponse.data || []);
@@ -128,7 +128,10 @@ export function GkNotesPage() {
     return { value: item._id, label: entity?.names.english || entity?.names.primary || 'Community profile' };
   }), [communityProfiles, entities]);
   const comparisonOptions = useMemo(() => comparisonSnapshots.map((item) => ({ value: item._id, label: `${item.comparisonCode} · ${item.scope} · ${new Date(item.referenceDate).toLocaleDateString()}` })), [comparisonSnapshots]);
-  const questionOptions = useMemo(() => questions.map((item) => ({ value: item._id, label: `${item.text.slice(0, 110)}${item.text.length > 110 ? '…' : ''} · ${item.type}` })), [questions]);
+  const questionOptions = useMemo(() => questions.filter((item) => {
+    const categoryId = typeof item.categoryId === 'string' ? item.categoryId : item.categoryId?._id;
+    return categories.find((category) => category._id === categoryId)?.knowledgeScope === form.knowledgeScope;
+  }).map((item) => ({ value: item._id, label: `${item.text.slice(0, 110)}${item.text.length > 110 ? '…' : ''} · ${item.type}` })), [questions, categories, form.knowledgeScope]);
 
   const referenceOptions = useMemo(() => {
     const optionsByType: Record<string, Array<{ value: string; label: string }>> = {
