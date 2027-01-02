@@ -21,6 +21,7 @@ type Source = { _id: string; title: string; publisher?: string; sourceCode?: str
 type GeographicProfile = { _id: string; featureEntityId: string | { _id: string }; featureType: string };
 type CommunityProfile = { _id: string; communityEntityId: string | { _id: string } };
 type ComparisonSnapshot = { _id: string; comparisonCode: string; scope: string; entityType: string; referenceDate: string };
+type ComparisonDefinition = { comparisonCode: string; knowledgeScopes: Array<'NEPAL' | 'WORLD' | 'IQ'> };
 type Question = { _id: string; text: string; textNepali?: string; type: string; status: string; categoryId: string | { _id: string } };
 
 async function fetchAllPages<T>(url: string, params: Record<string, string | number | undefined> = {}) {
@@ -52,6 +53,7 @@ export function GkNotesPage() {
   const [geographicProfiles, setGeographicProfiles] = useState<GeographicProfile[]>([]);
   const [communityProfiles, setCommunityProfiles] = useState<CommunityProfile[]>([]);
   const [comparisonSnapshots, setComparisonSnapshots] = useState<ComparisonSnapshot[]>([]);
+  const [comparisonDefinitions, setComparisonDefinitions] = useState<ComparisonDefinition[]>([]);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [scope, setScope] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -78,7 +80,7 @@ export function GkNotesPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [noteResponse, categoryResponse, entityResponse, factResponse, sourceResponse, geographicResponse, communityResponse, comparisonResponse, questionResponse] = await Promise.all([
+      const [noteResponse, categoryResponse, entityResponse, factResponse, sourceResponse, geographicResponse, communityResponse, comparisonResponse, definitionResponse, questionResponse] = await Promise.all([
         fetchAllPages<Note>('/gk/notes', { knowledgeScope: scope || undefined, search: search.trim() || undefined, ...(referenceType && referenceId ? { [referenceType]: referenceId } : {}) }),
         api.get<Category[]>('/gk/categories'),
         fetchAllPages<Entity>('/gk/entities'),
@@ -87,6 +89,7 @@ export function GkNotesPage() {
         api.get<GeographicProfile[]>('/gk/geographic-profiles'),
         api.get<CommunityProfile[]>('/gk/community-profiles'),
         fetchAllPages<ComparisonSnapshot>('/gk/comparisons/snapshots'),
+        api.get<ComparisonDefinition[]>('/gk/comparisons/definitions'),
         fetchAllDataPages<Question>('/gk/questions'),
       ]);
       setNotes(noteResponse);
@@ -97,6 +100,7 @@ export function GkNotesPage() {
       setGeographicProfiles(geographicResponse.data || []);
       setCommunityProfiles(communityResponse.data || []);
       setComparisonSnapshots(comparisonResponse);
+      setComparisonDefinitions(definitionResponse.data || []);
       setQuestions(questionResponse);
     } catch {
       notifications.show({ title: 'GK Notes could not be loaded', message: 'Check your access and the GK API.', color: 'red' });
@@ -127,7 +131,9 @@ export function GkNotesPage() {
     const entity = entities.find((candidate) => candidate._id === entityId);
     return { value: item._id, label: entity?.names.english || entity?.names.primary || 'Community profile' };
   }), [communityProfiles, entities]);
-  const comparisonOptions = useMemo(() => comparisonSnapshots.map((item) => ({ value: item._id, label: `${item.comparisonCode} · ${item.scope} · ${new Date(item.referenceDate).toLocaleDateString()}` })), [comparisonSnapshots]);
+  const comparisonOptions = useMemo(() => comparisonSnapshots.filter((item) =>
+    comparisonDefinitions.find((definition) => definition.comparisonCode === item.comparisonCode)?.knowledgeScopes.includes(form.knowledgeScope),
+  ).map((item) => ({ value: item._id, label: `${item.comparisonCode} · ${item.scope} · ${new Date(item.referenceDate).toLocaleDateString()}` })), [comparisonSnapshots, comparisonDefinitions, form.knowledgeScope]);
   const questionOptions = useMemo(() => questions.filter((item) => {
     const categoryId = typeof item.categoryId === 'string' ? item.categoryId : item.categoryId?._id;
     return categories.find((category) => category._id === categoryId)?.knowledgeScope === form.knowledgeScope;
