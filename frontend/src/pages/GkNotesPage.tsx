@@ -79,7 +79,7 @@ export function GkNotesPage() {
     setLoading(true);
     try {
       const [noteResponse, categoryResponse, entityResponse, factResponse, sourceResponse, geographicResponse, communityResponse, comparisonResponse, questionResponse] = await Promise.all([
-        api.get('/gk/notes', { params: { knowledgeScope: scope || undefined, search: search.trim() || undefined, ...(referenceType && referenceId ? { [referenceType]: referenceId } : {}), page: 1, limit: 100 } }),
+        fetchAllPages<Note>('/gk/notes', { knowledgeScope: scope || undefined, search: search.trim() || undefined, ...(referenceType && referenceId ? { [referenceType]: referenceId } : {}) }),
         api.get<Category[]>('/gk/categories'),
         fetchAllPages<Entity>('/gk/entities'),
         fetchAllDataPages<Fact>('/gk/knowledge-records', { status: isPlatformAdmin ? undefined : 'approved' }),
@@ -89,7 +89,7 @@ export function GkNotesPage() {
         fetchAllPages<ComparisonSnapshot>('/gk/comparisons/snapshots'),
         fetchAllDataPages<Question>('/gk/questions', { knowledgeScope: scope || undefined }),
       ]);
-      setNotes(noteResponse.data.items || []);
+      setNotes(noteResponse);
       setCategories(categoryResponse.data || []);
       setEntities(entityResponse);
       setFacts(factResponse);
