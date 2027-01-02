@@ -23,7 +23,7 @@ type CommunityProfile = { _id: string; communityEntityId: string | { _id: string
 type ComparisonSnapshot = { _id: string; comparisonCode: string; scope: string; entityType: string; referenceDate: string };
 type Question = { _id: string; text: string; textNepali?: string; type: string; status: string };
 
-async function fetchAllPages<T>(url: string, params: Record<string, string | number> = {}) {
+async function fetchAllPages<T>(url: string, params: Record<string, string | number | undefined> = {}) {
   const first = await api.get<{ items: T[]; pages: number }>(url, { params: { ...params, page: 1, limit: 100 } });
   const later = await Promise.all(Array.from(
     { length: Math.max(0, first.data.pages - 1) },
