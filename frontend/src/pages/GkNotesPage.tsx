@@ -82,7 +82,7 @@ export function GkNotesPage() {
         api.get('/gk/notes', { params: { knowledgeScope: scope || undefined, search: search.trim() || undefined, ...(referenceType && referenceId ? { [referenceType]: referenceId } : {}), page: 1, limit: 100 } }),
         api.get<Category[]>('/gk/categories'),
         fetchAllPages<Entity>('/gk/entities'),
-        fetchAllDataPages<Fact>('/gk/knowledge-records', { status: isPlatformAdmin ? 'approved' : undefined }),
+        fetchAllDataPages<Fact>('/gk/knowledge-records', { status: isPlatformAdmin ? undefined : 'approved' }),
         isPlatformAdmin ? fetchAllPages<Source>('/gk/sources') : Promise.resolve([] as Source[]),
         api.get<GeographicProfile[]>('/gk/geographic-profiles'),
         api.get<CommunityProfile[]>('/gk/community-profiles'),
