@@ -23,6 +23,15 @@ type CommunityProfile = { _id: string; communityEntityId: string | { _id: string
 type ComparisonSnapshot = { _id: string; comparisonCode: string; scope: string; entityType: string; referenceDate: string };
 type Question = { _id: string; text: string; textNepali?: string; type: string; status: string };
 
+async function fetchAllPages<T>(url: string, params: Record<string, string | number> = {}) {
+  const first = await api.get<{ items: T[]; pages: number }>(url, { params: { ...params, page: 1, limit: 100 } });
+  const later = await Promise.all(Array.from(
+    { length: Math.max(0, first.data.pages - 1) },
+    (_, index) => api.get<{ items: T[] }>(url, { params: { ...params, page: index + 2, limit: 100 } }),
+  ));
+  return [...(first.data.items || []), ...later.flatMap((response) => response.data.items || [])];
+}
+
 export function GkNotesPage() {
   const { user } = useAuth();
   const isPlatformAdmin = user?.role === 'platform_admin';
@@ -63,7 +72,7 @@ export function GkNotesPage() {
       const [noteResponse, categoryResponse, entityResponse, factResponse, sourceResponse, geographicResponse, communityResponse, comparisonResponse, questionResponse] = await Promise.all([
         api.get('/gk/notes', { params: { knowledgeScope: scope || undefined, search: search.trim() || undefined, ...(referenceType && referenceId ? { [referenceType]: referenceId } : {}), page: 1, limit: 100 } }),
         api.get<Category[]>('/gk/categories'),
-        api.get<{ items: Entity[] }>('/gk/entities', { params: { page: 1, limit: 100 } }),
+        fetchAllPages<Entity>('/gk/entities'),
         api.get<{ data: Fact[] }>('/gk/knowledge-records', { params: { page: 1, limit: 100, status: isPlatformAdmin ? undefined : 'approved' } }),
         isPlatformAdmin ? api.get<{ items: Source[] }>('/gk/sources', { params: { page: 1, limit: 100 } }) : Promise.resolve({ data: { items: [] as Source[] } }),
         api.get<GeographicProfile[]>('/gk/geographic-profiles'),
@@ -73,7 +82,7 @@ export function GkNotesPage() {
       ]);
       setNotes(noteResponse.data.items || []);
       setCategories(categoryResponse.data || []);
-      setEntities(entityResponse.data.items || []);
+      setEntities(entityResponse);
       setFacts(factResponse.data.data || []);
       setSources(sourceResponse.data.items || []);
       setGeographicProfiles(geographicResponse.data || []);
